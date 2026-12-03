@@ -340,12 +340,12 @@ const QD = {
         title: "Start your school's science fair",
         links: [
           { t: 'Complete Science Fair Setup Guide',   d: 'Month-by-month planning timeline',        h: '/setupguide.html'       },
-          { t: 'Administrator Proposal Template',     d: 'Make the case to your principal',         h: '/#portal'               },
-          { t: '12-Month Planning Checklist',         d: 'Printable step-by-step timeline',         h: '/#portal'               },
+          { t: 'Administrator Proposal Template',     d: 'Make the case to your principal',         h: '/templates.html'               },
+          { t: '12-Month Planning Checklist',         d: 'Printable step-by-step timeline',         h: '/templates.html'               },
         ],
         cta: [
           { t: 'Full Setup Guide →',       h: '/setupguide.html' },
-          { t: 'Access Teacher Portal →',  h: '/#portal', o: true },
+          { t: 'Access Teacher Portal →',  h: '/login.html', o: true },
         ]
       },
       improve: {
@@ -361,12 +361,12 @@ const QD = {
         role: 'Teacher: Judge Recruitment',
         title: 'Build your judge roster',
         links: [
-          { t: 'Judge Recruitment Email Template', d: 'Tested cold email that gets responses',    h: '/#portal'                      },
-          { t: 'Judge Training Materials',         d: 'OAS-approved orientation packet',         h: '/#portal'                      },
+          { t: 'Judge Recruitment Email Template', d: 'Tested cold email that gets responses',    h: '/templates.html'                      },
+          { t: 'Judge Training Materials',         d: 'OAS-approved orientation packet',         h: '/templates.html'                      },
           { t: 'Where to Find Judges',             d: 'Universities, industry partners, alumni', h: '/setupguide.html#judges'       },
         ],
         cta: [
-          { t: 'Get Judge Templates →',    h: '/#portal'           },
+          { t: 'Get Judge Templates →',    h: '/templates.html'           },
           { t: 'Post a Judge Request →',   h: '/volunteer.html', o: true },
         ]
       },
@@ -375,10 +375,10 @@ const QD = {
         title: 'Find money for your fair',
         links: [
           { t: 'Ohio Science Fair Grant List',    d: 'Ohio-specific & national opportunities',          h: '/setupguide.html#funding' },
-          { t: 'Sponsorship Outreach Letter',     d: 'Tested template for local businesses',            h: '/#portal'                 },
-          { t: 'Budget Template',                 d: 'Full cost breakdown for a $500–$5K fair',         h: '/#portal'                 },
+          { t: 'Sponsorship Outreach Letter',     d: 'Tested template for local businesses',            h: '/templates.html'                 },
+          { t: 'Budget Template',                 d: 'Full cost breakdown for a $500–$5K fair',         h: '/templates.html'                 },
         ],
-        cta: [{ t: 'Open Teacher Portal →', h: '/#portal' }]
+        cta: [{ t: 'Open Teacher Portal →', h: '/login.html' }]
       },
     }
   },
@@ -1297,7 +1297,7 @@ function initLockedDownloads() {
   document.querySelectorAll('.dl-btn.locked, .dl-card-btn.locked').forEach(btn => {
     btn.addEventListener('click', () => {
       const portalEl = document.getElementById('portal');
-      const portalPage = '/#portal';
+      const portalPage = '/login.html';
       if (portalEl) {
         // On pages that have the portal section inline
         const top = portalEl.getBoundingClientRect().top + window.scrollY - 84;
