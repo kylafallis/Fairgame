@@ -49,8 +49,10 @@ let allApprovals = [], approvalFilter = 'pending', allJudgesForMatch = [];
 const PENDING_STATUSES = ['pending', 'interest'];
 
 /* ── Welcome emails sent on approval ──────────────────────────────
-   No mail server behind this page, so approving opens a pre-filled message
-   in whatever mail client this machine uses. Edit the copy here. */
+   Approving sends the welcome email automatically through Resend (the
+   send-approval Edge Function, which has its own copy of this text - keep
+   the two in step). If that fails, the same message opens ready to send in
+   the FairGame Outlook account on Outlook on the web. Edit the copy here. */
 const PORTAL_URL = 'https://fairgameinitiative.org/login.html';
 const APPROVAL_SIGNOFF = 'Kyla Fallis\nFairGame Initiative\nfairgameinitiative@outlook.com';
 
@@ -110,9 +112,11 @@ function approvalEmailFor(type, name, extra = {}) {
         'Your judge application is approved - thank you for volunteering. Sign in at\n' + PORTAL_URL + '\n' +
         'with this email address and the password you chose when you applied. If it does not come to mind, use "Email me a sign-in code" on that page instead.\n\n' +
         'In the Judge Portal you can keep your profile and travel distance up to date, and accept or decline requests from fairs near you.\n\n' +
-        'Before your first fair, the welcome guide and code of conduct are worth ten minutes:\n' +
-        'https://fairgameinitiative.org/files/judges/fairgame-judge-welcome-guide.pdf\n' +
-        'https://fairgameinitiative.org/files/judges/fairgame-judge-code-of-conduct.pdf\n\n' +
+        'Before your first fair, please sign in and review these under Resources in your Judge Portal:\n' +
+        '  - Judge Welcome Guide\n' +
+        '  - Judge Code of Conduct\n' +
+        '  - Judging Rubric\n' +
+        '  - Judge FAQ\n\n' +
         'Know someone who would make a good judge? Send them your own link - everyone who applies through it is credited to you:\n' +
         (extra.code ? 'https://fairgameinitiative.org/volunteer.html?ref=' + encodeURIComponent(extra.code) + '#judge'
                     : 'https://fairgameinitiative.org/volunteer.html (your personal link is on your portal profile page)') + '\n\n' +
@@ -144,20 +148,38 @@ function approvalEmailFor(type, name, extra = {}) {
   };
 }
 
+/* Opens a message in the FairGame Outlook account (Outlook on the web),
+   so it goes out from fairgameinitiative@outlook.com rather than from
+   whatever mail app this computer happens to use. If that browser is not
+   signed in to the FairGame Outlook account, Outlook asks to sign in. */
+const OUTLOOK_COMPOSE = 'https://outlook.live.com/mail/0/deeplink/compose';
+function outlookCompose({ to = '', bcc = '', subject = '', body = '' }) {
+  const q = [];
+  if (to)  q.push('to='  + encodeURIComponent(to));
+  if (bcc) q.push('bcc=' + encodeURIComponent(bcc));
+  q.push('subject=' + encodeURIComponent(subject));
+  q.push('body='    + encodeURIComponent(body));
+  return OUTLOOK_COMPOSE + '?' + q.join('&');
+}
+
 function buildMailto(email, type, name, extra) {
   const m = approvalEmailFor(type, name, extra);
-  return 'mailto:' + encodeURIComponent(email) +
-         '?subject=' + encodeURIComponent(m.subject) +
-         '&body='    + encodeURIComponent(m.body);
+  return outlookCompose({ to: email, subject: m.subject, body: m.body });
+}
+
+/* Sends the welcome email through Resend. Resolves to { sent, reason }. */
+async function sendApprovalEmail(kind, id) {
+  if (!sb) return { sent: false, reason: 'demo mode' };
+  try {
+    const { data, error } = await sb.functions.invoke('send-approval', { body: { kind, id } });
+    if (error) return { sent: false, reason: error.message || 'could not reach the email service' };
+    return data || { sent: false, reason: 'no answer' };
+  } catch (e) { return { sent: false, reason: String(e && e.message || e) }; }
 }
 
 function openMailto(url) {
-  try {
-    const a = document.createElement('a');
-    a.href = url; a.style.display = 'none';
-    document.body.appendChild(a); a.click(); a.remove();
-    return true;
-  } catch (_) { return false; }
+  try { return !!window.open(url, '_blank', 'noopener'); }
+  catch (_) { return false; }
 }
 
 /* Results go to a toast in the corner rather than the strip at the top
@@ -525,14 +547,19 @@ async function approveUser(id) {
     }
   }
 
-  // Every approved role gets a welcome email.
+  // Every approved role gets a welcome email, sent automatically.
   const mailto = buildMailto(email, type, name);
-  openMailto(mailto);
-  approvalMsg(
-    'Approved <strong>' + esc(email) + '</strong>. A welcome email is open in your mail app - ' +
-    'if nothing happened, <a href="' + mailto + '">open it here</a>.',
-    'ok'
-  );
+  const r = await sendApprovalEmail('request', id);
+  if (r.sent) {
+    approvalMsg('Approved <strong>' + esc(email) + '</strong>. Welcome email sent.', 'ok');
+  } else {
+    openMailto(mailto);
+    approvalMsg(
+      'Approved <strong>' + esc(email) + '</strong>, but the automatic email did not go out (' + esc(r.reason) + '). ' +
+      'It is open in the FairGame Outlook instead - if nothing opened, <a href="' + mailto + '" target="_blank" rel="noopener">open it here</a>.',
+      'err'
+    );
+  }
 
   // Update the one record and redraw from memory - no re-fetch, so the
   // table does not blank out and the page stays where it was.
@@ -853,8 +880,8 @@ function judgeBccLinks(people, type) {
     const batch = withEmail.slice(i, i + MAILTO_BATCH);
     links.push({
       label: withEmail.length > MAILTO_BATCH ? `${i + 1}–${i + batch.length}` : '',
-      url: 'mailto:fairgameinitiative@outlook.com?bcc=' + encodeURIComponent(batch.map(p => p.email).join(',')) +
-           '&subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body),
+      url: outlookCompose({ to: 'fairgameinitiative@outlook.com', bcc: batch.map(p => p.email).join(','),
+                            subject: m.subject, body: m.body }),
     });
   }
   return links;
@@ -867,9 +894,17 @@ async function activateJudge(id) {
   if (!await setJudgeStatus([id], 'active')) return;
   closeModal('portfolioModal');
   const mailto = j.email ? buildMailto(j.email, 'judge', j.name, { code: j.code }) : '';
-  if (mailto) openMailto(mailto);
-  fgToast(`Activated <strong>${esc(j.name)}</strong>. ` +
-    (mailto ? `A welcome email is open in your mail app - <a href="${mailto}">open it again</a>. ` : 'No email on file, so no welcome email. ') +
+  let note = 'No email on file, so no welcome email. ';
+  if (mailto) {
+    const r = await sendApprovalEmail('judge', id);
+    if (r.sent) note = 'Welcome email sent. ';
+    else {
+      openMailto(mailto);
+      note = `The automatic email did not go out (${esc(r.reason)}), so it is open in the FairGame Outlook - ` +
+             `<a href="${mailto}" target="_blank" rel="noopener">open it again</a>. `;
+    }
+  }
+  fgToast(`Activated <strong>${esc(j.name)}</strong>. ` + note +
     `<a href="#" onclick="undoJudge('${esc(id)}','${esc(prev)}');this.closest('.fg-toast').remove();return false;">Undo</a>`);
 }
 
@@ -898,7 +933,7 @@ async function bulkJudges(action) {
 
   if (action === 'email') {
     const links = judgeBccLinks(people, 'judge_update');
-    fgToast(`Email ${n} judge${s}: ` + links.map(l => `<a href="${l.url}">${l.label || 'open draft'}</a>`).join(' · '), 'ok', 0);
+    fgToast(`Email ${n} judge${s}: ` + links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label || 'open draft'}</a>`).join(' · '), 'ok', 0);
     return;
   }
   if (action === 'activate') {
@@ -906,7 +941,7 @@ async function bulkJudges(action) {
     if (!await setJudgeStatus(people.map(p => p.id), 'active')) return;
     const links = judgeBccLinks(people, 'judge');
     fgToast(`Activated ${n} judge${s}. Send the welcome email: ` +
-      links.map(l => `<a href="${l.url}">${l.label || 'open draft'}</a>`).join(' · '), 'ok', 0);
+      links.map(l => `<a href="${l.url}" target="_blank" rel="noopener">${l.label || 'open draft'}</a>`).join(' · '), 'ok', 0);
   }
   if (action === 'deactivate') {
     if (!confirm(`Deactivate ${n} judge${s}? No email is sent.`)) return;
