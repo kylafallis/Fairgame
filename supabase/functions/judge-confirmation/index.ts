@@ -87,6 +87,9 @@ function body(j: { name: string | null; code: string | null }, statePara: string
 async function health(key: string | undefined) {
   if (!key) return json({ ready: false, reason: 'RESEND_API_KEY is not set' });
   const res = await fetch('https://api.resend.com/domains', { headers: { Authorization: `Bearer ${key}` } });
+  // A sending-only key (the recommended kind) may not list domains: Resend answers 401.
+  // The key is set and can send, so report it as ready without the domain list.
+  if (res.status === 401) return json({ ready: true, from: FROM, note: 'sending-only key; domain list not readable' });
   if (!res.ok) return json({ ready: false, reason: 'Resend rejected the key (' + res.status + ')' });
   const domains = ((await res.json()).data ?? []).map((d: { name: string; status: string }) => ({ name: d.name, status: d.status }));
   const fromDomain = FROM.replace(/.*@/, '').replace(/>.*/, '');
