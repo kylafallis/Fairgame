@@ -228,7 +228,14 @@ window.fgCreateInvite = fgCreateInvite;
    expectedRole is one role, or a list of roles that share a page. */
 function requireAuth(expectedRole, onReady) {
   const expected = Array.isArray(expectedRole) ? expectedRole : [expectedRole];
-  const isDemo = new URLSearchParams(window.location.search).get('demo') === 'true';
+  // Admin pages never offer preview mode: typing ?demo=true on the admin
+  // address showed the whole dashboard layout to anyone who tried it.
+  const adminPage = expected.includes('admin');
+  const isDemo = !adminPage && new URLSearchParams(window.location.search).get('demo') === 'true';
+  // No client and no preview asked for means the sign-in library failed to
+  // load (a network block, or its checksum no longer matched). Falling into
+  // preview mode then would show a portal to someone nobody signed in.
+  if (!sb && !isDemo) { _showLoadFailed(); return; }
   // Preview mode must not keep a live client. Every loader checks `if (sb)`
   // before choosing real data over sample data, so leaving it set made
   // ?demo=true a way past the sign-in check that still queried the real
@@ -313,6 +320,8 @@ function requireAuth(expectedRole, onReady) {
       const jStatus = await judgeStatus();
       if (jStatus && jStatus !== 'active') { _showJudgePending(user.email, jStatus); return; }
     }
+    // Admins confirm a code from an authenticator app on every new sign-in.
+    if (role === 'admin' && !(await _requireAdminMfa(user))) return;
     if (role === 'admin' || expected.includes(role)) {
       // Teacher and Ambassador accounts require admin approval before portal access
       if (role === 'teacher' || role === 'ambassador') {
@@ -447,6 +456,107 @@ function _showLinkExpired(err) {
         <a href="/login.html?code=1" style="display:block;text-align:center;width:100%;padding:11px;background:#357a38;color:#fff;text-decoration:none;border-radius:3px;font-size:.86rem;font-weight:600;">Email me a sign-in code &rarr;</a>
       </div>
     </div>`;
+}
+
+function _showLoadFailed() {
+  document.body.style.opacity = '1';
+  document.body.innerHTML = `
+    <div style="font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f1faf2;padding:24px;">
+      <div style="max-width:440px;width:100%;background:#fff;padding:36px 40px;border-top:3px solid #dc2626;box-shadow:0 4px 20px rgba(0,0,0,.1);">
+        <div style="font-size:1.3rem;font-family:'Playfair Display',serif;font-weight:600;color:#1a1e1a;margin-bottom:8px;">The portal could not load</div>
+        <p style="font-size:.86rem;color:#6b756b;line-height:1.6;margin-bottom:20px;">Part of the page did not download. Check your connection and reload. If it keeps happening, email <a href="mailto:fairgameinitiative@outlook.com?subject=Portal%20not%20loading" style="color:#357a38;">fairgameinitiative@outlook.com</a>.</p>
+        <button onclick="location.reload()" style="width:100%;padding:11px;background:#357a38;color:#fff;border:none;border-radius:3px;font-size:.86rem;font-weight:600;cursor:pointer;">Reload</button>
+      </div>
+    </div>`;
+}
+
+/* Two-step sign-in for admins. Resolves true once the session is at the
+   second level (aal2); otherwise it shows the enrol or code screen and
+   reloads the page after a correct code. The database applies the same
+   rule, so this screen is the way in, not the lock. */
+async function _requireAdminMfa(user) {
+  let aal;
+  try {
+    const { data, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) throw error;
+    aal = data;
+  } catch (e) {
+    _mfaScreen(user, { mode: 'error', message: 'We could not check two-step sign-in. Reload the page to try again.' });
+    return false;
+  }
+  if (aal.currentLevel === 'aal2') return true;
+  const { data: f } = await sb.auth.mfa.listFactors();
+  const verified = (f?.totp || []).find(x => x.status === 'verified');
+  if (verified) { _mfaScreen(user, { mode: 'verify', factorId: verified.id }); return false; }
+  // Clear half-finished set-ups so a new one can start cleanly.
+  for (const x of (f?.all || [])) {
+    if (x.factor_type === 'totp' && x.status !== 'verified') {
+      try { await sb.auth.mfa.unenroll({ factorId: x.id }); } catch (_) {}
+    }
+  }
+  const { data: en, error: enErr } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'FairGame admin ' + new Date().toISOString().slice(0, 10) });
+  if (enErr || !en) {
+    _mfaScreen(user, { mode: 'error', message: 'We could not start two-step set-up: ' + (enErr?.message || 'unknown error') });
+    return false;
+  }
+  _mfaScreen(user, { mode: 'enroll', factorId: en.id, qr: en.totp?.qr_code, secret: en.totp?.secret });
+  return false;
+}
+
+function _mfaScreen(user, s) {
+  document.body.style.opacity = '1';
+  document.body.innerHTML = `
+    <div style="font-family:'DM Sans',system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f1faf2;padding:24px;">
+      <div style="max-width:440px;width:100%;background:#fff;padding:36px 40px;border-top:3px solid #357a38;box-shadow:0 4px 20px rgba(0,0,0,.1);">
+        <div id="mfaTitle" style="font-size:1.3rem;font-family:'Playfair Display',serif;font-weight:600;color:#1a1e1a;margin-bottom:8px;"></div>
+        <p style="font-size:.84rem;color:#6b756b;margin-bottom:16px;">Signed in as <strong id="mfaEmail"></strong></p>
+        <p id="mfaIntro" style="font-size:.86rem;color:#3d453d;line-height:1.6;margin-bottom:16px;"></p>
+        <div id="mfaQrWrap" style="display:none;text-align:center;margin-bottom:12px;">
+          <img id="mfaQr" alt="QR code for your authenticator app" style="width:180px;height:180px;">
+          <p style="font-size:.76rem;color:#6b756b;margin-top:8px;">Can't scan it? Type this key into the app instead:<br><code id="mfaSecret" style="font-size:.8rem;word-break:break-all;"></code></p>
+        </div>
+        <form id="mfaForm" style="display:none;">
+          <input id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" required
+            style="width:100%;padding:11px;font-size:1.1rem;letter-spacing:.3em;text-align:center;border:1.5px solid #c8cec8;border-radius:3px;margin-bottom:10px;">
+          <button type="submit" id="mfaBtn" style="width:100%;padding:11px;background:#357a38;color:#fff;border:none;border-radius:3px;font-size:.86rem;font-weight:600;cursor:pointer;">Confirm</button>
+        </form>
+        <p id="mfaMsg" style="font-size:.82rem;color:#b91c1c;min-height:1.2em;margin:10px 0;"></p>
+        <button onclick="portalLogout()" style="width:100%;padding:10px;background:none;border:1.5px solid #c8cec8;border-radius:3px;font-size:.82rem;color:#6b756b;cursor:pointer;">Sign out</button>
+      </div>
+    </div>`;
+  const $ = id => document.getElementById(id);
+  $('mfaEmail').textContent = user.email || '';
+  if (s.mode === 'error') {
+    $('mfaTitle').textContent = 'Two-step sign-in';
+    $('mfaMsg').textContent = s.message;
+    return;
+  }
+  if (s.mode === 'enroll') {
+    $('mfaTitle').textContent = 'Set up two-step sign-in';
+    $('mfaIntro').textContent = 'Admin accounts need a second step. Scan this code with an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password or similar), then type the 6-digit code it shows.';
+    if (s.qr) { $('mfaQr').src = s.qr; $('mfaQrWrap').style.display = 'block'; }
+    $('mfaSecret').textContent = s.secret || '';
+  } else {
+    $('mfaTitle').textContent = 'Enter your sign-in code';
+    $('mfaIntro').textContent = 'Open your authenticator app and type the 6-digit code for FairGame.';
+  }
+  $('mfaForm').style.display = 'block';
+  $('mfaCode').focus();
+  $('mfaForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const code = $('mfaCode').value.replace(/\D/g, '');
+    if (code.length !== 6) { $('mfaMsg').textContent = 'The code is 6 digits.'; return; }
+    $('mfaBtn').disabled = true; $('mfaMsg').textContent = '';
+    const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: s.factorId, code });
+    if (error) {
+      $('mfaBtn').disabled = false;
+      $('mfaMsg').textContent = /invalid|expired/i.test(error.message) ? 'That code did not match. Wait for the next one and try again.' : error.message;
+      $('mfaCode').select();
+      return;
+    }
+    window.fgTrack?.(s.mode === 'enroll' ? 'admin-mfa-enrolled' : 'admin-mfa-verified', {});
+    location.reload();
+  });
 }
 
 function _populateNav() {
