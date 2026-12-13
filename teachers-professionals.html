@@ -159,7 +159,9 @@
       transition: background 0.15s; white-space: nowrap;
     }
     .dl-card-btn:hover { background: var(--green-700); }
-    .dl-card-btn.locked { background: var(--gray-100); color: var(--gray-400); cursor: default; }
+    /* Members-only files: a real button that opens sign-in, not a grey disabled-looking one. */
+    .dl-card-btn.locked { background: var(--white); color: var(--green-700); box-shadow: inset 0 0 0 1.5px var(--gray-200); cursor: pointer; }
+    .dl-card-btn.locked:hover { background: var(--green-50); box-shadow: inset 0 0 0 1.5px var(--green-500); }
 
     /* ── SECTION HEADING ─────────────────────────────────────── */
     .tp-section-head {
@@ -349,22 +351,22 @@
       <div class="dl-card">
         <h4>Student Worksheets Pack</h4>
         <p>Printable handouts for every project phase: topic selection, experimental design, data collection, analysis, and display board.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Grading Rubrics Pack</h4>
         <p>Rubrics for project proposals, research papers, display boards, and oral presentations. Aligned to fair scoring criteria.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Science Fair Timeline Poster</h4>
         <p>Classroom-ready poster showing the full year timeline. 11x17 printable format.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Mentor Training Guide</h4>
         <p>How to guide students through the scientific process without doing the work for them. Includes common stumbling blocks.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
     </div>
 
@@ -376,12 +378,12 @@
       <div class="dl-card">
         <h4>Parent Communication Letters</h4>
         <p>Introduction letter, permission slip, and project deadline reminder templates. Editable Word format.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>ProjectBoard Walkthrough</h4>
         <p>Step-by-step guide to registering your fair and students on ProjectBoard. Screenshots included.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Judging Score Cards</h4>
@@ -445,12 +447,12 @@
       <div class="dl-card">
         <h4>Mentor Handbook</h4>
         <p>How to support student research without crossing the line into doing it for them. Common scenarios and suggested responses.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Special Awards Guide</h4>
         <p>Overview of special category awards available at district and state level: EPA, ASM, IEEE, and others.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
     </div>
   </div>
@@ -509,17 +511,17 @@
       <div class="dl-card">
         <h4>Administrator Proposal Template</h4>
         <p>One-page pitch document with cost data, time estimates, and academic ROI for your school board presentation.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Budget Template</h4>
         <p>Full cost breakdown for a $300 to $2,000 school fair with notes on where to cut and where not to.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
       <div class="dl-card">
         <h4>Standards Alignment Map</h4>
         <p>How science fair project phases map to specific state learning standards by grade band.</p>
-        <button class="dl-card-btn locked">Portal Login</button>
+        <button class="dl-card-btn locked">Sign in to download</button>
       </div>
     </div>
 

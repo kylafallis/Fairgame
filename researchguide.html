@@ -187,7 +187,9 @@
       transition: background 0.15s; white-space: nowrap;
     }
     .dl-btn:hover { background: var(--green-700); }
-    .dl-btn.locked { background: var(--gray-100); color: var(--gray-400); cursor: default; }
+    /* Members-only files: a real button that opens sign-in, not a grey disabled-looking one. */
+    .dl-btn.locked { background: var(--white); color: var(--green-700); box-shadow: inset 0 0 0 1.5px var(--gray-200); cursor: pointer; }
+    .dl-btn.locked:hover { background: var(--green-50); box-shadow: inset 0 0 0 1.5px var(--green-500); }
 
     /* ── SECTION DIVIDER ─────────────────────────────────────── */
     .section-divider { border: none; border-top: 2px solid var(--green-100); margin: 64px 0; }
@@ -358,11 +360,11 @@
           </ul>
           <div class="dl-row" style="margin-top:16px;">
             <div><div class="dl-row-name">Display Board Layout Template</div><div class="dl-row-desc">Canva template, pre-sized with all required sections</div></div>
-            <button class="dl-btn locked">Portal Login</button>
+            <button class="dl-btn locked">Sign in to download</button>
           </div>
           <div class="dl-row">
             <div><div class="dl-row-name">Poster Layout Guide</div><div class="dl-row-desc">Spacing, font, and content guidelines</div></div>
-            <button class="dl-btn locked">Portal Login</button>
+            <button class="dl-btn locked">Sign in to download</button>
           </div>
         </div>
       </div>
@@ -427,19 +429,19 @@
       <h2 style="margin:10px 0 24px;">Student resources</h2>
       <div class="dl-row">
         <div><div class="dl-row-name">Research Paper Template</div><div class="dl-row-desc">Standard science fair research paper format with section guides</div></div>
-        <button class="dl-btn locked">Portal Login</button>
+        <button class="dl-btn locked">Sign in to download</button>
       </div>
       <div class="dl-row">
         <div><div class="dl-row-name">Lab Notebook Data Table</div><div class="dl-row-desc">Printable data recording sheet for experiments</div></div>
-        <button class="dl-btn locked">Portal Login</button>
+        <button class="dl-btn locked">Sign in to download</button>
       </div>
       <div class="dl-row">
         <div><div class="dl-row-name">Project Proposal Form</div><div class="dl-row-desc">Outline your hypothesis and experimental design before you begin</div></div>
-        <button class="dl-btn locked">Portal Login</button>
+        <button class="dl-btn locked">Sign in to download</button>
       </div>
       <div class="dl-row">
         <div><div class="dl-row-name">Display Board Checklist</div><div class="dl-row-desc">Verify your board has all required sections before fair day</div></div>
-        <button class="dl-btn locked">Portal Login</button>
+        <button class="dl-btn locked">Sign in to download</button>
       </div>
       <p style="margin-top:16px;font-size:0.82rem;color:var(--gray-400);">Student downloads are accessible after applying for the <a href="/login.html" style="color:var(--green-600);">Student or Ambassador Portal</a>, or ask your teacher to request Teacher Portal access.</p>
     </div>

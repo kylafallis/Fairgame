@@ -288,9 +288,9 @@
       transition: background 0.15s; white-space: nowrap;
     }
     .dl-btn:hover { background: var(--green-700); }
-    .dl-btn.locked {
-      background: var(--gray-100); color: var(--gray-400); cursor: default;
-    }
+    /* Members-only files: a real button that opens sign-in, not a grey disabled-looking one. */
+    .dl-btn.locked { background: var(--white); color: var(--green-700); box-shadow: inset 0 0 0 1.5px var(--gray-200); cursor: pointer; }
+    .dl-btn.locked:hover { background: var(--green-50); box-shadow: inset 0 0 0 1.5px var(--green-500); }
 
     /* ── FAQ ─────────────────────────────────────────────────── */
     .faq { margin-top: 20px; }
@@ -725,42 +725,42 @@
                 <div class="dl-item-name">Administrator Proposal Template</div>
                 <div class="dl-item-desc">One-page pitch for your principal or board</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
                 <div class="dl-item-name">12-Month Planning Timeline</div>
                 <div class="dl-item-desc">Printable month-by-month checklist</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
                 <div class="dl-item-name">Judge Recruitment Email Template</div>
                 <div class="dl-item-desc">Tested cold email for recruiting judges</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
                 <div class="dl-item-name">Sponsorship Request Letter</div>
                 <div class="dl-item-desc">Template for local business outreach</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
                 <div class="dl-item-name">Day-of-Event Checklist</div>
                 <div class="dl-item-desc">Setup through awards ceremony</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
                 <div class="dl-item-name">Post-Event Survey Template</div>
                 <div class="dl-item-desc">Collect feedback from students and judges</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
             <div class="dl-item">
               <div>
@@ -774,7 +774,7 @@
                 <div class="dl-item-name">Budget Template</div>
                 <div class="dl-item-desc">Full cost breakdown spreadsheet</div>
               </div>
-              <button class="dl-btn locked">Portal Login</button>
+              <button class="dl-btn locked">Sign in to download</button>
             </div>
           </div>
           <p style="margin-top:16px;font-size:0.82rem;color:var(--gray-400);">Locked items require a <a href="/login.html" style="color:var(--green-600);">free Teacher Portal account</a>. Request access and receive your login within 24 hours.</p>
