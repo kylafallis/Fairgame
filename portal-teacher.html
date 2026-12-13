@@ -42,6 +42,8 @@
     <a href="#judges" class="pnav-link"       data-section="judges"    data-label="Judge Matching"   onclick="showSection('judges',this)">Judge Matching <span class="pnav-badge" id="navJudgeBadge" style="display:none;"></span></a>
     <a href="#students" class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
     <a href="#progress" class="pnav-link"       data-section="progress"  data-label="Class Progress"   onclick="showSection('progress',this)">Class Progress</a>
+    <a href="#fairentries" class="pnav-link" data-section="fairentries" data-label="Fair Entries to Approve" onclick="showSection('fairentries',this)">Fair Entries <span class="pnav-badge" id="navFairEntryBadge" style="display:none;"></span></a>
+    <a class="pnav-link" href="/portal-director">Run a Fair ↗</a>
     <a href="#documents" class="pnav-link"       data-section="documents" data-label="Documents"        onclick="showSection('documents',this)">Documents</a>
     <div class="pnav-section">Support</div>
     <a href="#timeline" class="pnav-link"       data-section="timeline"  data-label="My Plan"          onclick="showSection('timeline',this)">My Plan</a>
@@ -195,6 +197,20 @@
     <div class="portal-section" id="sec-progress"></div>
 
     <!-- DOCUMENTS -->
+    <!-- FAIR ENTRIES TO APPROVE -->
+    <div class="portal-section" id="sec-fairentries">
+      <div class="section-heading">
+        <h2>Fair Entries to Approve</h2>
+        <p>Students who name you as their teacher when they register for a fair show up here. Approve the project to send it to the fair, or return it with a note so the student can fix it.</p>
+      </div>
+      <div class="card">
+        <div class="card-body-flush"><table class="data-table">
+          <thead><tr><th>Project</th><th>Students</th><th>Fair</th><th>Status</th><th></th></tr></thead>
+          <tbody id="teFairRows"></tbody>
+        </table></div>
+      </div>
+    </div>
+
     <div class="portal-section" id="sec-documents">
       <div class="section-heading"><h2>Documents</h2><p>Upload school-level paperwork: administrator approval, OAS confirmation, insurance waiver</p></div>
       <div class="card" style="margin-bottom:16px;">
@@ -1035,6 +1051,7 @@
 <script src="/score-tally.js"></script>
 <script src="/class-tracker.js"></script>
 <script src="/portal-teacher.js"></script>
+<script src="/portal-teacher-entries.js"></script>
 <script src="/teacher-onboarding.js"></script>
 </body>
 </html>
