@@ -142,13 +142,26 @@ async function saveProject() {
 }
 window.saveProject = saveProject;
 
-/* ── Milestones (localStorage) ── */
+/* ── Milestones (localStorage) ──
+   Kept per student, so two students sharing a school computer each see
+   their own ticks. An older shared copy is read once as a starting point. */
+const msKey = () => 'fg_milestones_' + (studentId || 'demo');
 function loadMilestones() {
-  const saved = JSON.parse(localStorage.getItem('fg_milestones') || '{}');
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(msKey()) || localStorage.getItem('fg_milestones') || '{}'); } catch (_) { saved = {}; }
   for (let i = 1; i <= 7; i++) {
     const el = document.getElementById('ms' + i);
     if (el) el.checked = !!saved['ms' + i];
   }
+  renderMilestoneCount();
+}
+function renderMilestoneCount() {
+  const boxes = [...document.querySelectorAll('#milestoneList input[type=checkbox]')];
+  const n = boxes.filter(b => b.checked).length;
+  boxes.forEach(b => b.closest('.milestone-item')?.classList.toggle('is-done', b.checked));
+  const c = document.getElementById('milestoneCount'), bar = document.getElementById('milestoneBar');
+  if (c) c.textContent = n === boxes.length ? 'All done' : `${n} of ${boxes.length} done`;
+  if (bar) bar.style.width = (boxes.length ? n / boxes.length * 100 : 0) + '%';
 }
 function saveMilestones() {
   const out = {};
@@ -156,7 +169,8 @@ function saveMilestones() {
     const el = document.getElementById('ms' + i);
     if (el) out['ms' + i] = el.checked;
   }
-  localStorage.setItem('fg_milestones', JSON.stringify(out));
+  try { localStorage.setItem(msKey(), JSON.stringify(out)); } catch (_) {}
+  renderMilestoneCount();
 }
 window.saveMilestones = saveMilestones;
 

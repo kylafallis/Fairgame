@@ -694,6 +694,7 @@ function showSection(id, linkEl) {
   document.querySelectorAll('.pnav-link[aria-current]').forEach(l => l.removeAttribute('aria-current'));
   if (navLink) navLink.setAttribute('aria-current', 'page');
   closeMobileNav();
+  document.body.dataset.section = id;   // lets a page hide a top-bar button that repeats one on the page
   document.querySelector('.portal-main')?.scrollTo(0, 0);
   runSectionLoader(id);
 }

@@ -52,7 +52,7 @@
   <div class="portal-topbar">
     <span class="topbar-title" id="topbarTitle">Dashboard</span>
     <div class="topbar-right">
-      <button class="btn-primary" onclick="openModal('editProjectModal')" style="font-size:.78rem;padding:8px 14px;">Update My Project</button>
+      <button class="btn-primary" data-hide-on="project" onclick="openModal('editProjectModal')" style="font-size:.78rem;padding:8px 14px;">Update My Project</button>
     </div>
   </div>
 
@@ -132,7 +132,8 @@
 
       <!-- Progress tracker -->
       <div class="card">
-        <div class="card-header"><h3>Project Milestones</h3></div>
+        <div class="card-header"><h3>Project Milestones</h3><span class="steps-count" id="milestoneCount" role="status"></span></div>
+        <div class="steps-bar" aria-hidden="true"><i id="milestoneBar"></i></div>
         <div class="card-body">
           <div style="display:flex;flex-direction:column;gap:10px;" id="milestoneList">
             <label class="milestone-item" style="display:flex;align-items:center;gap:10px;cursor:pointer;">

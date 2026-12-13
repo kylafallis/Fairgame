@@ -1040,3 +1040,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
   .data-table.fg-cards td:not([data-label]) { padding-top: 8px; }
   .data-table.fg-cards td[colspan] { display: block; }
 }
+
+/* A top-bar button that repeats one already on the current section. */
+body[data-section="project"] [data-hide-on="project"] { display: none; }
+.milestone-item.is-done .text-sm { color: var(--gray-500); }
