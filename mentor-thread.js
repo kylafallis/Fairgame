@@ -85,7 +85,7 @@ function mtRenderMentorships(elId, rows, role, onPick) {
         </div>
         <span class="chip chip-${open ? 'ok' : m.status === 'paused' ? 'off' : 'wait'}">${mtEsc(state)}</span>
         ${open
-          ? `<button class="btn-primary" style="font-size:.78rem;padding:7px 14px;" onclick="mtOpenThread('${mtEsc(m.id)}','${mtEsc(other)}')">Open messages</button>`
+          ? `<button class="btn-primary" style="font-size:.78rem;padding:7px 14px;" onclick="mtOpenThread(${fgJsArg(m.id)},${fgJsArg(other)})">Open messages</button>`
           : `<span class="text-xs text-muted" style="max-width:230px;">${
               m.status === 'pending'
                 ? 'Messaging opens once FairGame has guardian consent and the mentor’s paperwork on file.'

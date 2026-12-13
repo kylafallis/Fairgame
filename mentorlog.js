@@ -35,8 +35,8 @@ function renderPairList() {
   if (!allPairs.length) { fgEmpty(list, 'No matches yet. Create the first one above.'); return; }
   list.innerHTML = allPairs.map(p => `
     <div class="pair-item ${p.id === currentPairId ? 'active' : ''}" onclick="selectPair('${p.id}')">
-      <div class="pair-names">${p.student_name} + ${p.mentor_name}</div>
-      <div class="pair-school">${p.school || '–'}</div>
+      <div class="pair-names">${esc(p.student_name)} + ${esc(p.mentor_name)}</div>
+      <div class="pair-school">${esc(p.school || '–')}</div>
       <div class="pair-meta">
         <span class="pair-status ${p.status}">${p.status}</span>
         <span class="pair-hours">${p.total_hours || 0} hrs · ${p.session_count || 0} sessions</span>
@@ -92,7 +92,7 @@ function renderSessions(sessions) {
   list.innerHTML = sessions.map(s => `
     <div class="session-item">
       <div class="session-date">${new Date(s.date + 'T00:00').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })}</div>
-      <div class="session-notes">${s.notes || '–'}</div>
+      <div class="session-notes">${esc(s.notes || '–')}</div>
       <div class="session-hours">${s.hours}h</div>
     </div>`).join('');
 }
