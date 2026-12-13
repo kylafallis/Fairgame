@@ -77,7 +77,7 @@
     .sr-search {
       width: 100%; box-sizing: border-box;
       padding: 11px 14px 11px 42px;
-      border: 1px solid var(--gray-200); border-radius: 8px;
+      border: 1.5px solid var(--gray-300); border-radius: 3px;
       font-family: var(--ff-sans); font-size: 0.93rem; color: var(--gray-900);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -89,7 +89,7 @@
       display: flex; gap: 6px; flex-wrap: wrap;
     }
     .sr-region-btn {
-      padding: 8px 16px; border-radius: 6px; font-size: 0.82rem; font-weight: 600;
+      padding: 8px 16px; border-radius: 0; font-size: 0.82rem; font-weight: 600;
       background: var(--gray-50); color: var(--gray-600);
       border: 1px solid var(--gray-100); cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -114,7 +114,7 @@
       margin-bottom: 56px;
     }
     .state-card {
-      border: 1px solid var(--gray-100); border-radius: 10px; padding: 16px 18px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 16px 18px;
       cursor: pointer;
       transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
@@ -147,14 +147,14 @@
     /* ── STATE DETAIL PANEL ──────────────────────────────────── */
     .state-detail {
       display: none;
-      background: var(--green-900); border-radius: 12px;
+      background: var(--green-900); border-radius: 0;
       padding: 32px 36px; margin-bottom: 48px;
       position: relative;
     }
     .state-detail.visible { display: block; }
     .state-detail-close {
       position: absolute; top: 16px; right: 16px;
-      background: rgba(255,255,255,0.1); border: none; border-radius: 6px;
+      background: rgba(255,255,255,0.1); border: none; border-radius: 0;
       width: 32px; height: 32px; cursor: pointer;
       color: rgba(255,255,255,0.7); font-size: 1.1rem; line-height: 32px; text-align: center;
       transition: background 0.15s;
@@ -179,7 +179,7 @@
       font-size: 0.92rem; color: rgba(255,255,255,0.85); line-height: 1.5;
     }
     .state-detail-notes {
-      background: rgba(255,255,255,0.06); border-radius: 8px;
+      background: rgba(255,255,255,0.06); border-radius: 0;
       padding: 14px 18px; font-size: 0.88rem;
       color: rgba(255,255,255,0.7); line-height: 1.65;
       margin-bottom: 18px;
@@ -188,7 +188,7 @@
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
       color: var(--white); text-decoration: none;
-      padding: 9px 18px; border-radius: 7px; font-size: 0.85rem; font-weight: 600;
+      padding: 9px 18px; border-radius: 0; font-size: 0.85rem; font-weight: 600;
       transition: background 0.15s;
     }
     .state-detail-link:hover { background: rgba(255,255,255,0.18); }
@@ -196,7 +196,7 @@
     /* ── OHIO SPECIAL SECTION ────────────────────────────────── */
     .ohio-section {
       margin-bottom: 64px;
-      border: 2px solid var(--green-200); border-radius: 12px; overflow: hidden;
+      border: 2px solid var(--green-200); border-radius: 0; overflow: hidden;
     }
     .ohio-section-head {
       background: var(--green-900); padding: 24px 32px;
@@ -214,7 +214,7 @@
     .ohio-pathway {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0; margin-bottom: 32px;
-      border: 1px solid var(--gray-100); border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--gray-100); border-radius: 0; overflow: hidden;
     }
     .ohio-path-step {
       padding: 18px 16px; text-align: center;
@@ -240,7 +240,7 @@
     }
     @media (max-width: 640px) { .ohio-two-paths { grid-template-columns: 1fr; } }
     .ohio-path-card {
-      border: 1px solid var(--gray-100); border-radius: 8px; padding: 20px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 20px;
     }
     .ohio-path-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--green-900); margin: 0 0 8px; }
     .ohio-path-card p { font-size: 0.86rem; color: var(--gray-500); line-height: 1.65; margin: 0 0 12px; }
@@ -255,7 +255,7 @@
       gap: 12px;
     }
     .district-card {
-      border: 1px solid var(--gray-100); border-radius: 8px; padding: 16px 18px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 16px 18px;
     }
     .district-name { font-size: 0.9rem; font-weight: 700; color: var(--green-900); margin-bottom: 4px; }
     .district-detail { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 8px; line-height: 1.5; }
@@ -267,7 +267,7 @@
       gap: 16px;
     }
     .nat-card {
-      border: 1px solid var(--gray-100); border-radius: 10px; padding: 22px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 22px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .nat-card:hover { border-color: var(--green-200); box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
@@ -545,7 +545,7 @@
       </div>
     </div>
 
-    <div style="margin-top:48px;padding:28px 32px;background:var(--green-50);border-radius:10px;border:1px solid var(--green-200);" class="reveal">
+    <div style="margin-top:48px;padding:28px 32px;background:var(--green-50);border-radius: 0;border:1px solid var(--green-200);" class="reveal">
       <strong style="display:block;margin-bottom:6px;color:var(--green-900);">Can't find what you need?</strong>
       <p style="font-size:0.9rem;color:var(--green-800);margin:0;">FairGame can help you navigate your state's specific competition pathway. <a href="mailto:fairgameinitiative@outlook.com" style="color:var(--green-700);font-weight:600;">Email us &rarr;</a></p>
     </div>

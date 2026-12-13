@@ -65,7 +65,7 @@
     }
     @media (max-width: 700px) { .vol-grid { grid-template-columns: 1fr; } }
     .vol-card {
-      border: 1px solid var(--gray-100); border-radius: 12px; padding: 28px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 28px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .vol-card:hover {
@@ -113,7 +113,7 @@
     }
     @media (max-width: 760px) { .form-grid { grid-template-columns: 1fr; } }
     .form-box {
-      border: 1px solid var(--gray-100); border-radius: 12px; padding: 32px;
+      border: 1px solid var(--gray-100); border-radius: 0; padding: 32px;
     }
     .form-box h3 {
       font-family: var(--ff-serif); font-size: 1.2rem;
@@ -131,12 +131,12 @@
     @media (max-width: 480px) { .month-grid { grid-template-columns: repeat(4, 1fr); } }
     .month-grid label {
       display: flex; align-items: center; justify-content: center; gap: 5px;
-      border: 1px solid var(--gray-200); border-radius: 7px; padding: 7px 4px;
+      border: 1px solid var(--gray-200); border-radius: 3px; padding: 7px 4px;
       font-size: 0.82rem; color: var(--gray-700); cursor: pointer; user-select: none;
     }
     .month-grid label:has(input:checked) { background: var(--green-50); border-color: var(--green-600, #357a38); color: var(--green-800); }
     .month-grid input { width: 13px; height: 13px; margin: 0; }
-    .ref-note { background: var(--green-50); color: var(--green-800); border-radius: 7px; padding: 10px 14px; font-size: 0.84rem; margin: 0 0 18px; }
+    .ref-note { background: var(--green-50); color: var(--green-800); border-radius: 0; padding: 10px 14px; font-size: 0.84rem; margin: 0 0 18px; }
     .ref-share { display: flex; gap: 8px; margin-top: 10px; }
     .ref-share input { flex: 1; min-width: 0; font-size: 0.8rem !important; padding: 8px 10px !important; }
     .fg-loc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -157,7 +157,7 @@
     .form-box textarea {
       width: 100%; box-sizing: border-box;
       padding: 10px 14px; border: 1px solid var(--gray-200);
-      border-radius: 7px; font-family: var(--ff-sans); font-size: 0.9rem;
+      border-radius: 3px; font-family: var(--ff-sans); font-size: 0.9rem;
       color: var(--gray-900); background: var(--white);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
@@ -180,7 +180,7 @@
 
     .form-msg {
       margin-top: 12px; padding: 12px 16px;
-      border-radius: 7px; font-size: 0.87rem; display: none;
+      border-radius: 0; font-size: 0.87rem; display: none;
     }
     .form-msg.success { background: var(--green-50); color: var(--green-800); display: block; }
     .form-msg.error { background: #fef2f2; color: #991b1b; display: block; }
@@ -289,7 +289,7 @@ body:has(#mrPaused) .mr-paused-note { display: block; }
 <section>
   <div class="container">
 
-    <div class="reveal" style="background:#eef6ee;border:1.5px solid var(--green-200);border-radius:8px;padding:14px 18px;margin:32px 0 0;font-size:0.88rem;color:var(--green-900);line-height:1.6;">
+    <div class="reveal" style="background:#eef6ee;border:1.5px solid var(--green-200);border-radius: 0;padding:14px 18px;margin:32px 0 0;font-size:0.88rem;color:var(--green-900);line-height:1.6;">
       <strong>Are you a student looking for a mentor?</strong> This page is for STEM professionals who want to volunteer. Head to <a href="/mentor-request.html" style="color:var(--green-600);font-weight:600;">Request a Mentor</a> to submit your project and get matched.
     </div>
 
