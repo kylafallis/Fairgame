@@ -1,0 +1,7 @@
+# How to report a security problem with the FairGame Initiative website.
+# Please email us privately and give us a reasonable time to fix it before
+# sharing details publicly. Do not access, change or delete anyone's data.
+Contact: mailto:fairgameinitiative@outlook.com
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://fairgameinitiative.org/.well-known/security.txt
