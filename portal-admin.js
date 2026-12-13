@@ -342,7 +342,7 @@ function renderApprovals() {
     ? allApprovals.filter(a => PENDING_STATUSES.includes(a.status))
     : allApprovals.filter(a => a.type === approvalFilter && !PENDING_STATUSES.includes(a.status));
   const emptyMsg = approvalFilter === 'pending'
-    ? 'No pending requests right now - check back later.'
+    ? 'No pending requests right now.'
     : 'No history yet for this type - check back later.';
   document.getElementById('approvalsTbody').innerHTML = !f.length
     ? `<tr><td colspan="7"><div class="empty-state"><p>${emptyMsg}</p></div></td></tr>`
@@ -1535,7 +1535,7 @@ async function loadReviewQueue() {
       .order('created_at', { ascending: false })
       .limit(50)),
     renderReviewQueue,
-    { empty: 'Nothing flagged for review - check back later.' });
+    { empty: 'Nothing flagged for review right now.' });
 }
 window.loadReviewQueue = loadReviewQueue;
 

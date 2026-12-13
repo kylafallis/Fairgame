@@ -352,7 +352,7 @@ async function loadConfirmed() {
         .eq('judge_id', judgeRecord.id).eq('status','accepted').order('fair_date'));
     },
     renderConfirmed,
-    { empty: 'No confirmed fairs yet - check back later.' });
+    { empty: 'No confirmed fairs yet. Fairs you accept in Match Requests will show here.' });
 }
 
 function setConfirmedTotals(n) {

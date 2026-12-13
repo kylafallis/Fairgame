@@ -32,7 +32,7 @@ window.loadPairs = loadPairs;
 
 function renderPairList() {
   const list = document.getElementById('pairList');
-  if (!allPairs.length) { fgEmpty(list, 'No matches yet - check back later, or create the first one above.'); return; }
+  if (!allPairs.length) { fgEmpty(list, 'No matches yet. Create the first one above.'); return; }
   list.innerHTML = allPairs.map(p => `
     <div class="pair-item ${p.id === currentPairId ? 'active' : ''}" onclick="selectPair('${p.id}')">
       <div class="pair-names">${p.student_name} + ${p.mentor_name}</div>

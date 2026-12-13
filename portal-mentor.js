@@ -81,7 +81,7 @@ async function loadSessionSection() {
 
 async function loadSessionHistory() {
   if (!sb || !mentorPairs.length) {
-    fgEmpty('sessionHistory', 'No sessions logged yet - check back later.');
+    fgEmpty('sessionHistory', 'No sessions logged yet. After you meet with your student, add the session above.');
     return;
   }
   const ids = mentorPairs.map(m => m.id);
@@ -89,7 +89,7 @@ async function loadSessionHistory() {
     async () => fgRows(await sb.from('mentorship_sessions').select('*')
       .in('pair_id', ids).order('date', { ascending: false }).limit(25)),
     renderSessionHistory,
-    { empty: 'No sessions logged yet - check back later.' });
+    { empty: 'No sessions logged yet. After you meet with your student, add the session above.' });
 }
 
 function renderSessionHistory(rows) {

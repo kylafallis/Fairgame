@@ -150,7 +150,7 @@ async function mtLoadMessages(quiet) {
   if (!rows.length) {
     fgEmpty(listEl, _mtRole === 'mentor'
       ? 'No messages yet. Introduce yourself and ask what they are working on.'
-      : 'No messages yet - check back later, or say hello below.');
+      : 'No messages yet. Say hello below, or ask your mentor a question about your project.');
     return;
   }
 

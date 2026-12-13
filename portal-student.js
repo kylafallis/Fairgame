@@ -269,11 +269,11 @@ async function loadCommunityPosts() {
   // container and paints its own empty state.
   const legacyEmpty = document.getElementById('noPostsMsg');
   if (legacyEmpty) legacyEmpty.style.display = 'none';
-  if (!sb) { fgEmpty('communityPostsList', 'Nothing posted yet - check back later.'); return; }
+  if (!sb) { fgEmpty('communityPostsList', 'Nothing posted yet. Use + Post to share a question or an update.'); return; }
   return fgLoad('communityPostsList',
     async () => fgRows(await sb.from('community_posts').select('*').eq('audience', 'student').order('created_at', { ascending: false }).limit(20)),
     renderCommunityPosts,
-    { empty: 'Nothing posted yet - be the first, or check back later.' });
+    { empty: 'Nothing posted yet. Use + Post to share a question or an update.' });
 }
 
 function renderCommunityPosts(posts) {

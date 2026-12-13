@@ -580,7 +580,7 @@ window.portalLogout = portalLogout;
    error ─ so nothing is left spinning forever. fgLoad() is the only
    thing that should ever paint a spinner: it owns the whole lifecycle. */
 
-const FG_EMPTY_TEXT = 'Nothing here yet ─ check back later.';
+const FG_EMPTY_TEXT = 'Nothing here yet.';
 const FG_LOAD_TIMEOUT_MS = 12000;
 
 /* Wraps whatever the caller renders so a <tbody> gets a full-width row

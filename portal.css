@@ -749,7 +749,7 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 }
 .upload-zone:hover, .upload-zone.drag { border-color: var(--g500); background: var(--g50); }
 .upload-zone-label { display: block; cursor: pointer; }
-.upload-zone-icon { font-size: 1.5rem; margin-bottom: 6px; color: var(--gray-300); }
+.upload-zone-icon { font-size: 1.5rem; margin-bottom: 6px; color: var(--g600); line-height: 0; }
 .upload-zone p { font-size: 0.84rem; color: var(--gray-500); }
 .upload-zone span { font-size: 0.72rem; color: var(--gray-300); display: block; margin-top: 2px; }
 
