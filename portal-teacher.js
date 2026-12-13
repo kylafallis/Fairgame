@@ -99,7 +99,8 @@ window.saveFair = saveFair;
 async function loadJudgeSection() {
   const grid = document.getElementById('judgeMatchGrid');
   if (!savedCounty) {
-    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><p>Register your fair and enter your county to see nearby judges.</p></div>';
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><p>Add your fair and its county to see judges near you.</p>'
+      + '<button class="btn-primary mt-8" onclick="showSection(\'fair\',document.querySelector(\'[data-section=fair]\'))">Set up my fair →</button></div>';
     return;
   }
   fgSpinner(grid);
@@ -250,7 +251,7 @@ async function loadSchoolDocs() {
   return fgLoad('schoolDocList',
     async () => sb ? fgRows(await sb.from('documents').select('*').eq('owner_id', teacherId).eq('owner_type','teacher').order('created_at',{ascending:false})) : [],
     renderSchoolDocs,
-    { empty: 'No files uploaded yet - check back later.' });
+    { empty: 'Nothing uploaded yet. Pick a document type above and add your first file.' });
 }
 
 function renderSchoolDocs(docs) {
@@ -297,6 +298,10 @@ function renderTimeline() {
         <div class="text-sm fw-500" style="${saved[i]?'text-decoration:line-through;color:var(--gray-400)':''}">${t.task}</div>
       </div>
     </div>`).join('');
+  const n = TIMELINE.filter((_, i) => saved[i]).length;
+  const c = document.getElementById('tlCount'), bar = document.getElementById('tlBar');
+  if (c) c.textContent = n === TIMELINE.length ? 'All done' : `${n} of ${TIMELINE.length} done`;
+  if (bar) bar.style.width = (n / TIMELINE.length * 100) + '%';
 }
 function saveTl(i, v) { const s = JSON.parse(localStorage.getItem('fg_tl')||'{}'); s[i]=v; localStorage.setItem('fg_tl',JSON.stringify(s)); renderTimeline(); }
 window.saveTl = saveTl;

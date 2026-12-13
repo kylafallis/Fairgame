@@ -1044,3 +1044,14 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 /* A top-bar button that repeats one already on the current section. */
 body[data-section="project"] [data-hide-on="project"] { display: none; }
 .milestone-item.is-done .text-sm { color: var(--gray-500); }
+
+/* File pickers: the browser's grey "Choose File" button, restyled to match
+   the outline buttons. Only the button part changes; the input still works
+   the same way with a keyboard and screen readers. */
+input[type=file] { font-family: inherit; font-size: 0.82rem; color: var(--gray-500); }
+input[type=file]::file-selector-button {
+  font: inherit; font-weight: 500; color: var(--g700);
+  background: var(--white, #fff); border: 1.5px solid var(--gray-200);
+  border-radius: 0; padding: 7px 14px; margin-right: 12px; cursor: pointer;
+}
+input[type=file]::file-selector-button:hover { border-color: var(--g500); background: var(--g50); }
