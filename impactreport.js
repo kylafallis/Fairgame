@@ -19,8 +19,6 @@ const GREEN = '#357a38';
 /* Partner schools. "Students reached" is the sum of their enrollment.
    Add a school only once it is confirmed as a partner, with its NCES record. */
 const PARTNER_SCHOOLS = [
-  { name: 'Bath High School', city: 'Lima, OH', grades: '9–12', students: 437,
-    year: '2024–25', nces: '390457602335' },
   { name: 'Lima South Science-Technology Magnet', city: 'Lima, OH', grades: 'K–8', students: 172,
     year: '2024–25', nces: '390442201160' },
 ];
