@@ -51,3 +51,20 @@
       .report-hero { padding: 24px 0 16px; }
       .section { padding: 24px 0; }
     }
+
+/* Chart fallback list (when the chart library can't load) and phone hero */
+.chart-wrap.chart-list { height: auto; }
+.chart-list ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.chart-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); font-size: 0.84rem; color: var(--gray-700); }
+.chart-list li:last-child { border-bottom: none; }
+.chart-list strong { color: var(--green-700); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .report-year { display: none; } }
+/* Let cards shrink to the screen; wide tables scroll inside their card instead of pushing the page sideways */
+.report-grid > * { min-width: 0; }
+.kpi:nth-last-child(-n+4) { border-bottom: none; }
+@media (max-width: 760px) {
+  .kpi:nth-last-child(-n+4) { border-bottom: var(--border); }
+  .kpi:nth-child(4n) { border-right: var(--border); }
+  .kpi:nth-child(2n) { border-right: none; }
+  .kpi:nth-last-child(-n+2) { border-bottom: none; }
+}

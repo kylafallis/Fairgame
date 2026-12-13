@@ -1,9 +1,13 @@
 /* ── IMPACT REPORT LOGIC ─────────────────────────────────── */
 
 // Chart.js global defaults
-Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
-Chart.defaults.font.size   = 12;
-Chart.defaults.color       = '#6b756b';
+// Chart.js comes from a CDN that some school networks block. Without it the
+// numbers, tables and lists still build, and each chart shows its figures as a list.
+if (window.Chart) {
+  Chart.defaults.font.family = "'DM Sans', system-ui, sans-serif";
+  Chart.defaults.font.size   = 12;
+  Chart.defaults.color       = '#6b756b';
+}
 const GREEN = '#357a38', LIGHT_GREEN = '#6ab86e', GRAY = '#c8cec8';
 
 /* Demo / fallback data when Supabase isn't connected */
@@ -100,7 +104,22 @@ function useDemoKPIs(d) {
   setKPI('kpiSubscribers', d.subscribers);
 }
 
+function chartAsList(id, rows) {
+  const wrap = document.getElementById(id)?.closest('.chart-wrap');
+  if (!wrap) return;
+  wrap.classList.add('chart-list');
+  wrap.innerHTML = '<ul>' + rows.map(([label, val]) =>
+    `<li><span>${label}</span><strong>${typeof val === 'number' ? val.toLocaleString() : val}</strong></li>`).join('') + '</ul>';
+}
+
 function buildCharts(d) {
+  const portalLabels = Object.keys(d.portal).map(k => k.charAt(0).toUpperCase() + k.slice(1) + 's');
+  if (!window.Chart) {
+    chartAsList('activityChart', d.monthly_events.map(m => [m.month, `${m.views.toLocaleString()} views · ${m.quiz} quizzes`]));
+    chartAsList('rolesChart', Object.entries(d.roles).map(([k, v]) => [k.charAt(0).toUpperCase() + k.slice(1), v]));
+    chartAsList('portalChart', Object.values(d.portal).map((v, i) => [portalLabels[i], v]));
+    return;
+  }
   // Monthly activity
   const actCtx = document.getElementById('activityChart')?.getContext('2d');
   if (actCtx) new Chart(actCtx, { type:'bar', data:{
@@ -120,7 +139,7 @@ function buildCharts(d) {
   // Portal signups donut
   const portalCtx = document.getElementById('portalChart')?.getContext('2d');
   if (portalCtx) new Chart(portalCtx, { type:'doughnut', data:{
-    labels: ['Teachers','Students','Judges','Mentors'],
+    labels: portalLabels,
     datasets:[{ data: Object.values(d.portal), backgroundColor:['#357a38','#6ab86e','#1c3a1c','#9dca8a'], borderWidth:0 }]
   }, options:{ responsive:true, maintainAspectRatio:false, cutout:'60%', plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, padding:10 } } } }});
 }
