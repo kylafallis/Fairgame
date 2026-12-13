@@ -1,0 +1,80 @@
+/* FairGame student Board Planner (board-planner.js). Uses the portal colors and type. */
+.bp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+.bp-grid .card { margin: 0; }
+.bp-side { position: sticky; top: 16px; }
+@media (max-width: 1000px) { .bp-grid { grid-template-columns: 1fr; } .bp-side { position: static; } }
+
+.bp-edit { padding: 4px 22px 18px; }
+.bp-group { border: 0; margin: 0; padding: 14px 0 4px; }
+.bp-group + .bp-group { border-top: var(--border); }
+.bp-group legend { padding: 0; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--g700); }
+.bp-field { margin-top: 10px; }
+.bp-lab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.bp-lab label, .bp-lab span:first-child { font-size: .84rem; font-weight: 500; color: var(--g900); }
+.bp-count { font-size: .72rem; color: var(--gray-500); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bp-count.is-over { color: #9b3a33; font-weight: 600; }
+.bp-field input, .bp-field textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .88rem; line-height: 1.5; padding: 8px 10px; border: var(--border-med); border-radius: var(--radius); color: var(--g900); resize: vertical; }
+.bp-field input:focus, .bp-field textarea:focus { outline: none; border-color: var(--g500); box-shadow: 0 0 0 2px var(--g100); }
+.bp-seg { display: inline-flex; border: var(--border-med); }
+.bp-seg button { font: inherit; font-size: .82rem; width: 40px; padding: 6px 0; background: #fff; border: 0; color: var(--gray-700); cursor: pointer; }
+.bp-seg button + button { border-left: var(--border-med); }
+.bp-seg button[aria-checked="true"] { background: var(--g800); color: #fff; }
+
+.bp-view .card-header { display: flex; justify-content: space-between; align-items: center; }
+.bp-total { font-size: .76rem; color: var(--gray-500); }
+.bp-stage { padding: 22px 20px 18px; background: var(--g50); border-bottom: var(--border); }
+
+/* A trifold: side panels half the width of the middle one, folded slightly. */
+.bp-board { display: grid; grid-template-columns: 1fr 2fr 1fr; background: #fff; box-shadow: 0 1px 0 var(--gray-200, #dfe5df), 0 6px 18px rgba(28, 58, 28, .08); aspect-ratio: 48 / 36; container-type: inline-size; }
+.bp-panel { display: flex; flex-direction: column; gap: 1.2cqw; padding: 2cqw 1.6cqw; min-width: 0; overflow: hidden; }
+.bp-panel:first-child { border-right: 1px solid var(--gray-200, #dfe5df); }
+.bp-panel:last-child { border-left: 1px solid var(--gray-200, #dfe5df); }
+.bp-b { border-top: .5cqw solid var(--g700); padding-top: .8cqw; min-width: 0; }
+.bp-b b { display: block; font-family: var(--ff-serif); font-size: 1.9cqw; color: var(--g900); line-height: 1.15; margin-bottom: .4cqw; }
+.bp-b p { margin: 0; font-size: 1.45cqw; line-height: 1.35; color: var(--gray-700); overflow-wrap: anywhere; }
+.bp-b.is-empty p, .bp-title.is-empty { color: var(--gray-400, #a3ada3); font-style: italic; }
+.bp-b.is-over { border-top-color: #e8827d; }
+.bp-b.is-over b::after { content: '  too long'; font-family: var(--ff-sans); font-size: 1.2cqw; font-weight: 600; color: #9b3a33; }
+.bp-title { border: 0; padding: .6cqw 0 1cqw; font-family: var(--ff-serif); font-weight: 700; font-size: 3.6cqw; line-height: 1.12; color: var(--g900); text-align: center; border-bottom: .5cqw solid var(--g700); }
+.bp-title.is-over { border-bottom-color: #e8827d; }
+.bp-graphs { display: grid; gap: 1cqw; flex: 1; min-height: 0; }
+.bp-g1 { grid-template-columns: 1fr; }
+.bp-g2 { grid-template-columns: 1.4fr 1fr; }
+.bp-g3 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.bp-g3 .bp-graph:first-child { grid-row: span 2; }
+.bp-g4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.bp-graph { display: flex; align-items: center; justify-content: center; background: var(--g50); border: 1px dashed var(--g400); min-height: 8cqw; }
+.bp-graph span { font-size: 1.3cqw; color: var(--g700); text-align: center; padding: 0 .6cqw; }
+.bp-mid .bp-b { border-top-color: var(--amber); }
+.bp-mid .bp-b.is-over { border-top-color: #e8827d; }
+
+.bp-checks { list-style: none; margin: 0; padding: 14px 20px 4px; }
+.bp-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; font-size: .84rem; line-height: 1.45; color: var(--gray-700); }
+.bp-checks i { flex: none; width: 14px; height: 14px; margin-top: 2px; border: 2px solid var(--amber); box-sizing: border-box; }
+.bp-checks li.ok { color: var(--g800); }
+.bp-checks li.ok i { background: var(--g600); border-color: var(--g600); }
+.bp-actions { display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 20px 0; }
+.bp-actions button { font-size: .8rem; padding: 9px 16px; }
+.bp-small { font-size: .76rem; color: var(--gray-500); margin: 10px 20px 18px; line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .bp-edit { padding: 4px 16px 14px; }
+  .bp-stage { padding: 14px 10px; }
+}
+
+/* Printing */
+#bpPrint { display: none; }
+@media print {
+  body.bp-printing { background: #fff !important; }
+  body.bp-printing > *:not(#bpPrint) { display: none !important; }
+  body.bp-printing #bpPrint { display: block; font-family: var(--ff-sans); color: #1a1e1a; }
+  #bpPrint .bp-pp { page-break-after: always; break-after: page; padding: .4in .2in; }
+  #bpPrint .bp-pp:last-child { page-break-after: auto; break-after: auto; }
+  #bpPrint .bp-pp h2 { font-family: var(--ff-serif); font-size: 40pt; color: #1c3a1c; margin: 0 0 18pt; padding-bottom: 10pt; border-bottom: 5pt solid #2d6030; }
+  #bpPrint .bp-pp p { font-size: 26pt; line-height: 1.4; margin: 0; }
+  #bpPrint .bp-pp-title h1 { font-family: var(--ff-serif); font-size: 60pt; line-height: 1.1; color: #1c3a1c; text-align: center; margin: 2in 0 0; }
+  #bpPrint .bp-pp-layout h1 { font-family: var(--ff-serif); font-size: 20pt; color: #1c3a1c; margin: 0 0 14pt; }
+  #bpPrint .bp-pp-layout > p { font-size: 9pt; color: #6b756b; margin-top: 10pt; }
+  #bpPrint .bp-board { box-shadow: none; border: 1px solid #ced1ce; width: 100%; max-width: 8.8in; margin: 0 auto; }
+  #bpPrint .bp-pp-layout { break-inside: avoid; }
+}

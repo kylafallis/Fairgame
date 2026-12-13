@@ -55,12 +55,16 @@ requireAuth('student', async (user) => {
   await loadProject();
   renderNextSteps();
   window.FGPractice?.mount({ user, section: document.getElementById('sec-practice') });
+  window.FGBoard?.mount({ user, section: document.getElementById('sec-board'), title: projectData?.title && projectData.title !== 'Demo Project' ? projectData.title : '' });
   window.FGMyPlan?.mount({
     role: 'student', user,
     autoTicks: () => {
       const p = window.FGPractice?.stats() || {}, t = {};
       if (p.runs) t['practice:0'] = 'Timed in the Practice Room';
       if (p.notes >= 10) t['practice:1'] = 'Notes on ' + p.notes + ' questions in the Practice Room';
+      const b = window.FGBoard?.stats();
+      if (b && b.filled >= 6) t['display:0'] = 'Laid out in the Board Planner';
+      if (b && b.filled === b.of && !b.over) t['display:1'] = 'Every part fits the word limit in the Board Planner';
       return t;
     },
     prefill: { grade: String(parseInt(projectData.grade, 10) || ''), stage: projectData.stage || '' , field: projectData.field || '' },
