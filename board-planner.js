@@ -153,6 +153,8 @@
 
   window.FGBoard = {
     parts: PARTS, stats,
+    // Used by the Data Log to put its result sentence on the board.
+    setPart(k, text) { if (!TEXT.includes(k)) return; st.v[k] = String(text || ''); save(); if (o.section) render(); },
     mount(opts) { o = opts || {}; uid = (o.user && o.user.id) || 'demo'; load(); render(); },
   };
 })();

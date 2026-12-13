@@ -1,0 +1,54 @@
+/* FairGame student Data Log (data-log.js). Uses the portal colors and type. */
+.dl-setup { margin: 0 0 16px; }
+.dl-setup-grid { display: grid; grid-template-columns: 1fr 1fr 140px; gap: 14px 16px; }
+@media (max-width: 760px) { .dl-setup-grid { grid-template-columns: 1fr; } }
+.dl-setup-grid label { display: flex; flex-direction: column; gap: 6px; }
+.dl-setup-grid input, .dl-chips input { font: inherit; font-size: .88rem; padding: 8px 10px; border: var(--border-med); border-radius: var(--radius); background: var(--white); color: var(--g900); min-width: 0; }
+.dl-setup-grid input:focus, .dl-chips input:focus, .dl-table input:focus { outline: 2px solid var(--g500); outline-offset: 1px; border-color: var(--g500); }
+.dl-conds { grid-column: 1 / -1; }
+.dl-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.dl-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; background: var(--g50); border: 1px solid var(--g100); color: var(--g900); font-size: .86rem; }
+.dl-chip button { font: inherit; line-height: 1; width: 22px; height: 22px; border: 0; background: none; color: var(--gray-500); cursor: pointer; }
+.dl-chip button:hover { color: var(--g900); background: var(--g100); }
+.dl-chips form { display: inline-flex; gap: 6px; }
+.dl-chips form input { width: 170px; }
+.dl-hint { font-size: .78rem; color: var(--gray-500); margin: 8px 0 0; }
+
+.dl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.dl-grid > .card, .dl-grid #dlRes > .card { margin: 0; }
+.dl-actions { display: flex; gap: 8px; }
+.dl-scroll { overflow-x: auto; }
+.dl-table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: lining-nums tabular-nums; }
+.dl-table th { text-align: left; font-size: .72rem; font-weight: 600; letter-spacing: .04em; color: var(--gray-500); padding: 10px 8px; border-bottom: var(--border-med); white-space: nowrap; }
+.dl-table th.n, .dl-table td.n { text-align: right; }
+.dl-table td { padding: 4px 6px; border-bottom: var(--border); }
+.dl-table td.dl-tn { color: var(--gray-500); padding-left: 12px; width: 32px; }
+.dl-table input { font: inherit; font-size: .86rem; width: 100%; min-width: 64px; box-sizing: border-box; padding: 6px 8px; border: 1px solid transparent; background: transparent; color: var(--g900); border-radius: var(--radius); }
+.dl-table td.n input { text-align: right; min-width: 58px; }
+.dl-table input[type=date] { min-width: 128px; color: var(--gray-700); }
+.dl-table tbody input:hover { border-color: var(--gray-200, #e3e8e3); background: var(--white); }
+.dl-table input.is-bad { border-color: var(--coral, #e8827d); background: #fdf1f0; }
+.dl-table tbody tr:hover td { background: var(--g50); }
+.dl-x { width: 26px; height: 26px; border: 0; background: none; color: var(--gray-400, #9aa39a); cursor: pointer; font-size: 1rem; }
+.dl-x:hover { color: var(--g900); background: var(--g100); }
+.dl-table tfoot th, .dl-table tfoot td { padding: 8px; border-bottom: var(--border); background: var(--g50); font-size: .82rem; color: var(--gray-700); }
+.dl-table tfoot th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding-left: 12px; }
+.dl-table tfoot tr:first-child td b { font-family: var(--ff-serif); font-size: 1.05rem; color: var(--g900); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.dl-table tfoot td.dl-few { color: #b45309; font-weight: 600; }
+.dl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 18px; font-size: .8rem; color: var(--gray-500); }
+.dl-good { color: var(--g700); font-weight: 600; }
+
+.dl-res-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 8px 24px; padding: 0 22px 20px; align-items: start; }
+@media (max-width: 900px) { .dl-res-body { grid-template-columns: minmax(0, 1fr); } }
+.dl-graph { padding-top: 16px; }
+.dl-svg { width: 100%; height: auto; display: block; font-family: var(--ff-sans); font-variant-numeric: lining-nums; }
+.dl-say { padding: 18px 0 14px; }
+.dl-say p { font-family: var(--ff-serif); font-size: 1.02rem; line-height: 1.5; color: var(--g900); margin: 6px 0 10px; font-variant-numeric: lining-nums; }
+.dl-say-act { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dl-done { font-size: .78rem; color: var(--g700); font-weight: 600; }
+.dl-note { margin: 4px 0 0; padding: 12px 14px; border-left: 3px solid var(--amber); background: #fffbeb; }
+.dl-note b { display: block; font-size: .8rem; color: var(--g900); margin-bottom: 4px; }
+.dl-note p { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--gray-700); font-variant-numeric: lining-nums; }
+.dl-note p + p { margin-top: 6px; }
+@media (max-width: 900px) { .dl-say { border-top: var(--border); padding-top: 14px; } }
+.dl-table td:nth-last-child(2) input { min-width: 180px; }
