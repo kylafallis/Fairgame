@@ -32,6 +32,7 @@
     <div class="pnav-section">Main</div>
     <a class="pnav-link active" data-section="home"      data-label="Dashboard"      onclick="showSection('home',this)">Dashboard</a>
     <a class="pnav-link"       data-section="project"   data-label="My Project"     onclick="showSection('project',this)">My Project</a>
+    <a class="pnav-link"       data-section="fairreg"   data-label="Register for a Fair" onclick="showSection('fairreg',this)">Register for a Fair</a>
     <a class="pnav-link"       data-section="resources" data-label="Resources"      onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-section">Connect</div>
     <a class="pnav-link"       data-section="mentor"    data-label="My Mentor"      onclick="showSection('mentor',this)">My Mentor</a>
@@ -196,6 +197,70 @@
     </div>
 
     <!-- ── RESOURCES ── -->
+    <!-- REGISTER FOR A FAIR -->
+    <div class="portal-section" id="sec-fairreg">
+      <div class="section-heading">
+        <h2>Register for a Fair</h2>
+        <p>Your teacher or fair director gives you a six-letter join code. Your teacher approves your project, then the fair accepts it.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>My fair projects</h3></div>
+        <div class="card-body-flush" id="frMine"></div>
+      </div>
+      <div class="card" style="max-width:680px;">
+        <div class="card-header"><h3>Find your fair</h3></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="frCode">Join code</label><input type="text" id="frCode" maxlength="6" autocomplete="off" style="text-transform:uppercase;letter-spacing:.2em;"/></div>
+          </div>
+          <button class="btn-primary" id="frFind" type="button">Find fair →</button>
+          <div class="msg-strip" id="frFindMsg"></div>
+        </div>
+      </div>
+      <div class="card" id="frFormCard" style="max-width:680px;display:none;">
+        <div class="card-header"><h3 id="frFairName">Register</h3></div>
+        <div class="card-body">
+          <p class="text-sm text-muted" id="frFairInfo"></p>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="frTitle">Project title <span class="req">*</span></label><input type="text" id="frTitle" maxlength="200"/></div>
+            <div class="form-group"><label class="form-label" for="frCategory">Category</label><select id="frCategory"></select></div>
+            <div class="form-group" id="frDivisionWrap"><label class="form-label" for="frDivision">Division <span class="req">*</span></label><select id="frDivision"></select></div>
+            <div class="form-group"><label class="form-label" for="frName">Your name as it should appear <span class="req">*</span></label><input type="text" id="frName" maxlength="120"/></div>
+            <div class="form-group"><label class="form-label" for="frGrade">Your grade <span class="req">*</span></label><input type="number" id="frGrade" min="1" max="12"/></div>
+            <div class="form-group"><label class="form-label" for="frSchool">Your school</label><input type="text" id="frSchool" maxlength="200"/></div>
+            <div class="form-group"><label class="form-label" for="frTeacher">Your teacher's email <span class="req">*</span></label><input type="email" id="frTeacher" maxlength="320"/></div>
+            <div class="form-group"><label class="form-label" for="frGuardian">Parent or guardian's name <span class="req">*</span></label><input type="text" id="frGuardian" maxlength="120"/></div>
+            <div class="form-group"><label class="form-label" for="frGuardianEmail">Parent or guardian's email <span class="req">*</span></label><input type="email" id="frGuardianEmail" maxlength="320"/></div>
+          </div>
+          <div class="form-group" id="frTeamWrap">
+            <label class="form-label" for="frTeam">Teammates' FairGame emails (optional, one per line)</label>
+            <textarea id="frTeam" rows="2"></textarea>
+            <p class="text-sm text-muted">Teammates need their own student account first. They add their own grade and guardian after you register.</p>
+          </div>
+          <div class="form-group"><label class="form-label" for="frAbstract">Short summary (optional, you can add it later)</label><textarea id="frAbstract" rows="4" maxlength="3000"></textarea></div>
+          <button class="btn-primary" id="frSubmit" type="button">Register project →</button>
+          <div class="msg-strip" id="frMsg"></div>
+        </div>
+      </div>
+      <div class="card" id="frEditCard" style="max-width:680px;display:none;">
+        <div class="card-header"><h3 id="frEditTitle">Project details</h3></div>
+        <div class="card-body">
+          <div id="frEditLead">
+            <div class="form-group"><label class="form-label" for="feTitle">Project title</label><input type="text" id="feTitle" maxlength="200"/></div>
+            <div class="form-group"><label class="form-label" for="feAbstract">Short summary</label><textarea id="feAbstract" rows="4" maxlength="3000"></textarea></div>
+            <button class="btn-primary" id="feSave" type="button">Save and send again</button>
+          </div>
+          <div class="form-grid" style="margin-top:14px;">
+            <div class="form-group"><label class="form-label" for="feGrade">Your grade</label><input type="number" id="feGrade" min="1" max="12"/></div>
+            <div class="form-group"><label class="form-label" for="feGuardian">Parent or guardian's name</label><input type="text" id="feGuardian" maxlength="120"/></div>
+            <div class="form-group"><label class="form-label" for="feGuardianEmail">Parent or guardian's email</label><input type="email" id="feGuardianEmail" maxlength="320"/></div>
+          </div>
+          <button class="btn-xs approve" id="feSaveMe" type="button">Save my details</button>
+          <div class="msg-strip" id="feMsg"></div>
+        </div>
+      </div>
+    </div>
+
     <div class="portal-section" id="sec-resources">
       <div class="section-heading">
         <h2>Resources</h2>
@@ -557,5 +622,6 @@
 <script src="/portal-shared.js"></script>
 <script src="/mentor-thread.js"></script>
 <script src="/portal-student.js"></script>
+<script src="/portal-fair-entry.js"></script>
 </body>
 </html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://cdn.jsdelivr.net https://*.basemaps.cartocdn.com; connect-src 'self' https://buzcxrbjutexiofetgvn.supabase.co wss://buzcxrbjutexiofetgvn.supabase.co https://api.emailjs.com https://cloud.umami.is https://api-gateway.umami.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+    <script src="/umami-redact.js"></script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="fbdc0182-de28-426e-bd4f-9b22c5f8e220" data-before-send="fgUmamiRedact"></script>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Run a Fair - FairGame</title>
+  <link rel="icon" href="/images/Logo_transparent.png" type="image/png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/portal.css"/>
+</head>
+<body>
+<button class="pnav-mobile-toggle" onclick="openMobileNav()">☰</button>
+<div class="pnav-overlay" onclick="closeMobileNav()"></div>
+
+<div class="portal-shell">
+<nav class="pnav">
+  <div class="pnav-logo">
+    <img src="/files/brand/fairgame-logo-white.svg" alt="" onerror="this.style.display='none'"/>
+    <div class="pnav-logo-text">
+      <div class="pnav-logo-name">FairGame</div>
+      <div class="pnav-logo-role">Run a Fair</div>
+    </div>
+  </div>
+  <div class="pnav-body">
+    <div class="pnav-section">Your fairs</div>
+    <a class="pnav-link active" data-section="fairs"   data-label="My Fairs"     onclick="showSection('fairs',this)">My Fairs</a>
+    <a class="pnav-link"        data-section="setup"   data-label="Fair Setup"   onclick="showSection('setup',this)">Fair Setup</a>
+    <a class="pnav-link"        data-section="entries" data-label="Entries"      onclick="showSection('entries',this)">Entries <span class="pnav-badge" id="navEntryBadge" style="display:none;"></span></a>
+    <div class="pnav-divider"></div>
+    <a class="pnav-link" id="backToPortal" href="/portal-teacher.html" style="font-size:.78rem;">← Back to my portal</a>
+    <a class="pnav-link" href="/" style="font-size:.78rem;color:rgba(255,255,255,.3);">← Public site</a>
+  </div>
+  <div class="pnav-footer">
+    <div class="pnav-user-name" id="navUserName">–</div>
+    <div class="pnav-user-email" id="navUserEmail">–</div>
+    <button class="pnav-logout" onclick="portalLogout()">Sign out</button>
+  </div>
+</nav>
+
+<div class="portal-main">
+  <div class="portal-topbar">
+    <span class="topbar-title" id="topbarTitle">My Fairs</span>
+    <div class="topbar-right"><span class="text-sm text-muted" id="topbarFair"></span></div>
+  </div>
+
+  <div class="portal-content">
+
+    <!-- MY FAIRS -->
+    <div class="portal-section active" id="sec-fairs">
+      <div class="section-heading">
+        <h2>My Fairs</h2>
+        <p>Start a fair, then share its join code with your students. Students register their projects with the code, their teacher approves, and you accept.</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Fairs you run</h3></div>
+        <div class="card-body-flush" id="fairList"></div>
+      </div>
+      <div class="card" style="max-width:680px;">
+        <div class="card-header"><h3>Start a new fair</h3></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="nfName">Fair name <span class="req">*</span></label><input type="text" id="nfName" maxlength="140" placeholder="Lincoln High School Science Fair"/></div>
+            <div class="form-group"><label class="form-label" for="nfLevel">Level</label>
+              <select id="nfLevel"><option value="school">School</option><option value="district">District</option><option value="regional">Regional</option><option value="state">State</option></select>
+            </div>
+            <div class="form-group"><label class="form-label" for="nfHost">Host school or organization</label><input type="text" id="nfHost" maxlength="200"/></div>
+            <div class="form-group"><label class="form-label" for="nfDate">Fair date</label><input type="date" id="nfDate"/></div>
+          </div>
+          <label class="check-item"><input type="checkbox" id="nfIsef" checked> Start with the 22 ISEF categories (you can edit them)</label>
+          <div style="margin-top:14px;"><button class="btn-primary" id="nfCreate" type="button">Start fair →</button></div>
+          <div class="msg-strip" id="nfMsg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETUP -->
+    <div class="portal-section" id="sec-setup">
+      <div class="section-heading">
+        <h2 id="setupTitle">Fair Setup</h2>
+        <p>Pick a fair on My Fairs first. Registration only opens when the status is Open and today is inside the registration dates.</p>
+      </div>
+      <div id="setupEmpty" class="empty-state"><p>Choose a fair on My Fairs to set it up.</p></div>
+      <div id="setupBody" style="display:none;">
+        <div class="card" style="max-width:780px;">
+          <div class="card-header"><h3>Join code</h3></div>
+          <div class="card-body">
+            <p class="text-sm">Give this code to students. They enter it under <strong>Register for a fair</strong> in the student portal. The fair is not listed publicly.</p>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:8px;">
+              <span class="col-mono" id="sJoinCode" style="font-size:1.6rem;letter-spacing:.2em;">–</span>
+              <button class="btn-xs" id="sCopyCode" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="max-width:780px;">
+          <div class="card-header"><h3>Details and dates</h3><span class="chip" id="sStatusChip"></span></div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="sName">Fair name <span class="req">*</span></label><input type="text" id="sName" maxlength="140"/></div>
+              <div class="form-group"><label class="form-label" for="sStatus">Status</label>
+                <select id="sStatus"><option value="draft">Draft (students can't register)</option><option value="open">Open</option><option value="closed">Closed</option><option value="archived">Archived</option></select>
+              </div>
+              <div class="form-group"><label class="form-label" for="sHost">Host school or organization</label><input type="text" id="sHost" maxlength="200"/></div>
+              <div class="form-group"><label class="form-label" for="sLevel">Level</label>
+                <select id="sLevel"><option value="school">School</option><option value="district">District</option><option value="regional">Regional</option><option value="state">State</option></select>
+              </div>
+              <div class="form-group"><label class="form-label" for="sCity">City</label><input type="text" id="sCity" maxlength="100"/></div>
+              <div class="form-group"><label class="form-label" for="sCounty">County</label><input type="text" id="sCounty" maxlength="100"/></div>
+              <div class="form-group"><label class="form-label" for="sDate">Fair date</label><input type="date" id="sDate"/></div>
+              <div class="form-group"><label class="form-label" for="sOpens">Registration opens</label><input type="date" id="sOpens"/></div>
+              <div class="form-group"><label class="form-label" for="sDeadline">Registration deadline</label><input type="date" id="sDeadline"/></div>
+              <div class="form-group"><label class="form-label" for="sTeam">Largest team</label>
+                <select id="sTeam"><option value="1">1 (no teams)</option><option value="2">2 students</option><option value="3">3 students</option></select>
+              </div>
+              <div class="form-group"><label class="form-label" for="sGradeMin">Lowest grade</label><input type="number" id="sGradeMin" min="1" max="12"/></div>
+              <div class="form-group"><label class="form-label" for="sGradeMax">Highest grade</label><input type="number" id="sGradeMax" min="1" max="12"/></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sDivisions">Divisions (optional, comma separated)</label>
+              <input type="text" id="sDivisions" placeholder="Junior (6-8), Senior (9-12)"/>
+            </div>
+            <button class="btn-primary" id="sSave" type="button">Save changes</button>
+            <div class="msg-strip" id="sMsg"></div>
+          </div>
+        </div>
+        <div class="card" style="max-width:780px;">
+          <div class="card-header"><h3>Categories</h3><button class="btn-xs" id="sIsef" type="button">Add missing ISEF categories</button></div>
+          <div class="card-body-flush"><table class="data-table"><thead><tr><th>Code</th><th>Category</th><th></th></tr></thead><tbody id="catRows"></tbody></table></div>
+          <div class="card-body">
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label" for="catName">New category</label><input type="text" id="catName" maxlength="100"/></div>
+              <div class="form-group"><label class="form-label" for="catCode">Short code (optional)</label><input type="text" id="catCode" maxlength="12"/></div>
+            </div>
+            <button class="btn-xs approve" id="catAdd" type="button">Add category</button>
+            <div class="msg-strip" id="catMsg"></div>
+          </div>
+        </div>
+        <div class="card" style="max-width:780px;">
+          <div class="card-header"><h3>Co-directors</h3></div>
+          <div class="card-body">
+            <p class="text-sm">Add another teacher or fair staff member who already has a FairGame account. They see everything you see for this fair.</p>
+            <div class="form-grid"><div class="form-group"><label class="form-label" for="coEmail">Their FairGame email</label><input type="email" id="coEmail"/></div></div>
+            <button class="btn-xs approve" id="coAdd" type="button">Add co-director</button>
+            <div class="msg-strip" id="coMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENTRIES -->
+    <div class="portal-section" id="sec-entries">
+      <div class="section-heading">
+        <h2 id="entriesTitle">Entries</h2>
+        <p>Accepting a project gives it a project number by category, like CHEM-004. A project returned to the student can be fixed and sent again while registration is open.</p>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card"><div class="kpi-card-n" id="kTotal">–</div><div class="kpi-card-l">Projects</div></div>
+        <div class="kpi-card"><div class="kpi-card-n" id="kWaiting">–</div><div class="kpi-card-l">Waiting on you</div></div>
+        <div class="kpi-card"><div class="kpi-card-n" id="kAccepted">–</div><div class="kpi-card-l">Accepted</div></div>
+        <div class="kpi-card"><div class="kpi-card-n" id="kStudents">–</div><div class="kpi-card-l">Students</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Projects</h3><button class="btn-xs" id="csvBtn" type="button">Download CSV</button></div>
+        <div class="card-body-flush"><table class="data-table">
+          <thead><tr><th>No.</th><th>Project</th><th>Students</th><th>Category</th><th>Teacher</th><th>Status</th><th></th></tr></thead>
+          <tbody id="entryRows"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="/portal-shared.js"></script>
+<script src="/portal-director.js"></script>
+</body>
+</html>
