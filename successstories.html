@@ -18,7 +18,6 @@
       gap: 48px;
       align-items: start;
       background: var(--green-900);
-      border-radius: 16px;
       overflow: hidden;
     }
     @media (max-width: 780px) {
@@ -83,7 +82,6 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 6px 14px;
-      border-radius: 4px;
       margin-top: 8px;
     }
 
@@ -97,7 +95,6 @@
     .story-card {
       background: var(--white);
       border: 1.5px solid var(--gray-100);
-      border-radius: 12px;
       padding: 28px 24px 20px;
       display: flex;
       flex-direction: column;
@@ -140,11 +137,29 @@
     }
     .story-badge:hover { color: var(--green-900); }
 
+    /* ── SCHOOLS ───────────────────────────────────────────────── */
+    .school-list { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .school-list li {
+      padding: 10px 16px; background: var(--white); border: 1.5px solid var(--gray-100);
+      border-left: 3px solid var(--green-600);
+      font-size: 0.9rem; font-weight: 600; color: var(--green-900);
+    }
+    .partner-card {
+      display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: end;
+      background: var(--white); border: 1.5px solid var(--gray-100); border-top: 3px solid var(--green-600);
+      padding: 32px;
+    }
+    .partner-card h3 { color: var(--green-900); margin: 6px 0 10px; }
+    .partner-card p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.7; margin: 0; max-width: 620px; }
+    .partner-card-actions { display: flex; flex-direction: column; gap: 10px; }
+    @media (max-width: 720px) {
+      .partner-card { grid-template-columns: 1fr; padding: 24px; }
+      .partner-card-actions .btn { text-align: center; }
+    }
     /* ── SHARE CTA ───────────────────────────────────────────── */
     .share-cta {
       background: var(--green-50);
       border: 1.5px solid var(--green-100);
-      border-radius: 12px;
       padding: 44px 40px;
       margin-top: 56px;
       text-align: center;
@@ -239,42 +254,20 @@
     <div class="reveal" style="margin-top:64px;">
       <span class="overline">School Programs</span>
       <h2 style="margin-bottom:24px;">Schools we've supported</h2>
-            <div class="stories-grid">
-        <div class="story-card">
-          <div class="story-school">Bath High School</div>
-          <div class="story-quote">We're actively recruiting school partners for the 2026-27 school year. Reach out to bring FairGame to your students.</div>
-          <div class="story-name">Apply for Partnership</div>
-          <a href="mailto:fairgameinitiative@outlook.com" class="story-badge" style="text-decoration:none;cursor:pointer;">Apply &rarr;</a>
+      <ul class="school-list">
+        <li>Bath High School</li>
+        <li>South Science and Technology Magnet</li>
+        <li>Metro City Schools</li>
+      </ul>
+      <div class="partner-card">
+        <div>
+          <span class="overline">2026&ndash;27 school partners</span>
+          <h3>Your school could be next</h3>
+          <p>We're looking for up to 10 school partners for the 2026&ndash;27 school year. The program is completely free and fully supported, and any school that wants to run a science fair qualifies, whether urban, rural, or suburban. We meet you where you are, whether you're starting from scratch or improving an existing program.</p>
         </div>
-        <div class="story-card">
-          <div class="story-school">South Science and Technology Magnet</div>
-          <div class="story-quote">Every school is different - we meet you where you are, whether you're starting from scratch or improving an existing program.</div>
-          <div class="story-name">Learn More</div>
-          <a href="/setupguide.html" class="story-badge" style="text-decoration:none;cursor:pointer;">Setup Guide &rarr;</a>
-        </div>
-        <div class="story-card">
-          <div class="story-school">Metro City Schools</div>
-          <div class="story-quote">FairGame is completely free. No fees, no strings - just support, resources, and mentorship for your students.</div>
-          <div class="story-name">Get Started</div>
-          <a href="mailto:fairgameinitiative@outlook.com" class="story-badge" style="text-decoration:none;cursor:pointer;">Contact Us &rarr;</a>
-        </div>
-        <div class="story-card">
-          <div class="story-school">Your School Here</div>
-          <div class="story-quote">Programs are launching across the country for 2026-27. Be part of the next cohort of FairGame partner schools.</div>
-          <div class="story-name">Join the Waitlist</div>
-          <a href="mailto:fairgameinitiative@outlook.com" class="story-badge" style="text-decoration:none;cursor:pointer;">Reach Out &rarr;</a>
-        </div>
-        <div class="story-card">
-          <div class="story-school">Your School Here</div>
-          <div class="story-quote">Whether urban, rural, or suburban - any school that wants to run a science fair qualifies for FairGame support.</div>
-          <div class="story-name">Any School, Any Size</div>
-          <a href="/starthere.html" class="story-badge" style="text-decoration:none;cursor:pointer;">Start Here &rarr;</a>
-        </div>
-        <div class="story-card">
-          <div class="story-school">Your School Here</div>
-          <div class="story-quote">We're looking for up to 10 school partners for the 2026-27 school year. Program is free and fully supported.</div>
-          <div class="story-name">Apply for partnership</div>
-          <a href="mailto:fairgameinitiative@outlook.com" class="story-badge" style="text-decoration:none;cursor:pointer;">Apply &rarr;</a>
+        <div class="partner-card-actions">
+          <a href="mailto:fairgameinitiative@outlook.com?subject=School%20Partnership" class="btn btn-primary">Apply for partnership &rarr;</a>
+          <a href="/setupguide.html" class="btn btn-outline">Read the Setup Guide</a>
         </div>
       </div>
     </div>
