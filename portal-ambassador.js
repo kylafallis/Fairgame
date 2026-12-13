@@ -30,7 +30,47 @@ async function loadStudents() {
   renderStudentTable(allStudents);
   renderHomeStats(allStudents);
   renderRecentStudents(allStudents.slice(0, 5));
+  renderNextSteps();
 }
+
+/* ── Next steps ──
+   The first two tick themselves off from the roster; the check-in call is
+   remembered on this device once a meeting request has been sent. */
+let showAllSteps = false;
+const stepKey = () => 'fg_amb_steps_' + (ambassadorId || 'demo');
+function stepStore() { try { return JSON.parse(localStorage.getItem(stepKey()) || '{}'); } catch (_) { return {}; } }
+function markStep(k) { const s = stepStore(); if (s[k]) return; s[k] = Date.now(); try { localStorage.setItem(stepKey(), JSON.stringify(s)); } catch (_) {} renderNextSteps(); }
+function renderNextSteps() {
+  const list = document.getElementById('nextStepsList'); if (!list) return;
+  const total = allStudents.length;
+  const missing = allStudents.filter(s => (s.paperwork_status || 'pending') === 'pending').length;
+  const steps = [
+    { title: 'Add your club members', go: () => openModal('addStudentModal'), cta: 'Add student',
+      desc: 'Put every student who is entering on your roster.', done: total > 0 },
+    { title: 'Upload paperwork for each student', go: () => showSection('documents', document.querySelector('[data-section=documents]')), cta: 'Upload',
+      desc: total ? `${missing} of ${total} students still need a permission slip or project proposal.` : 'Permission slips and project proposals, one set per student.',
+      done: total > 0 && missing === 0 },
+    { title: 'Schedule a check-in with the FairGame team', go: () => showSection('schedule', document.querySelector('[data-section=schedule]')), cta: 'Schedule',
+      desc: 'A short call to plan your fair and answer questions.', done: !!stepStore().meeting }
+  ];
+  const n = steps.filter(s => s.done).length;
+  document.getElementById('nextStepsCount').textContent = `${n} of ${steps.length} done`;
+  document.getElementById('nextStepsBar').style.width = (n / steps.length * 100) + '%';
+  const next = steps.findIndex(s => !s.done);
+  if (next === -1 && !showAllSteps) {
+    list.innerHTML = `<div class="steps-all">You're all set. Schedule a Meeting is always in the menu. <button class="btn-xs" onclick="toggleSteps()">Show steps</button></div>`;
+    return;
+  }
+  list.innerHTML = '<ol class="steps">' + steps.map((st, i) => `
+    <li class="step${st.done ? ' is-done' : ''}${i === next ? ' is-next' : ''}">
+      <span class="step-mark" aria-hidden="true">${st.done ? '✓' : i + 1}</span>
+      <div class="step-text"><div class="step-t">${st.title}${st.done ? '<span class="sr-only"> (done)</span>' : ''}</div><div class="step-d">${st.desc}</div></div>
+      ${st.done ? '' : `<button class="${i === next ? 'btn-primary' : 'btn-xs'}" data-step="${i}">${st.cta}</button>`}
+    </li>`).join('') + '</ol>';
+  list.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => steps[+b.dataset.step].go()));
+}
+function toggleSteps() { showAllSteps = !showAllSteps; renderNextSteps(); }
+window.toggleSteps = toggleSteps;
 
 function renderHomeStats(students) {
   document.getElementById('kStudents').textContent = students.length;
@@ -197,5 +237,6 @@ async function requestMeeting() {
   const body = encodeURIComponent(`Hi FairGame Team,\n\nI'd like to schedule a meeting on ${date} (${time}).\n\n${notes}`);
   window.open(`mailto:fairgameinitiative@outlook.com?subject=${sub}&body=${body}`);
   showMsg('schedMsg',"Request sent! We'll confirm within 48 hours.",'ok');
+  markStep('meeting');
 }
 window.requestMeeting = requestMeeting;

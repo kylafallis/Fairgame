@@ -73,14 +73,9 @@
         <div class="card-body-flush" id="recentStudentsTable"><div class="spinner-wrap"><div class="spinner"></div></div></div>
       </div>
       <div class="card">
-        <div class="card-header"><h3>Next Steps</h3></div>
-        <div class="card-body">
-          <div style="display:flex;flex-direction:column;gap:12px;" id="nextStepsList">
-            <div class="flex items-center gap-12"><div style="width:6px;height:6px;background:var(--g400);flex-shrink:0;"></div><span class="text-sm">Add all club members to your student roster</span></div>
-            <div class="flex items-center gap-12"><div style="width:6px;height:6px;background:var(--g400);flex-shrink:0;"></div><span class="text-sm">Upload permission slips and project proposals for each student</span></div>
-            <div class="flex items-center gap-12"><div style="width:6px;height:6px;background:var(--g400);flex-shrink:0;"></div><span class="text-sm">Schedule a check-in call with the FairGame team</span></div>
-          </div>
-        </div>
+        <div class="card-header"><h3>Next Steps</h3><span class="steps-count" id="nextStepsCount"></span></div>
+        <div class="steps-bar" aria-hidden="true"><i id="nextStepsBar"></i></div>
+        <div class="card-body" id="nextStepsList"></div>
       </div>
     </div>
 
