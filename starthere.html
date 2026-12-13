@@ -281,7 +281,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gray-400);
+      color: var(--gray-500);
       background: var(--white);
       border-bottom: 2px solid var(--gray-200);
       white-space: nowrap;
@@ -300,6 +300,35 @@
     .td-tbd { color: var(--gray-400); font-style: italic; }
     .td-link a { color: var(--green-600); font-size: 0.8rem; }
     .td-link a:hover { text-decoration: underline; }
+    /* Find your state */
+    .sh-dates-find { padding: 0 80px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .sh-dates-find label { font-size: 0.84rem; font-weight: 600; color: var(--gray-700); }
+    .sh-dates-find input { width: 260px; max-width: 100%; padding: 10px 12px; border: 1.5px solid var(--gray-300); border-radius: 3px; font: inherit; font-size: 16px; }
+    .sh-dates-find input:focus { outline: none; border-color: var(--green-600); }
+    .sh-dates-count { font-size: 0.8rem; color: var(--gray-500); }
+    .sh-dates-table tbody tr[hidden] { display: none; }
+    .sh-dates-none { padding: 18px 16px; color: var(--gray-500); font-size: 0.88rem; }
+    @media (max-width: 768px) { .sh-dates-find { padding: 0 24px 16px; } .sh-dates-find input { width: 100%; } }
+
+    /* Phones: each state becomes a small card, date first, instead of a
+       table that scrolls sideways with the date off screen. */
+    @media (max-width: 640px) {
+      .sh-dates-table { min-width: 0; }
+      .sh-dates-table thead { display: none; }
+      .sh-dates-table, .sh-dates-table tbody { display: block; }
+      .sh-dates-table tbody tr {
+        display: grid; grid-template-columns: 1fr auto; gap: 4px 12px;
+        padding: 14px 0; border-bottom: 1px solid var(--gray-200);
+      }
+      .sh-dates-table tbody tr:hover td { background: none; }
+      .sh-dates-table tbody td { padding: 0; border: none; }
+      .sh-dates-table .td-state { grid-column: 1; grid-row: 1; }
+      .sh-dates-table .td-date { grid-column: 2; grid-row: 1; text-align: right; }
+      .sh-dates-table .td-org { grid-column: 1 / -1; grid-row: 2; }
+      .sh-dates-table td:nth-child(4) { grid-column: 1; grid-row: 3; font-size: 0.8rem; color: var(--gray-500); }
+      .sh-dates-table td:nth-child(4)::before { content: 'ISEF affiliate: '; }
+      .sh-dates-table .td-link { grid-column: 2; grid-row: 3; text-align: right; }
+    }
     .state-badge {
       display: inline-block;
       background: var(--green-100);
@@ -683,6 +712,11 @@
     <p class="sh-dates-note">Dates are approximate and may shift year to year. Always confirm with your state affiliate's official website.</p>
   </div>
 
+  <div class="sh-dates-find">
+    <label for="stateFind">Find your state</label>
+    <input type="search" id="stateFind" placeholder="Type a state name or code" autocomplete="off" />
+    <span class="sh-dates-count" id="stateFindCount" role="status"></span>
+  </div>
   <div class="sh-dates-table-wrap">
     <table class="sh-dates-table">
       <thead>
@@ -747,7 +781,31 @@
         <tr><td class="td-state"><span class="state-badge">WY</span>Wyoming</td><td class="td-org">Wyoming Science Fair</td><td class="td-date">March</td><td>Yes</td><td class="td-link"><a href="https://wyomingacademyofscience.org" target="_blank" rel="noopener">wyomingacademyofscience.org</a></td></tr>
       </tbody>
     </table>
+    <p class="sh-dates-none" id="stateFindNone" hidden>No state matches that. Try the two-letter code, such as OH.</p>
   </div>
+  <script>
+  (function () {
+    var input = document.getElementById('stateFind');
+    if (!input) return;
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.sh-dates-table tbody tr'));
+    var count = document.getElementById('stateFindCount');
+    var none = document.getElementById('stateFindNone');
+    input.addEventListener('input', function () {
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var cell = tr.querySelector('.td-state');
+        var code = (cell.querySelector('.state-badge') || {}).textContent || '';
+        var name = cell.textContent.slice(code.length).toLowerCase();
+        var hit = !q || name.indexOf(q) === 0 || name.indexOf(' ' + q) > -1 || (q.length === 2 && code.toLowerCase() === q);
+        tr.hidden = !hit;
+        if (hit) shown++;
+      });
+      count.textContent = q ? shown + (shown === 1 ? ' state' : ' states') : '';
+      none.hidden = shown > 0;
+    });
+  })();
+  </script>
 
   <div class="sh-dates-note-banner">
     <strong>Dates are approximate.</strong> State science fair dates shift year to year. Always verify registration windows and fair dates with your state affiliate's official website. For state-specific pathways, district contacts, and registration info, visit the <a href="/stateresources.html">State Resources page</a> or email us at <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a>.
