@@ -97,7 +97,7 @@
     const low = m.fairs.filter(x => x.state === 'short'), nocount = m.fairs.filter(x => x.state === 'nocount'),
           nodate = m.fairs.filter(x => x.state === 'nodate'), clash = m.fairs.filter(x => x.clash);
     const out = [];
-    if (low.length) out.push(`<li><b>${low.length} fair${low.length > 1 ? 's are' : ' is'} short of judges.</b> Together they need ${low.reduce((a, x) => a + x.gap, 0)} more. Sharing the judge sign-up link in those counties is the quickest fix.</li>`);
+    if (low.length) out.push(`<li><b>${low.length} fair${low.length > 1 ? 's are' : ' is'} short of judges.</b> Together they need ${low.reduce((a, x) => a + x.gap, 0)} more. Sharing the judge sign-up link in those counties is the quickest fix. The <a href="/files/coordinators/fairgame-judge-recruitment-kit.pdf" target="_blank" rel="noopener">Judge Recruitment Kit</a> has messages you can copy.</li>`);
     if (clash.length) out.push(`<li><b>${clash.length} fairs fall on the same day in the same region.</b> They draw on one group of judges, so the counts above are split between them.</li>`);
     if (nocount.length) out.push(`<li><b>${nocount.length} fair${nocount.length > 1 ? 's have' : ' has'} not said how many judges ${nocount.length > 1 ? 'they need' : 'it needs'}.</b> About one judge for every five projects is a good starting number.</li>`);
     if (nodate.length) out.push(`<li><b>${nodate.length} fair${nodate.length > 1 ? 's have' : ' has'} no date.</b> ${nodate.length > 1 ? 'They stay' : 'It stays'} off the strip until a date is added.</li>`);
