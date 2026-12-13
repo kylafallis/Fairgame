@@ -27,7 +27,7 @@
     .tpl-hero-stats {
       display: flex; flex-direction: column; gap: 14px;
       padding: 28px 30px; background: rgba(255,255,255,.05);
-      border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.08);
     }
     .tpl-stat-row { display: flex; justify-content: space-between; align-items: baseline; }
     .tpl-stat-n { font-family: var(--ff-serif); font-size: 1.8rem; font-weight:700; color:var(--white); }
@@ -71,7 +71,7 @@
     .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .tpl-card {
       background: var(--white); border: 1.5px solid var(--gray-100);
-      border-radius: 10px; padding: 20px 20px 16px;
+      padding: 20px 20px 16px;
       display: flex; flex-direction: column; gap: 8px;
       transition: box-shadow .18s, border-color .18s;
     }
@@ -90,13 +90,13 @@
     .tpl-dl-btn {
       display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px;
       background: var(--green-600); color: var(--white);
-      border: none; border-radius: 4px; font-family: var(--ff-sans);
+      border: none; font-family: var(--ff-sans);
       font-size: .76rem; font-weight: 600; cursor: pointer; text-decoration: none;
       transition: background .15s; white-space: nowrap;
     }
     .tpl-dl-btn:hover { background: var(--green-700); }
-    .tpl-dl-btn.canva { background: #8B5CF6; }
-    .tpl-dl-btn.canva:hover { background: #7C3AED; }
+    .tpl-dl-btn.canva { background: var(--white); color: var(--green-700); box-shadow: inset 0 0 0 1.5px var(--green-600); }
+    .tpl-dl-btn.canva:hover { background: var(--green-50); }
     .tpl-dl-btn.canva-soon { background: var(--gray-300); color: var(--gray-600); cursor: default; }
     .tpl-dl-btn.external { background: var(--gray-500); }
     .tpl-dl-btn.external:hover { background: var(--gray-700); }
@@ -105,8 +105,8 @@
 
     /* ── CANVA BANNER ──────────────────────────────────────────── */
     .canva-banner {
-      background: linear-gradient(135deg, #5B21B6 0%, #8B5CF6 100%);
-      border-radius: 12px; padding: 32px 40px; margin-bottom: 56px;
+      background: var(--green-900); border-left: 4px solid var(--green-500);
+      padding: 32px 40px; margin-bottom: 56px;
       display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
     }
     @media (max-width: 600px) { .canva-banner { grid-template-columns: 1fr; padding: 24px; } }
@@ -114,11 +114,13 @@
     .canva-banner p  { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.6; margin: 0; }
     .canva-banner-btn {
       flex-shrink: 0; padding: 11px 22px; background: #fff;
-      color: #5B21B6; border: none; border-radius: 6px;
+      color: var(--green-700); border: none;
       font-family: var(--ff-sans); font-size: .84rem; font-weight: 700;
       cursor: pointer; text-decoration: none; white-space: nowrap; transition: opacity .15s;
     }
-    .canva-banner-btn:hover { opacity: .9; }
+    .canva-banner-btn:hover { background: var(--green-50); }
+    .canva-banner-btn:focus-visible { outline: 2px solid var(--green-400); outline-offset: 3px; }
+    .canva-banner.is-filtered .canva-banner-btn { display: none; }
   </style>
 </head>
 <body>
@@ -186,7 +188,7 @@
     <button class="tpl-filter-btn" onclick="filterCat('recruitment',this)">Judge Recruitment</button>
     <button class="tpl-filter-btn" onclick="filterCat('judge',this)">For Judges</button>
     <button class="tpl-filter-btn" onclick="filterCat('forms',this)">Forms</button>
-    <button class="tpl-filter-btn" onclick="filterCat('canva',this)">Canva Templates</button>
+    <button class="tpl-filter-btn" data-cat="canva" onclick="filterCat('canva',this)">Canva Templates</button>
   </div>
 </div>
 
@@ -197,9 +199,9 @@
   <div class="canva-banner" id="canva-library-banner">
     <div>
       <h3>Editable Canva Library</h3>
-      <p>Social media posts, letters, flyers, and display boards - all pre-designed and editable. Click any "Open in Canva" button below, or browse the full library. No design skills needed.</p>
+      <p>Designs you can edit, starting with a display board layout that has every required section already labeled. No design skills needed. More designs are on the way.</p>
     </div>
-    <button class="canva-banner-btn" onclick="openCanvaLibrary(event)">Browse Full Library →</button>
+    <button class="canva-banner-btn" onclick="openCanvaLibrary(event)">Show Canva templates →</button>
   </div>
 
   <!-- ── STUDENT RESOURCES ──────────────────────────────────────── -->
@@ -666,7 +668,7 @@
   </div>
 
   <!-- ── REQUEST A TEMPLATE ─────────────────────────────────────── -->
-  <div style="background:var(--green-50);border:1.5px solid var(--green-100);border-radius:12px;padding:40px;text-align:center;margin-top:24px;">
+  <div style="background:var(--green-50);border:1.5px solid var(--green-100);padding:40px;text-align:center;margin-top:24px;">
     <h3 style="font-family:var(--ff-serif);font-size:1.3rem;color:var(--green-900);margin:0 0 10px;">Don't see what you need?</h3>
     <p style="font-size:.9rem;color:var(--gray-500);line-height:1.7;max-width:480px;margin:0 auto 20px;">We're always adding new resources. Email us and we'll either point you to something that already exists or build it.</p>
     <a href="mailto:fairgameinitiative@outlook.com?subject=Template%20Request" class="btn btn-primary">Request a Template →</a>
@@ -750,7 +752,15 @@
 
   // ── Open full Canva library (placeholder until brand kit URL is ready)
   function openCanvaLibrary(e) {
-    alert('Full Canva library link coming soon! In the meantime, use the individual "Open in Canva" buttons below.');
+    // No full library link yet, so show the Canva templates on this page instead of a "coming soon" pop-up.
+    if (e) e.preventDefault();
+    const tab = document.querySelector('.tpl-filter-btn[data-cat="canva"]');
+    if (!tab) return;
+    filterCat('canva', tab);
+    const bar = tab.parentElement;
+    bar.scrollLeft = tab.offsetLeft - bar.clientWidth + tab.offsetWidth + 16;
+    const banner = document.getElementById('canva-library-banner');
+    window.scrollTo({ top: banner.getBoundingClientRect().top + window.scrollY - 140 });
   }
   window.openCanvaLibrary = openCanvaLibrary;
 
@@ -766,7 +776,9 @@
       // Show all sections but hide non-canva cards
       document.querySelectorAll('.tpl-section[data-cat]').forEach(s => s.classList.remove('hidden'));
       document.querySelectorAll('.tpl-card').forEach(card => {
-        card.style.display = card.querySelector('.tpl-dl-btn.canva') ? '' : 'none';
+        const isCanva = card.querySelector('.tpl-dl-btn.canva') ||
+          /canva/i.test((card.querySelector('.tpl-card-type') || {}).textContent || '');
+        card.style.display = isCanva ? '' : 'none';
       });
       // Hide sections with no visible cards
       document.querySelectorAll('.tpl-section[data-cat]').forEach(sec => {
@@ -781,7 +793,10 @@
 
     // Always show/hide the canva banner accordingly
     const banner = document.getElementById('canva-library-banner');
-    if (banner) banner.style.display = (cat === 'all' || cat === 'canva') ? '' : 'none';
+    if (banner) {
+      banner.style.display = (cat === 'all' || cat === 'canva') ? '' : 'none';
+      banner.classList.toggle('is-filtered', cat === 'canva');
+    }
   }
   window.filterCat = filterCat;
 </script>
