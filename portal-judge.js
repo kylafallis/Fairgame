@@ -2,9 +2,14 @@ let judgeRecord = null;
 let profileLocation = null;
 const EXP_LABELS = ['Biology / Life Sciences','Chemistry / Biochemistry','Physics / Engineering','Environmental Science','Computer Science / Math','Medicine / Health Sciences'];
 const DEMO_REQS = [
-  { id:'r1', school:'Bath High School',  fair_date:'2026-03-14', teacher_name:'Ms. Williams', teacher_email:'mwilliams@bath.edu', message:'35 projects across biology and environmental science.', status:'pending' },
-  { id:'r2', school:'Lima Senior HS',    fair_date:'2026-03-21', teacher_name:'Mr. Perez',    teacher_email:'jperez@lima.edu',    message:'District-level fair, all STEM fields.', status:'pending' },
+  { id:'r1', school:'Bath High School',  fair_date:'2027-03-13', teacher_name:'Ms. Williams', teacher_email:'mwilliams@bath.edu', message:'35 projects across biology and environmental science.', status:'pending' },
+  { id:'r2', school:'Lima Senior HS',    fair_date:'2027-03-20', teacher_name:'Mr. Perez',    teacher_email:'jperez@lima.edu',    message:'District-level fair, all STEM fields.', status:'pending' },
 ];
+
+// Request-card state, declared before requireAuth (see note below).
+let _lastReqs = [];
+const _esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS_WORD = { pending: 'Waiting for you', accepted: 'Accepted', declined: 'Declined' };
 
 // Declared before requireAuth: in preview mode it calls back synchronously,
 // before anything further down the file has been initialised.
@@ -28,6 +33,7 @@ requireAuth('judge', async (user) => {
     }
   }
   await loadRequests();
+  loadConfirmed();
   onSectionLoad('confirmed', loadConfirmed);
 });
 
@@ -229,33 +235,95 @@ async function loadRequests() {
     if (!container) return;
     const show = max ? reqs.slice(0, max) : reqs;
     if (!show.length) { container.innerHTML = `<div class="empty-state"><p>${emptyJoke}</p></div>`; return; }
-    container.innerHTML = show.map(r => `
-      <div class="card" style="margin:0;border-left:3px solid ${r.status==='pending'?'var(--g600)':'var(--gray-200)'};">
-        <div class="card-body">
-          <div class="flex justify-between items-center mb-4" style="flex-wrap:wrap;gap:6px;">
-            <span class="text-serif fw-600" style="color:var(--g900);font-size:.95rem;">${r.school}</span>
-            <span class="chip chip-${r.status}">${r.status}</span>
-          </div>
-          <div class="text-sm text-muted mb-4">Fair date: ${r.fair_date||'TBD'} · ${r.teacher_name} &lt;${r.teacher_email}&gt;</div>
-          ${r.message ? `<div class="text-sm" style="font-style:italic;color:var(--gray-500);margin-bottom:12px;">"${r.message}"</div>` : ''}
-          ${r.status==='pending' ? `<div class="flex gap-8"><button class="btn-primary" onclick="respond('${r.id}','${r.teacher_email}','accepted')" style="font-size:.78rem;padding:7px 14px;">Accept</button><button class="btn-outline" onclick="respond('${r.id}','${r.teacher_email}','declined')" style="font-size:.78rem;padding:7px 14px;">Decline</button></div>` : ''}
-        </div>
-      </div>`).join('');
+    container.innerHTML = show.map(reqCard).join('');
   };
+  _lastReqs = reqs;
 
   renderReqs(document.getElementById('homeRequests'), 3);
   renderReqs(document.getElementById('requestsList'), 0);
 }
 
-async function respond(reqId, teacherEmail, status) {
-  if (sb) await sb.from('judge_requests').update({ status, responded_at: new Date().toISOString() }).eq('id', reqId).catch(()=>{});
-  if (status === 'accepted' && teacherEmail) {
-    const name = document.getElementById('pName').value || 'the judge';
-    const sub  = encodeURIComponent('Science Fair Judge Confirmation');
-    const body = encodeURIComponent(`Hi,\n\nI'm happy to confirm - I'll be there to judge. Please send any materials I'll need.\n\nBest,\n${name}`);
-    window.open(`mailto:${teacherEmail}?subject=${sub}&body=${body}`);
+// ── Request cards ─────────────────────────────────────────────
+
+// "2026-03-14" -> "Sat, Mar 14, 2026" plus how far away it is
+function fairWhen(d) {
+  if (!d) return 'Date not set yet';
+  const t = new Date(String(d).slice(0, 10) + 'T00:00:00');
+  if (isNaN(t)) return _esc(d);
+  const nice = t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = Math.round((t - today) / 86400000);
+  const rel = days > 1 ? `in ${days} days` : days === 1 ? 'tomorrow' : days === 0 ? 'today' : 'already happened';
+  return `${nice} <span class="req-rel">· ${rel}</span>`;
+}
+
+function reqCard(r) {
+  const id = _esc(r.id);
+  const who = r.teacher_email
+    ? `<a href="mailto:${_esc(r.teacher_email)}">${_esc(r.teacher_name || r.teacher_email)}</a>`
+    : _esc(r.teacher_name || 'the teacher');
+  let actions = '';
+  if (r._confirmDecline) {
+    actions = `<div class="req-confirm" role="group" aria-label="Confirm decline">
+        <span>Decline ${_esc(r.school)}'s request?</span>
+        <button class="btn-outline req-danger" onclick="respond('${id}','declined')">Yes, decline</button>
+        <button class="btn-xs" onclick="cancelDecline('${id}')">Keep it</button></div>`;
+  } else if (r._justDone) {
+    const accepted = r.status === 'accepted';
+    actions = `<div class="req-done" role="status">
+        <span>${accepted ? 'Accepted. It is now in Confirmed Fairs.' : 'Declined.'}</span>
+        ${accepted && r.teacher_email ? `<a class="btn-xs" href="mailto:${_esc(r.teacher_email)}?subject=${encodeURIComponent('Science Fair Judge Confirmation')}&body=${encodeURIComponent(`Hi,\n\nI'm happy to confirm - I'll be there to judge. Please send any materials I'll need.\n\nBest,\n${document.getElementById('pName')?.value || ''}`)}">Email ${_esc(r.teacher_name || 'the teacher')}</a>` : ''}
+        <button class="btn-xs" onclick="respond('${id}','pending')">Undo</button></div>`;
+  } else if (r.status === 'pending') {
+    actions = `<div class="flex gap-8"><button class="btn-primary" onclick="respond('${id}','accepted')">Accept</button><button class="btn-outline" onclick="askDecline('${id}')">Decline</button></div>`;
   }
-  await loadRequests();
+  return `
+      <div class="card req-card req-${_esc(r.status)}">
+        <div class="card-body">
+          <div class="req-head">
+            <span class="req-school">${_esc(r.school)}</span>
+            <span class="chip chip-${_esc(r.status)}">${STATUS_WORD[r.status] || _esc(r.status)}</span>
+          </div>
+          <div class="req-when">${fairWhen(r.fair_date)}</div>
+          <div class="req-from">From ${who}</div>
+          ${r.message ? `<blockquote class="req-msg">${_esc(r.message)}</blockquote>` : ''}
+          ${actions}
+        </div>
+      </div>`;
+}
+
+function redrawReqs() {
+  const pending = _lastReqs.filter(r => r.status === 'pending').length;
+  document.getElementById('kPending').textContent = pending;
+  const badge = document.getElementById('reqBadge');
+  if (pending > 0) { badge.textContent = pending; badge.style.display = 'inline-block'; } else { badge.style.display = 'none'; }
+  const home = document.getElementById('homeRequests'), all = document.getElementById('requestsList');
+  if (home && _lastReqs.length) home.innerHTML = _lastReqs.slice(0, 3).map(reqCard).join('');
+  if (all && _lastReqs.length) all.innerHTML = _lastReqs.map(reqCard).join('');
+}
+
+function askDecline(reqId) {
+  _lastReqs.forEach(r => { r._confirmDecline = r.id === reqId; });
+  redrawReqs();
+}
+function cancelDecline(reqId) {
+  const r = _lastReqs.find(x => x.id === reqId); if (r) r._confirmDecline = false;
+  redrawReqs();
+}
+window.askDecline = askDecline;
+window.cancelDecline = cancelDecline;
+
+async function respond(reqId, status) {
+  const r = _lastReqs.find(x => x.id === reqId);
+  if (sb) {
+    const { error } = await sb.from('judge_requests')
+      .update({ status, responded_at: status === 'pending' ? null : new Date().toISOString() })
+      .eq('id', reqId);
+    if (error) { fgToast('That did not save. Please try again.', 'err'); return; }
+  }
+  if (r) { r.status = status; r._confirmDecline = false; r._justDone = status !== 'pending'; }
+  redrawReqs();
+  if (status === 'accepted' || status === 'pending') loadConfirmed();
 }
 window.respond = respond;
 
@@ -283,9 +351,9 @@ function setConfirmedTotals(n) {
 function renderConfirmed(reqs) {
   setConfirmedTotals(reqs.length);
   document.getElementById('confirmedTbody').innerHTML = reqs.map(r => `<tr>
-    <td class="col-name">${r.school}</td>
-    <td class="col-sm">${r.fair_date||'TBD'}</td>
-    <td class="col-sm">${r.teacher_name}</td>
+    <td class="col-name">${_esc(r.school)}</td>
+    <td class="col-sm">${fairWhen(r.fair_date)}</td>
+    <td class="col-sm">${_esc(r.teacher_name)}</td>
     <td><span class="chip chip-verified">Confirmed</span></td>
     <td><a href="/files/judges/2026-Judging-Score-Cards-Vertical-layout.pdf" target="_blank" class="btn-xs">Score Cards</a></td>
   </tr>`).join('');
