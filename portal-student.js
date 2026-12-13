@@ -96,6 +96,9 @@ requireAuth('student', async (user) => {
     section: document.getElementById('sec-plan'),
   });
   onSectionLoad('resources', () => markStep('resources'));
+  // Ready for the fair: reads the tools above, so it goes on after them and redraws on each visit to the dashboard.
+  window.FGReady?.mount({ anchor: document.getElementById('mpHomeCard') || document.querySelector('#sec-home .kpi-row'), plan: planAnswers });
+  onSectionLoad('home', () => window.FGReady?.refresh());
   loadMilestones();
   loadNotes();
   loadMessages();

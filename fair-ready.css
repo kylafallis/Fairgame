@@ -1,0 +1,24 @@
+/* FairGame student "Ready for the fair" card (fair-ready.js). Uses the portal colors and type. */
+.fr-count { font-size: .8rem; color: var(--gray-500); font-variant-numeric: lining-nums; }
+.fr-body { padding: 4px 22px 22px; }
+.fr-lead { margin: 0 0 18px; font-family: var(--ff-serif); font-size: 1.06rem; color: var(--g900); line-height: 1.45; font-variant-numeric: lining-nums; }
+.fr-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.fr-path::before { content: ''; position: absolute; left: 10%; right: 10%; top: 15px; height: 2px; background: var(--gray-200); }
+.fr-step { position: relative; }
+.fr-step button { font: inherit; width: 100%; background: none; border: 0; padding: 0 6px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; color: inherit; }
+.fr-step button:focus-visible { outline: 2px solid var(--g500); outline-offset: 2px; }
+.fr-mark { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--g400); background: var(--white); color: var(--g700); font-weight: 600; font-size: .82rem; position: relative; z-index: 1; font-variant-numeric: lining-nums; margin-bottom: 4px; }
+.fr-step.is-part .fr-mark { background: var(--g100); }
+.fr-step.is-done .fr-mark { background: var(--g700); border-color: var(--g700); color: var(--white); }
+.fr-step.is-next .fr-mark { border-color: var(--amber); box-shadow: 0 0 0 3px #fdecc8; }
+.fr-t { font-size: .88rem; font-weight: 600; color: var(--g900); }
+.fr-l { font-size: .76rem; color: var(--gray-500); line-height: 1.4; font-variant-numeric: lining-nums; }
+.fr-step.is-done .fr-l { color: var(--g700); }
+.fr-step button:hover .fr-t { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .fr-path { grid-template-columns: minmax(0, 1fr); }
+  .fr-path::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
+  .fr-step button { flex-direction: row; text-align: left; align-items: center; gap: 12px; padding: 7px 0; }
+  .fr-mark { margin: 0; flex: none; }
+  .fr-t { min-width: 76px; }
+}
