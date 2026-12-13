@@ -131,6 +131,7 @@ const R = [
   { id:'score-vert',       t:'2026 Score Cards, Vertical',         d:'The official 2026 score card, portrait layout.',                       h:J+'2026-Judging-Score-Cards-Vertical-layout.pdf', roles:['judge','student'], phase:'j-day', grades:ALL, tags:['in-person'] },
   { id:'score-horiz',      t:'2026 Score Cards, Horizontal',       d:'The same score card in landscape.',                                    h:J+'2026-Judging-Score-Cards-Horizontal-layout.pdf', roles:['judge'], phase:'j-day', grades:ALL, tags:['in-person'] },
   { id:'practice-score',   t:'Practice Scoring Sample',           d:'Score one sample grade 7 project, then compare with worked scores.',    h:J+'fairgame-practice-scoring-sample.pdf', roles:['judge'], phase:'j-calibrate', grades:ALL, tags:['first-time'] },
+  { id:'fair-scoring',     t:'Scoring Fairly',                    d:'The usual pulls on a score, help from home, and how to settle close calls.', h:J+'fairgame-scoring-fairly.pdf', roles:['judge'], phase:'j-calibrate', grades:ALL, tags:['first-time','in-person'] },
 
   // ── Ambassadors ──
   { id:'amb-one-pager',    t:'Student Ambassador Program One-Pager',d:'What ambassadors do, for you and your principal.',                     h:A+'fairgame-student-ambassador-program-one-pager.pptx', roles:['ambassador'], phase:'a-launch', grades:HS, tags:[] },
@@ -140,11 +141,13 @@ const R = [
   { id:'amb-cold-email',   t:'Cold Email to Researchers',          d:'Ask a professor or scientist to mentor or judge.',                     h:A+'fairgame-cold-email-to-researchers.docx', roles:['ambassador','student'], phase:'a-connect', grades:HS, tags:['mentor'] },
   { id:'amb-conversation', t:'Networking Conversation Starters',   d:'What to say when you meet a scientist in person.',                     h:A+'fairgame-networking-conversation-starters.docx', roles:['ambassador','student'], phase:'a-connect', grades:HS, tags:[] },
   { id:'amb-linkedin',     t:'LinkedIn Starter Kit',              d:'Set up a profile that shows your research.',                          h:A+'fairgame-linkedin-starter-kit.docx', roles:['ambassador'], phase:'a-connect', grades:HS, tags:[] },
+  { id:'amb-wrapup',       t:'Club Year-End Wrap-Up',              d:'Celebrate the year, learn what worked, and hand the club to next year.', h:A+'fairgame-club-year-end-wrap-up.pdf', roles:['ambassador'], phase:'a-after', grades:ALL, tags:[] },
   { id:'amb-mentor-thanks',t:'Mentor Thank-You Templates',         d:'Thank mentors and judges after the fair.',                             h:A+'fairgame-mentor-thank-you-templates.docx', roles:['ambassador','student'], phase:'a-after', grades:HS, tags:['mentor'] },
   { id:'amb-college',      t:'College Admissions Story Guide',     d:'Turn your science fair work into an application story.',               h:A+'fairgame-college-admissions-story-guide.docx', roles:['ambassador','student'], phase:'a-after', grades:[10,12], tags:['state','isef'] },
   // ── Mentors ──
   { id:'mentor-guide',     t:'Mentor Guide',                      d:'What a mentor does, how to run a check-in, and what to ask at each stage.', h:MN+'fairgame-mentor-guide.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:['new-mentor'] },
   { id:'mentor-planner',   t:'Mentor Session Planner',            d:'A first-session agenda, a check-in log and a before-the-fair list.',    h:MN+'fairgame-mentor-session-planner.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:[] },
+  { id:'mentor-questions', t:'Questions That Keep the Project Theirs', d:'Questions to ask in place of answers, for each stage of a project.', h:MN+'fairgame-questions-that-keep-it-theirs.pdf', roles:['mentor'], phase:'m-guide', grades:ALL, tags:[] },
 ];
 
 const api = { list: R, byId: Object.fromEntries(R.map(r => [r.id, r])) };
