@@ -56,6 +56,15 @@ requireAuth('student', async (user) => {
   renderNextSteps();
   window.FGPractice?.mount({ user, section: document.getElementById('sec-practice') });
   window.FGBoard?.mount({ user, section: document.getElementById('sec-board'), title: projectData?.title && projectData.title !== 'Demo Project' ? projectData.title : '' });
+  // Sources: the reading goal follows the plan (3 up to grade 6, 10 for ISEF, 5 otherwise).
+  window.FGSources?.mount({
+    user, section: document.getElementById('sec-sources'),
+    goal: () => {
+      let plan = {}; try { plan = JSON.parse(localStorage.getItem('fg_plan_student_' + (user?.id || 'demo')) || '{}'); } catch (_) {}
+      const g = parseInt(plan.grade || projectData?.grade, 10);
+      return g && g <= 6 ? 3 : plan.goal === 'isef' ? 10 : 5;
+    },
+  });
   window.FGDataLog?.mount({ user, section: document.getElementById('sec-datalog') });
   window.FGMyPlan?.mount({
     role: 'student', user,
@@ -63,6 +72,9 @@ requireAuth('student', async (user) => {
       const p = window.FGPractice?.stats() || {}, t = {};
       if (p.runs) t['practice:0'] = 'Timed in the Practice Room';
       if (p.notes >= 10) t['practice:1'] = 'Notes on ' + p.notes + ' questions in the Practice Room';
+      const src = window.FGSources?.stats();
+      if (src && src.noted >= src.goal) t['research:0'] = src.noted + ' sources with notes in Sources';
+      if (src && src.cited >= 1) t['research:2'] = 'Your reference list is started in Sources';
       if (window.FGDataLog?.stats().graphed) t['analysis:0'] = 'Averaged and graphed in the Data Log';
       const b = window.FGBoard?.stats();
       if (b && b.filled >= 6) t['display:0'] = 'Laid out in the Board Planner';
