@@ -852,3 +852,34 @@ function fgChip(status, label) {
 }
 window.fgStatusWord = fgStatusWord;
 window.fgChip = fgChip;
+
+// ── Tables on phones ──────────────────────────────────────────
+// Each cell is tagged with its column heading, so on narrow screens
+// portal.css can show every row as a small card with labels instead of a
+// table that hides columns off the right edge.
+function fgLabelTables(root) {
+  (root || document).querySelectorAll('table.data-table').forEach(t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    if (!heads.length) return;
+    t.classList.add('fg-cards');
+    t.querySelectorAll('tbody tr').forEach(tr => {
+      let i = 0;
+      [...tr.children].forEach(td => {
+        const span = +td.getAttribute('colspan') || 1;
+        if (span === 1 && heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]);
+        i += span;
+      });
+    });
+  });
+}
+window.fgLabelTables = fgLabelTables;
+(function () {
+  let queued = false;
+  const run = () => { queued = false; fgLabelTables(); };
+  const start = () => {
+    fgLabelTables();
+    new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(run); } })
+      .observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
