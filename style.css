@@ -872,3 +872,21 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
    To switch one on, put the profile link in its href. */
 .f-social a[href="#"], .f-social a[href=""] { display: none; }
 .f-social:not(:has(a:not([href="#"]):not([href=""]))) { display: none; }
+
+/* ── PRINT ───────────────────────────────────────────────────────
+   Teachers print the guides. Sections that fade in on scroll would
+   otherwise print blank if the reader never scrolled to them, and the
+   menu, footer and dark heroes waste ink. */
+@media print {
+  html.js .reveal, .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  nav, footer, .nav-mobile, .mobile-menu, .toc-return, .skip-link { display: none !important; }
+  body { background: #fff !important; color: #000; font-size: 11pt; }
+  body, section, main { padding-top: 0 !important; }
+  [class*="hero"] { background: #fff !important; color: #000 !important; padding: 0 0 12pt !important; min-height: 0 !important; }
+  [class*="hero"] h1, [class*="hero"] h2, [class*="hero"] p, [class*="hero"] span, [class*="hero"] div { color: #000 !important; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  li, tr, img, [class*="card"], [class*="step"], [class*="box"] { break-inside: avoid; page-break-inside: avoid; }
+  a { color: #000; }
+  [class*="hero"] .btn, [class*="hero"] button { display: none !important; }
+  .btn, button { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; }
+}
