@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/portal.css" />
+  <link rel="stylesheet" href="/state-season.css" />
   <style>
     .sp-preview { background:#1a3a1a; color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; font-size:.82rem; margin-bottom:18px; }
     .sp-preview strong { font-weight:600; }
@@ -80,6 +81,7 @@
     <div class="pnav-section" id="navStateName">My State</div>
     <a href="#home" class="pnav-link active" data-section="home"    data-label="Overview" onclick="showSection('home',this)">Overview <span class="pnav-badge" id="issueBadge" style="display:none;"></span></a>
     <a href="#fairs" class="pnav-link"        data-section="fairs"   data-label="Fairs"    onclick="showSection('fairs',this)">Fairs</a>
+    <a href="#season" class="pnav-link"        data-section="season"  data-label="Season"   onclick="showSection('season',this)">Season</a>
     <a href="#judges" class="pnav-link"        data-section="judges"  data-label="Judges"   onclick="showSection('judges',this)">Judges</a>
     <a href="#regions" class="pnav-link"        data-section="regions" data-label="Regions"  onclick="showSection('regions',this)">Regions</a>
     <a href="#team" class="pnav-link sp-team-link" data-section="team" data-label="Team" onclick="showSection('team',this)">Team &amp; Invitations</a>
@@ -162,6 +164,14 @@
     </div>
 
     <!-- JUDGES -->
+    <div class="portal-section" id="sec-season">
+      <div class="section-heading">
+        <h2>Season</h2>
+        <p>Every fair date in one place, and whether each fair has enough judges nearby</p>
+      </div>
+      <div id="seasonBody"></div>
+    </div>
+
     <div class="portal-section" id="sec-judges">
       <div class="section-heading"><h2>Judges</h2><p>Volunteer judges who live here. Contact details stay with the FairGame team; to reach a judge, ask us and we will pass your message on.</p></div>
       <div class="card">
@@ -845,5 +855,6 @@
 <script src="/portal-shared.js"></script>
 <script src="/geo.js"></script>
 <script src="/portal-state.js"></script>
+<script src="/state-season.js"></script>
 </body>
 </html>

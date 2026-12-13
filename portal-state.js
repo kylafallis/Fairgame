@@ -55,6 +55,9 @@ const DEMO_OVERVIEW = {
     { id: 'f1', slug: 'oh-northwest-district', name: 'Northwest District Science Day', level: 'district', county: 'Allen', city: 'Lima', event_start_date: '2027-03-06', verification_status: 'verified', judges_needed: true, judges_needed_count: 40, website_url: 'https://example.org', grade_min: 5, grade_max: 12, about: 'The district fair for eight counties in northwest Ohio.' },
     { id: 'f2', slug: 'oh-central-regional', name: 'Central Ohio Regional Science Fair', level: 'regional', county: 'Franklin', event_start_date: null, verification_status: 'lead', judges_needed: true },
     { id: 'f3', slug: 'oh-athens-county', name: 'Athens County Science Fair', level: 'district', county: 'Athens', event_start_date: '2027-02-20', verification_status: 'lead' },
+    { id: 'f4', slug: 'oh-lucas-county', name: 'Lucas County Science Fair', level: 'district', county: 'Lucas', city: 'Toledo', event_start_date: '2027-02-13', verification_status: 'verified', judges_needed: true, judges_needed_count: 2 },
+    { id: 'f5', slug: 'oh-wood-county', name: 'Wood County Science Fair', level: 'district', county: 'Wood', event_start_date: '2027-03-06', verification_status: 'verified', judges_needed: true, judges_needed_count: 1 },
+    { id: 'f6', slug: 'oh-delaware-county', name: 'Delaware County Science Fair', level: 'district', county: 'Delaware', event_start_date: '2027-04-10', verification_status: 'verified', judges_needed: true, judges_needed_count: 1 },
   ],
   judges: [
     { id: 'j1', name: 'Dr. Robert Davis', org: 'Ohio Northern University', city: 'Lima', county: 'Allen', expertise: ['Environmental Science'], status: 'active', available_level: 'Any level' },
@@ -105,7 +108,7 @@ requireAuth(['state_director', 'regional_coordinator'], async () => {
 
   setupChrome();
   onSectionLoad('home', loadOverview);
-  ['fairs', 'judges', 'regions', 'team'].forEach(s => onSectionLoad(s, () => { if (!SP.data) return loadOverview(); }));
+  ['fairs', 'season', 'judges', 'regions', 'team'].forEach(s => onSectionLoad(s, () => { if (!SP.data) return loadOverview(); }));
 });
 
 /* Labels, the admin preview bar, and what this person can change. */
@@ -211,6 +214,7 @@ function renderAll() {
   renderRegions();
   renderTeam();
   fillRegionSelects();
+  window.FGSeason?.render();
 }
 
 function fillRegionSelects() {

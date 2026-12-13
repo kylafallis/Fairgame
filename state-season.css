@@ -1,0 +1,55 @@
+/* FairGame state portal Season (state-season.js). Uses the portal colors and type. */
+.ss-card .card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ss-ics { font-size: .76rem; padding: 6px 12px; }
+.ss-ics[disabled] { opacity: .5; cursor: default; }
+
+.ss-strip { --lane: 150px; }
+.ss-months { position: relative; height: 18px; margin-left: var(--lane); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-500); font-weight: 600; }
+.ss-months span { position: absolute; top: 0; padding-left: 6px; }
+.ss-lane { display: grid; grid-template-columns: var(--lane) minmax(0, 1fr); align-items: stretch; border-top: var(--border); }
+.ss-lane:last-of-type { border-bottom: var(--border); }
+.ss-lane-name { padding: 16px 12px 16px 0; font-family: var(--ff-serif); font-weight: 600; font-size: .92rem; color: var(--g900); }
+.ss-lane-track { position: relative; min-height: 58px; }
+.ss-lane-track > i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--gray-100, #eef1ee); }
+.ss-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--amber); }
+
+.ss-fair { position: absolute; top: 29px; transform: translate(-50%, -9px); display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.ss-fair::before { content: ''; width: 14px; height: 14px; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--border-color, rgba(0,0,0,.12)); }
+.ss-fair span { font-size: .68rem; color: var(--gray-700); white-space: nowrap; font-variant-numeric: tabular-nums; background: #fff; padding: 0 3px; }
+.ss-fair:hover span, .ss-fair:focus-visible span { color: var(--g900); font-weight: 600; }
+.ss-fair:focus-visible { outline: 2px solid var(--g500); outline-offset: 2px; }
+.ss-ok::before, i.ss-ok { background: var(--g600); }
+.ss-short::before, i.ss-short { background: var(--coral, #e8827d); }
+.ss-nocount::before, i.ss-nocount { background: var(--amber); }
+
+.ss-key { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; margin-left: var(--lane); font-size: .76rem; color: var(--gray-500); }
+.ss-key span { display: inline-flex; align-items: center; gap: 6px; }
+.ss-key i { display: inline-block; width: 10px; height: 10px; }
+.ss-today-k { display: inline-block; width: 2px; height: 12px; background: var(--amber); }
+.ss-none { font-size: .88rem; color: var(--gray-500); }
+
+.ss-next { margin: 16px 0; }
+.ss-foot { padding: 0 20px 16px; }
+.ss-table td.col-sm { white-space: nowrap; }
+
+.ss-table td { vertical-align: top; }
+.ss-name { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--g900); cursor: pointer; text-align: left; }
+.ss-name:hover { color: var(--g700); text-decoration: underline; }
+.ss-sub { font-size: .74rem; color: var(--gray-500); margin-top: 2px; line-height: 1.4; }
+.chip.ss-chip-short { background: #fbe6e4; color: #9b3a33; }
+
+.ss-advice { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
+.ss-advice li { padding: 0 18px; border-left: var(--border); font-size: .86rem; line-height: 1.55; color: var(--gray-700); }
+.ss-advice li:first-child { border-left: 0; padding-left: 0; }
+.ss-advice b { display: block; margin-bottom: 2px; }
+@media (max-width: 640px) { .ss-advice li { border-left: 0; padding: 10px 0; border-top: var(--border); } .ss-advice li:first-child { border-top: 0; padding-top: 0; } }
+.ss-advice b { color: var(--g900); font-weight: 600; }
+.ss-good { font-size: .88rem; color: var(--g700); margin: 0; }
+.ss-small { font-size: .74rem; color: var(--gray-500); margin: 12px 0 0; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .ss-strip { --lane: 0px; }
+  .ss-lane { grid-template-columns: 1fr; }
+  .ss-lane-name { padding: 10px 0 0; font-size: .84rem; }
+  .ss-key { margin-left: 0; }
+}
