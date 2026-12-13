@@ -119,6 +119,10 @@ p { color: var(--gray-500); line-height: 1.75; }
 }
 .btn-primary { background: var(--green-600); color: var(--white); }
 .btn-primary:hover { background: var(--green-700); }
+/* White button for use on green bands. Was only in index.css, so on other
+   pages it showed as bare dark text on green. */
+.btn-white { background: var(--white); color: var(--green-700); }
+.btn-white:hover { background: var(--green-50); }
 
 .btn-outline {
   background: transparent;
