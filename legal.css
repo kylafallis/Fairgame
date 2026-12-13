@@ -2,11 +2,6 @@
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:var(--ff-sans);background:var(--gray-100);color:var(--gray-900);line-height:1.75;}
   /* Nav bar */
-  .top-bar{background:var(--g900);padding:14px 32px;display:flex;align-items:center;gap:12px;}
-  .top-bar a{color:rgba(255,255,255,.6);font-size:.82rem;text-decoration:none;}
-  .top-bar a:hover{color:#fff;}
-  .top-bar .sep{color:rgba(255,255,255,.3);}
-  .top-bar .brand{font-family:var(--ff-serif);font-weight:700;color:#fff;font-size:1rem;margin-right:auto;}
   /* Page hero */
   .hero{background:var(--g900);padding:48px 32px 36px;text-align:center;}
   .hero .label{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--g400);margin-bottom:10px;}
@@ -15,6 +10,7 @@
   /* Layout */
   .doc-wrap{max-width:780px;margin:0 auto;padding:48px 24px 80px;}
   .notice-box{background:var(--g50);border-left:4px solid var(--g600);padding:16px 20px;border-radius:2px;margin-bottom:36px;font-size:.88rem;color:var(--g700);}
+  .notice-box a{color:var(--g700);text-decoration:underline;text-underline-offset:2px;}
   .notice-box strong{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--g900);}
   /* TOC */
   .toc{background:#fff;border:1.5px solid var(--gray-200);padding:24px 28px;margin-bottom:40px;border-top:3px solid var(--g600);}
@@ -24,7 +20,7 @@
   .toc a{color:var(--g600);text-decoration:none;}
   .toc a:hover{text-decoration:underline;}
   /* Sections */
-  .doc-section{margin-bottom:44px;}
+  .doc-section{margin-bottom:44px;scroll-margin-top:88px;}
   .doc-section h2{font-family:var(--ff-serif);font-size:1.3rem;color:var(--g900);margin-bottom:14px;padding-bottom:8px;border-bottom:1.5px solid var(--gray-200);}
   .doc-section h3{font-family:var(--ff-sans);font-size:.95rem;font-weight:500;color:var(--g700);margin:18px 0 8px;}
   .doc-section p{font-size:.9rem;color:var(--gray-700);margin-bottom:12px;}
@@ -46,5 +42,3 @@
   .highlight-box{background:#fff;border:1.5px solid var(--gray-200);border-left:4px solid var(--g600);padding:16px 20px;margin:16px 0 20px;border-radius:2px;}
   .highlight-box p{margin-bottom:0;font-size:.88rem;}
   /* Footer */
-  footer{background:var(--g900);text-align:center;padding:24px;font-size:.78rem;color:rgba(255,255,255,.4);}
-  footer a{color:rgba(255,255,255,.6);}

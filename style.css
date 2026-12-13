@@ -736,6 +736,7 @@ footer { background: var(--green-900); border-top: 3px solid var(--green-600); p
 .f-col li a:hover { color: var(--white); }
 .footer-bottom { padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.56); }
+.footer-bottom div { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .footer-bottom a { font-size: 0.75rem; color: rgba(255,255,255,0.62); }
 .footer-bottom a:hover { color: var(--white); }
 

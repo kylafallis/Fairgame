@@ -661,7 +661,7 @@
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .footer-bottom p { font-size: 0.76rem; color: rgba(255,255,255,0.56); }
-    .footer-bottom a { font-size: 0.76rem; color: rgba(255,255,255,0.62); margin-left: 16px; }
+    .footer-bottom a { font-size: 0.76rem; color: rgba(255,255,255,0.62); }
     .footer-bottom a:hover { color: var(--white); }
 
     /*  REVEAL / ANIMATE  */
