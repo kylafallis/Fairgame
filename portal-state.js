@@ -728,7 +728,7 @@ async function retireFair() {
 window.retireFair = retireFair;
 
 /* ── Team ──────────────────────────────────────────────────────── */
-const INVITE_CHIP = { open: ['chip-interest', 'Waiting'], accepted: ['chip-active', 'Accepted'], expired: ['chip-inactive', 'Expired'], revoked: ['chip-declined', 'Withdrawn'] };
+const INVITE_CHIP = { open: ['chip-wait', 'Waiting'], accepted: ['chip-active', 'Accepted'], expired: ['chip-inactive', 'Expired'], revoked: ['chip-declined', 'Withdrawn'] };
 function renderTeam() {
   const d = SP.data;
   const regionName = id => (d.regions || []).find(r => r.id === id)?.name || '';

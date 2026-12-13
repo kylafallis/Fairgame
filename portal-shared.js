@@ -822,3 +822,33 @@ function generateJudgeCode(expertise = [], county = '') {
   return `${prefix}-${dist}${fips}-${rnd}`;
 }
 window.generateJudgeCode = generateJudgeCode;
+// ── Status labels ─────────────────────────────────────────────
+// One look for each status across every portal. Four tones:
+// wait (amber: someone still has to act), ok (green: done or live),
+// off (gray: ended), info (outline: a plain tag).
+const FG_STATUS = {
+  pending: ['wait', 'Pending'], interest: ['wait', 'Interested'], unverified: ['wait', 'Needs review'],
+  lead: ['wait', 'Not verified'], requested: ['wait', 'Requested'], in_review: ['wait', 'In review'],
+  open: ['wait', 'Waiting'], uploaded: ['wait', 'Uploaded'], new: ['wait', 'New'], stale: ['wait', 'Out of date'],
+  needs_research: ['wait', 'Needs research'], todo: ['wait', 'To do'], doing: ['wait', 'In progress'],
+  accepted: ['ok', 'Accepted'], active: ['ok', 'Active'], verified: ['ok', 'Verified'], approved: ['ok', 'Approved'],
+  cleared: ['ok', 'Cleared'], completed: ['ok', 'Completed'], done: ['ok', 'Done'], published: ['ok', 'Published'],
+  waived: ['ok', 'Waived'], confirmed: ['ok', 'Confirmed'],
+  declined: ['off', 'Declined'], rejected: ['off', 'Not approved'], inactive: ['off', 'Inactive'], expired: ['off', 'Expired'],
+  revoked: ['off', 'Withdrawn'], retired: ['off', 'Retired'], closed: ['off', 'Closed'], dismissed: ['off', 'Dismissed'],
+  superseded: ['off', 'Replaced'], paused: ['off', 'Paused'], skipped: ['off', 'Skipped'],
+  planning: ['info', 'Planning']
+};
+function fgStatusWord(status) {
+  const k = String(status ?? '').trim().toLowerCase();
+  if (FG_STATUS[k]) return FG_STATUS[k][1];
+  return k ? k.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()) : '–';
+}
+function fgChip(status, label) {
+  const k = String(status ?? '').trim().toLowerCase();
+  const tone = (FG_STATUS[k] || ['info'])[0];
+  const text = String(label || fgStatusWord(k)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<span class="chip chip-${tone}">${text}</span>`;
+}
+window.fgStatusWord = fgStatusWord;
+window.fgChip = fgChip;

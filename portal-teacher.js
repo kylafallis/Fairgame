@@ -48,12 +48,12 @@ function prefillFair(fair) {
   const days = fair.fair_date ? Math.ceil((new Date(fair.fair_date) - new Date()) / 86400000) : null;
   document.getElementById('kFairDate').textContent  = days && days > 0 ? days : '–';
   document.getElementById('kStudents').textContent  = fair.student_count || '–';
-  document.getElementById('kStatus').textContent    = fair.status || 'Planning';
+  document.getElementById('kStatus').textContent    = fgStatusWord(fair.status || 'planning');
   document.getElementById('kConfirmed').textContent = '0';
   document.getElementById('teacherKpis').style.display = '';
   document.getElementById('fairAlert').style.display = 'none';
   const chip = document.getElementById('fairStatusChip');
-  chip.textContent = fair.status || 'planning'; chip.className = 'chip chip-' + (fair.status || 'planning'); chip.style.display = 'inline-block';
+  chip.outerHTML = fgChip(fair.status || 'planning').replace('<span ', '<span id="fairStatusChip" ');
   const summary = document.getElementById('fairSummary');
   summary.innerHTML = `<div class="detail-grid">
     <div><div class="detail-item-label">School</div><div class="detail-item-value">${fair.school_name}</div></div>
@@ -230,7 +230,7 @@ function renderTeacherStudentTable(students) {
     <td class="col-sm">${s.grade_level||'–'}</td>
     <td class="col-sm">${s.project_title||'<em class="text-muted">Not set</em>'}</td>
     <td class="col-sm">${s.project_field||'–'}</td>
-    <td><span class="chip chip-${s.paperwork_status||'pending'}">${s.paperwork_status||'pending'}</span></td>
+    <td>${fgChip(s.paperwork_status||'pending')}</td>
     <td><button class="btn-xs" onclick="showSection('documents',document.querySelector('[data-section=documents]'))">Upload</button></td>
   </tr>`).join('');
 }

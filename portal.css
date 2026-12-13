@@ -487,21 +487,22 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 /* ── Status chips ────────────────────────────────────────────── */
 .chip {
   display: inline-block;
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 2px;
+  border: 1px solid transparent;
+  line-height: 1.5;
+  white-space: nowrap;
 }
-.chip-pending  { background: var(--amber-light); color: #92400e; }
-.chip-accepted { background: var(--g100);  color: var(--g700); }
-.chip-active   { background: var(--g100);  color: var(--g700); }
-.chip-verified { background: #d1fae5;       color: #065f46; }
-.chip-declined { background: var(--gray-100); color: var(--gray-500); }
-.chip-interest { background: #e0f2fe;       color: #0369a1; }
-.chip-unverified { background: #fef3c7;     color: #92400e; }
-.chip-planning { background: #ede9fe;       color: #5b21b6; }
+/* Four tones, one meaning each, in every portal:
+   waiting on someone (amber), done or live (green), ended (gray), plain tag (outline). */
+.chip-wait, .chip-pending, .chip-unverified { background: var(--amber-light); color: #92400e; }
+.chip-ok, .chip-accepted, .chip-active, .chip-verified { background: var(--g100); color: var(--g700); }
+.chip-off, .chip-declined, .chip-inactive { background: var(--gray-100); color: var(--gray-500); }
+.chip-info, .chip-interest, .chip-planning { background: var(--white); color: var(--g700); border-color: var(--g200, #c8dcc8); }
 
 /* ── Buttons ─────────────────────────────────────────────────── */
 .btn-primary {
@@ -868,7 +869,6 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 .fg-loc-hint { font-size: 0.76rem; color: var(--g600); margin-top: 6px; min-height: 1em; }
 .fg-loc-hint.warn { color: var(--red); }
 
-.chip-inactive { background: var(--gray-100); color: var(--gray-500); }
 
 /* ── Toast ──────────────────────────────────────────────────────
    Feedback that stays where the admin is looking. The old message

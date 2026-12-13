@@ -47,7 +47,7 @@ function renderRecentStudents(students) {
     <tbody>${students.map(s => `<tr>
       <td class="col-name">${s.full_name}</td>
       <td class="col-sm text-muted">${s.project_title || '<em>Not set</em>'}</td>
-      <td><span class="chip chip-${s.paperwork_status||'pending'}">${s.paperwork_status||'pending'}</span></td>
+      <td>${fgChip(s.paperwork_status||'pending')}</td>
     </tr>`).join('')}</tbody>
   </table>`;
 }
@@ -64,7 +64,7 @@ function renderStudentTable(students) {
     <td class="col-sm">${s.grade_level || '–'}</td>
     <td class="col-sm" style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.project_title || '<span class="text-muted"><em>Not set</em></span>'}</td>
     <td class="col-sm text-muted">${s.project_field || '–'}</td>
-    <td><span class="chip chip-${s.paperwork_status||'pending'}">${s.paperwork_status||'pending'}</span></td>
+    <td>${fgChip(s.paperwork_status||'pending')}</td>
     <td class="col-sm">${s.mentor_id ? '<span class="text-green">Assigned</span>' : '<span class="text-muted">None</span>'}</td>
     <td style="white-space:nowrap;">
       <button class="btn-xs" onclick="openUploadFor('${s.id}','${(s.full_name||'').replace(/'/g,"\\'")}')">Upload</button>

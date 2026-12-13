@@ -353,7 +353,7 @@ function renderApprovals() {
         <td class="col-sm">${a.school ? esc(a.school) : '<span style="color:var(--red);font-style:italic;">Not given</span>'}</td>
         <td><span class="chip chip-interest">${esc(a.type)}</span></td>
         <td class="col-sm">${new Date(a.created_at).toLocaleDateString()}</td>
-        <td><span class="chip chip-${esc(a.status)}">${esc(a.status)}</span></td>
+        <td>${fgChip(a.status)}</td>
         <td style="white-space:nowrap;display:flex;gap:6px;" onclick="event.stopPropagation();">
           ${a.status==='pending'||a.status==='interest' ? `<button class="btn-xs approve" onclick="approveUser('${esc(a.id)}')">Approve</button>` : ''}
           <button class="btn-xs danger" onclick="rejectUser('${esc(a.id)}')">Reject</button>
@@ -481,7 +481,7 @@ function openPortfolio(id) {
       <h3 style="margin:0;">${esc(a.name || 'No name given')}</h3>
       <div class="pf-chips">
         <span class="chip chip-interest">${esc(a.type)}</span>
-        <span class="chip chip-${esc(a.status)}">${esc(a.status)}</span>
+        ${fgChip(a.status)}
       </div>
     </div>
     <div class="pf-group">
@@ -604,7 +604,7 @@ function renderSchools(data) {
         <td class="col-sm">${s.fair_date||'TBD'}</td>
         <td class="col-sm">${s.student_count||'–'}</td>
         <td class="col-sm">${s.county||'–'}</td>
-        <td><span class="chip chip-${s.status||'planning'}">${s.status||'planning'}</span></td>
+        <td>${fgChip(s.status||'planning')}</td>
       </tr>`).join('');
 }
 
@@ -1452,7 +1452,7 @@ function renderMentors(data) {
         <td class="col-sm">${m.school||'–'}</td>
         <td class="col-sm" style="color:var(--g700);font-weight:500;">${m.total_hours||0}h</td>
         <td class="col-sm">${m.session_count||0}</td>
-        <td><span class="chip chip-${m.status==='active'?'active':'declined'}">${m.status}</span></td>
+        <td>${fgChip(m.status)}</td>
       </tr>`).join('');
 }
 
@@ -1685,7 +1685,7 @@ function renderConvos() {
             ${esc(c.school || 'School not listed')}${c.topic ? ' · ' + esc(c.topic) : ''}
           </div>
         </div>
-        <span class="chip chip-${c.status === 'active' ? 'active' : 'interest'}">${esc(c.status)}</span>
+        ${fgChip(c.status)}
         ${!c.teacher_assigned ? '<span class="chip chip-interest" title="Nobody at the school can read this thread">No teacher</span>' : ''}
         <span class="text-xs text-muted" style="white-space:nowrap;">
           ${c.message_count || 0} message${c.message_count === 1 ? '' : 's'} · last ${last}
@@ -1828,7 +1828,7 @@ async function loadStates() {
     const now = Date.now();
     document.getElementById('dirInvitesTbody').innerHTML = rows.map(i => {
       const status = i.revoked_at ? ['chip-declined', 'Withdrawn'] : i.accepted_at ? ['chip-active', 'Accepted']
-        : Date.parse(i.expires_at) < now ? ['chip-inactive', 'Expired'] : ['chip-interest', 'Waiting'];
+        : Date.parse(i.expires_at) < now ? ['chip-inactive', 'Expired'] : ['chip-wait', 'Waiting'];
       const open = status[1] === 'Waiting';
       return `<tr>
         <td class="col-name">${esc(i.full_name || i.email)}<div class="text-xs text-muted">${esc(i.email)}</div></td>

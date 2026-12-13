@@ -83,7 +83,7 @@ function mtRenderMentorships(elId, rows, role, onPick) {
           <div class="text-serif fw-600" style="font-size:.95rem;color:var(--g900);">${mtEsc(other)}</div>
           <div class="text-sm text-muted">${mtEsc(m.topic || m.field || 'Topic not set')}</div>
         </div>
-        <span class="chip chip-${open ? 'active' : 'interest'}">${mtEsc(state)}</span>
+        <span class="chip chip-${open ? 'ok' : m.status === 'paused' ? 'off' : 'wait'}">${mtEsc(state)}</span>
         ${open
           ? `<button class="btn-primary" style="font-size:.78rem;padding:7px 14px;" onclick="mtOpenThread('${mtEsc(m.id)}','${mtEsc(other)}')">Open messages</button>`
           : `<span class="text-xs text-muted" style="max-width:230px;">${
