@@ -185,7 +185,13 @@
     }
     .form-msg.success { background: var(--green-50); color: var(--green-800); display: block; }
     .form-msg.error { background: #fef2f2; color: #991b1b; display: block; }
-  </style>
+  
+/* Links inside checkbox labels, such as the Code of Conduct, look like links. */
+.checkbox-row label a { color: var(--green-600); text-decoration: underline; text-underline-offset: 2px; }
+/* Mentor matching paused: shown only while the #mrPaused notice is on the page. */
+.mr-paused-note { display: none; font-size: 0.84rem; color: #92400e; background: #fffbeb; border-left: 3px solid #d97706; padding: 10px 14px; margin: 0 0 14px; }
+body:has(#mrPaused) .mr-paused-note { display: block; }
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -227,8 +233,10 @@
   </div>
 </nav>
 
-<!-- Mentor program status notice. Delete this block when matching reopens. -->
-<div class="notice-banner">
+<!-- Mentor program status notice. Delete this block when matching reopens.
+     While it is on the page, a note sits above Submit Mentor Application; it
+     goes away by itself once this block is deleted. -->
+<div class="notice-banner" id="mrPaused">
   <div class="notice-banner-inner">
     <span class="notice-banner-icon" aria-hidden="true">&#9432;</span>
     <p><strong>Our mentor and mentee program is being updated.</strong>
@@ -397,7 +405,7 @@
           <input type="password" id="jPwConfirm" placeholder="Repeat password" autocomplete="new-password" />
         </div>
         <div class="form-row">
-          <div class="checkbox-row"><input type="checkbox" id="jConduct"><label for="jConduct">I have read and agree to the <a href="/files/judges/fairgame-judge-code-of-conduct.pdf" target="_blank" rel="noopener">FairGame Judge Code of Conduct</a>. *</label></div>
+          <div class="checkbox-row"><input type="checkbox" id="jConduct"><label for="jConduct">I have read and agree to the <a href="/files/judges/fairgame-judge-code-of-conduct.pdf" target="_blank" rel="noopener">FairGame Judge Code of Conduct</a> (PDF). *</label></div>
         </div>
         <button class="btn btn-primary" id="jSubmit" onclick="submitJudge()" style="width:100%;justify-content:center;">Submit Judge Application &rarr;</button>
         <div id="judgeMsg" class="form-msg"></div>
@@ -429,6 +437,7 @@
           <select id="mFormat"><option value="">Select...</option><option>Virtual only</option><option>In-person (local)</option><option>Either works</option></select>
         </div>
         <div class="form-row"><label for="mBio" class="form-label">Brief bio / relevant background *</label><textarea id="mBio" data-name="Brief bio" rows="4" placeholder="Tell us about your background and why you want to mentor a student. This helps us with our review."></textarea></div>
+        <p class="mr-paused-note">Mentor matching is paused for now, so it may be a while before you are matched with a student.</p>
         <button class="btn btn-primary" onclick="submitMentor()" style="width:100%;justify-content:center;">Submit Mentor Application &rarr;</button>
         <div id="mentorMsg" class="form-msg"></div>
       </div>
