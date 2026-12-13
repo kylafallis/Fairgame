@@ -58,9 +58,9 @@
     <div class="report-year">2026</div>
     <div class="report-hero-inner">
       <div>
-        <div class="report-date">Annual Impact Report · Published March 2026</div>
-        <h1>Impact Report<br><em>2025–2026</em></h1>
-        <p>FairGame Initiative's first full program year - schools supported, students reached, resources delivered, and judges matched across Ohio.</p>
+        <div class="report-date" id="reportAsOf">Live figures</div>
+        <h1>Impact Report<br><em>2026</em></h1>
+        <p>What FairGame Initiative has done since the site began keeping records in March 2026: the schools we work with, the students at those schools, the resources people downloaded and the judges who signed up.</p>
       </div>
       <button class="print-btn" onclick="window.print()">Print / Export PDF</button>
     </div>
@@ -72,57 +72,62 @@
 
     <!-- KPIs -->
     <div class="kpi-grid reveal" id="kpiGrid">
-      <div class="kpi"><div class="kpi-n" id="kpiSchools">–</div><div class="kpi-l">Schools Supported</div><div class="kpi-delta" id="kpiSchoolsDelta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiStudents">–</div><div class="kpi-l">Students Reached (est.)</div><div class="kpi-delta" id="kpiStudentsDelta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiDownloads">–</div><div class="kpi-l">Resources Downloaded</div><div class="kpi-delta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiJudges">–</div><div class="kpi-l">Judges Registered</div><div class="kpi-delta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiMentors">–</div><div class="kpi-l">Active Mentorships</div><div class="kpi-delta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiMentorHours">–</div><div class="kpi-l">Mentorship Hours</div><div class="kpi-delta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiPortal">–</div><div class="kpi-l">Portal Members</div><div class="kpi-delta"></div></div>
-      <div class="kpi"><div class="kpi-n" id="kpiSubscribers">–</div><div class="kpi-l">Email Subscribers</div><div class="kpi-delta"></div></div>
+      <div class="kpi"><div class="kpi-n" id="kpiSchools">–</div><div class="kpi-l">Partner Schools</div><div class="kpi-delta" id="kpiSchoolsDelta"></div></div>
+      <div class="kpi"><div class="kpi-n" id="kpiStudents">–</div><div class="kpi-l"><a href="#studentsNote" class="kpi-link">Students Reached</a></div><div class="kpi-delta" id="kpiStudentsDelta"></div></div>
+      <div class="kpi"><div class="kpi-n" id="kpiJudges">–</div><div class="kpi-l">Judges Signed Up</div><div class="kpi-delta"></div></div>
+      <div class="kpi"><div class="kpi-n" id="kpiStates">–</div><div class="kpi-l">States With Judges</div><div class="kpi-delta"></div></div>
+      <div class="kpi" data-admin><div class="kpi-n" id="kpiDownloads">–</div><div class="kpi-l">Resources Downloaded</div><div class="kpi-delta"></div></div>
+      <div class="kpi" data-admin><div class="kpi-n" id="kpiViews">–</div><div class="kpi-l">Page Views</div><div class="kpi-delta" id="kpiViewsDelta"></div></div>
+      <div class="kpi" data-admin><div class="kpi-n" id="kpiMentorVolunteers">–</div><div class="kpi-l">Mentor Volunteers</div><div class="kpi-delta"></div></div>
+      <div class="kpi" data-admin><div class="kpi-n" id="kpiPairs">–</div><div class="kpi-l">Mentorship Pairs</div><div class="kpi-delta" id="kpiPairsDelta"></div></div>
+    </div>
+
+    <div class="report-notes">
+      <p id="studentsNote"><strong>What "students reached" means.</strong> It is the total enrollment of the schools FairGame works with, taken from federal school records (NCES Common Core of Data, 2024–25). It counts every student at those schools who can take part in the fair we help run, not only the students who entered a project. Each school's source is linked in the table below.</p>
+      <p id="adminNote" class="admin-note" hidden>Site visits, downloads, mentorships and sign-ups show here when you <a href="/login.html">sign in with an admin account</a>.</p>
     </div>
 
     <div class="report-grid">
 
       <!-- Monthly engagement chart -->
-      <div class="report-card">
+      <div class="report-card" data-admin>
         <h3>Monthly Website Activity</h3>
         <p>Page views and quiz completions by month</p>
         <div class="chart-wrap"><canvas id="activityChart"></canvas></div>
       </div>
 
       <!-- Resource downloads by type -->
-      <div class="report-card">
+      <div class="report-card" data-admin>
         <h3>Top Downloaded Resources</h3>
-        <p>Most-accessed materials this year</p>
+        <p>The six most downloaded guides and forms</p>
         <div id="downloadBars" style="margin-top:8px;"></div>
       </div>
 
       <!-- Quiz role breakdown -->
-      <div class="report-card">
-        <h3>Visitor Roles</h3>
-        <p>Who is using FairGame (from quiz completions)</p>
+      <div class="report-card" data-admin>
+        <h3>Who Took the Quiz</h3>
+        <p>The role people chose on the "Where do I start?" quiz</p>
         <div class="chart-wrap"><canvas id="rolesChart"></canvas></div>
       </div>
 
       <!-- School partnerships -->
       <div class="report-card">
-        <h3>School Partnerships</h3>
-        <p>Status of all schools in the program</p>
+        <h3>Partner Schools</h3>
+        <p>Schools we work with and how many students each one has</p>
         <div id="schoolTable" style="overflow-x:auto;"><div class="loading-overlay">Loading...</div></div>
       </div>
 
       <!-- Mentorship summary -->
-      <div class="report-card">
+      <div class="report-card" data-admin>
         <h3>Mentorship Program</h3>
-        <p>Student-mentor pairs and milestone completion</p>
+        <p>Student and mentor pairs, and the sessions they have logged</p>
         <div id="mentorshipSummary"></div>
       </div>
 
       <!-- Judge requests -->
       <div class="report-card">
-        <h3>Judge Network Activity</h3>
-        <p>Match requests sent and response rates</p>
+        <h3>Judge Network</h3>
+        <p>Volunteer judges listed on the judge map</p>
         <div id="judgeActivity"></div>
       </div>
 
@@ -135,16 +140,16 @@
       </div>
 
       <!-- Portal signups breakdown -->
-      <div class="report-card">
-        <h3>Portal Signups by Type</h3>
-        <p>Teacher, ambassador, judge, and mentor accounts created</p>
+      <div class="report-card" data-admin>
+        <h3>Sign-up Requests by Type</h3>
+        <p>Requests sent through the site to join as a teacher, mentor or ambassador, or to get a mentor</p>
         <div class="chart-wrap"><canvas id="portalChart"></canvas></div>
       </div>
 
       <!-- Looking ahead -->
-      <div class="report-card">
+      <div class="report-card" data-admin>
         <h3>2026&ndash;27 Goals</h3>
-        <p>Targets for next program year</p>
+        <p>Where each figure stands now against next year's target</p>
         <div id="goalsTable" style="margin-top:4px;"></div>
       </div>
 

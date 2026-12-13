@@ -68,3 +68,35 @@
   .kpi:nth-child(2n) { border-right: none; }
   .kpi:nth-last-child(-n+2) { border-bottom: none; }
 }
+
+/* Live report: notes, small stat boxes, school table and goals */
+.kpi[hidden], .report-card[hidden] { display: none; }
+.kpi-public .kpi { border-bottom: none; }
+@media (max-width: 760px) { .kpi-public .kpi:nth-child(-n+2) { border-bottom: var(--border); } }
+.kpi-link { color: inherit; text-decoration: underline; text-decoration-color: var(--gray-300); text-underline-offset: 3px; }
+.kpi-link:hover { color: var(--green-700); text-decoration-color: var(--green-600); }
+.report-notes { margin: -24px 0 40px; max-width: 760px; }
+.report-notes p { font-size: 0.86rem; line-height: 1.6; color: var(--gray-700); margin: 0 0 10px; }
+.report-notes strong { color: var(--green-900); font-weight: 500; }
+.admin-note { border-left: 3px solid var(--green-600); background: var(--green-50); padding: 10px 14px; }
+.admin-note a, .table-simple a { color: var(--green-700); text-decoration: underline; text-underline-offset: 2px; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat-box { border: var(--border); padding: 12px; text-align: center; }
+.stat-n { font-family: var(--ff-serif); font-size: 1.6rem; font-weight: 700; color: var(--green-700); line-height: 1.1; }
+.stat-l { font-size: 0.68rem; color: var(--gray-500); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+.report-card .card-line { font-size: 0.84rem; color: var(--gray-700); margin-bottom: 16px; }
+.report-card .card-empty { font-size: 0.86rem; color: var(--gray-500); padding: 16px 0; margin: 0; }
+.btn-sm { font-size: 0.78rem; padding: 8px 16px; }
+.table-simple .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-simple .now { font-weight: 500; color: var(--green-700); }
+.table-simple .muted { color: var(--gray-500); }
+.school-name { display: block; font-weight: 500; color: var(--green-900); }
+.school-city { display: block; font-size: 0.76rem; color: var(--gray-500); }
+.table-simple .total-row td { font-weight: 500; color: var(--green-900); border-top: 2px solid var(--gray-200); }
+.table-simple .total-row:hover td { background: none; }
+.goal-bar { display: flex; align-items: center; gap: 8px; }
+.goal-track { flex: 1; height: 6px; background: var(--gray-100); min-width: 60px; }
+.goal-fill { height: 100%; background: var(--green-600); }
+.goal-bar span { font-size: 0.72rem; color: var(--gray-500); min-width: 32px; }
+@media print { .admin-note { display: none; } }
+.table-simple td a { white-space: nowrap; }
