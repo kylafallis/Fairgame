@@ -3,12 +3,58 @@
 let studentId = null;
 let projectData = {};
 
+/* ── Getting Started steps ──
+   Step 1 reads the saved project. Steps 2-4 are remembered on this device
+   when the student does them here (opening Resources, asking for a mentor,
+   posting an introduction). */
+const STEPS = [
+  { key: 'project',   title: 'Set up your project',          desc: 'Add a title, field and short description so we can match resources and mentors.', go: 'project' },
+  { key: 'resources', title: 'Look through your resources',  desc: 'The Research Guide, display board template and project proposal form.',          go: 'resources' },
+  { key: 'mentor',    title: 'Ask for a mentor',             desc: 'We match you with a volunteer in your project\'s field.',                          go: 'mentor' },
+  { key: 'intro',     title: 'Introduce yourself',           desc: 'Say hello to other students in the community.',                                   go: 'community' },
+];
+function stepStore() {
+  try { return JSON.parse(localStorage.getItem('fg_steps_' + (studentId || 'demo')) || '{}'); } catch (e) { return {}; }
+}
+function markStep(key) {
+  const s = stepStore(); if (s[key]) return;
+  s[key] = Date.now();
+  try { localStorage.setItem('fg_steps_' + (studentId || 'demo'), JSON.stringify(s)); } catch (e) {}
+  renderNextSteps();
+}
+window.markStep = markStep;
+let showAllSteps = false;
+function renderNextSteps() {
+  const list = document.getElementById('nextStepsList'); if (!list) return;
+  const saved = stepStore();
+  const done = STEPS.map(st => st.key === 'project' ? !!projectData.title : !!saved[st.key]);
+  const n = done.filter(Boolean).length;
+  document.getElementById('nextStepsCount').textContent = `${n} of ${STEPS.length} done`;
+  document.getElementById('nextStepsBar').style.width = (n / STEPS.length * 100) + '%';
+  const next = done.indexOf(false);
+  if (next === -1 && !showAllSteps) {
+    list.innerHTML = `<div class="steps-all">You're all set. Ask for Help is always in the menu if you get stuck. <button class="btn-xs" onclick="toggleSteps()">Show steps</button></div>`;
+    return;
+  }
+  list.innerHTML = '<ol class="steps">' + STEPS.map((st, i) => `
+    <li class="step${done[i] ? ' is-done' : ''}${i === next ? ' is-next' : ''}">
+      <span class="step-mark" aria-hidden="true">${done[i] ? '✓' : i + 1}</span>
+      <div class="step-text"><div class="step-t">${st.title}${done[i] ? '<span class="sr-only"> (done)</span>' : ''}</div><div class="step-d">${st.desc}</div></div>
+      ${done[i] ? '' : `<button class="${i === next ? 'btn-primary' : 'btn-xs'}" onclick="showSection('${st.go}')">${i === next ? 'Start' : 'Open'}</button>`}
+    </li>`).join('') + '</ol>'
+    + `<p class="steps-help">Stuck on anything? <a href="#help" onclick="showSection('help');return false;">Ask for Help</a> reaches the FairGame team.</p>`;
+}
+function toggleSteps() { showAllSteps = !showAllSteps; renderNextSteps(); }
+window.toggleSteps = toggleSteps;
+
 /* ── Init ── */
 requireAuth('student', async (user) => {
   studentId = user.id;
   const name = user.user_metadata?.name || user.email?.split('@')[0] || 'there';
   document.getElementById('welcomeName').textContent = name;
   await loadProject();
+  renderNextSteps();
+  onSectionLoad('resources', () => markStep('resources'));
   loadMilestones();
   loadNotes();
   loadMessages();
@@ -17,7 +63,8 @@ requireAuth('student', async (user) => {
 /* ── Project ── */
 async function loadProject() {
   if (!sb) {
-    renderProjectDisplay({ title: 'Demo Project', field: 'Environmental Science', stage: 'experiment', school: 'Demo High School', description: 'Testing water filtration.' });
+    projectData = { title: 'Demo Project', field: 'Environmental Science', stage: 'experiment', school: 'Demo High School', description: 'Testing water filtration.' };
+    renderProjectDisplay(projectData);
     document.getElementById('kProjectStatus').textContent = 'In Progress';
     document.getElementById('kField').textContent = 'Env. Science';
     return;
@@ -86,6 +133,7 @@ async function saveProject() {
   }
   showMsg('projectMsg', 'Saved!', 'ok');
   projectData = row;
+  renderNextSteps();
   renderProjectDisplay(row);
   document.getElementById('kProjectStatus').textContent = stageLabel(stage);
   document.getElementById('kField').textContent = shortField(field) || '–';
@@ -196,6 +244,7 @@ async function requestMentor() {
   showMsg('mentorMsg',
     "You're in the queue. We match on your project's field, so fill in My Project if you haven't - it makes a better match.",
     'ok');
+  markStep('mentor');
   portalLog('mentor_requested', { field, title });
 }
 window.requestMentor = requestMentor;
@@ -235,6 +284,7 @@ async function postIntro() {
   if (!text) { showMsg('introMsg', 'Please write something first.', 'err'); return; }
   await _submitPost(text, 'introMsg');
   if (document.getElementById('introMsg').classList.contains('ok')) {
+    markStep('intro');
     setTimeout(() => closeModal('introModal'), 1400);
     document.getElementById('introText').value = '';
   }

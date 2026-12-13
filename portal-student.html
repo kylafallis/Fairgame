@@ -85,29 +85,11 @@
         </div>
       </div>
 
-      <!-- Next steps -->
-      <div class="card">
-        <div class="card-header"><h3>Getting Started</h3></div>
-        <div class="card-body">
-          <div style="display:flex;flex-direction:column;gap:14px;" id="nextStepsList">
-            <div class="flex items-center gap-12">
-              <div style="width:22px;height:22px;border-radius:50%;background:var(--g400);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;font-weight:700;flex-shrink:0;">1</div>
-              <div><div class="text-sm fw-500" style="color:var(--g900);">Set up your project</div><div class="text-xs text-muted">Enter your project title, field, and a brief description so FairGame can connect you with the right resources and mentors.</div></div>
-            </div>
-            <div class="flex items-center gap-12">
-              <div style="width:22px;height:22px;border-radius:50%;background:var(--g400);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;font-weight:700;flex-shrink:0;">2</div>
-              <div><div class="text-sm fw-500" style="color:var(--g900);">Download your resources</div><div class="text-xs text-muted">Grab the Research Guide, Display Board Template, and Project Proposal form from the Resources section.</div></div>
-            </div>
-            <div class="flex items-center gap-12">
-              <div style="width:22px;height:22px;border-radius:50%;background:var(--g400);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;font-weight:700;flex-shrink:0;">3</div>
-              <div><div class="text-sm fw-500" style="color:var(--g900);">Join the community</div><div class="text-xs text-muted">Connect with other students, find a mentor, and stay up to date on FairGame events and deadlines.</div></div>
-            </div>
-            <div class="flex items-center gap-12">
-              <div style="width:22px;height:22px;border-radius:50%;background:var(--g400);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;font-weight:700;flex-shrink:0;">4</div>
-              <div><div class="text-sm fw-500" style="color:var(--g900);">Reach out for help</div><div class="text-xs text-muted">Have questions? Use the Ask for Help section to message the FairGame team or schedule a call.</div></div>
-            </div>
-          </div>
-        </div>
+      <!-- Next steps: rendered by renderNextSteps() in portal-student.js -->
+      <div class="card" id="nextStepsCard">
+        <div class="card-header"><h3>Getting Started</h3><span class="steps-count" id="nextStepsCount"></span></div>
+        <div class="steps-bar" aria-hidden="true"><i id="nextStepsBar"></i></div>
+        <div class="card-body" id="nextStepsList"></div>
       </div>
 
             <!-- Announcements -->

@@ -995,3 +995,24 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 .req-done { background: var(--g50); color: var(--g900); }
 .req-done span, .req-confirm span { margin-right: auto; }
 .req-danger { color: var(--red); border-color: var(--red); }
+
+/* ── Getting Started list that ticks itself off ─────────────── */
+#nextStepsCard .card-header { display: flex; justify-content: space-between; align-items: center; }
+.steps-count { font-size: 0.8rem; color: var(--gray-500); font-weight: 500; }
+.steps-bar { height: 3px; background: var(--gray-100); }
+.steps-bar i { display: block; height: 100%; width: 0; background: var(--g600); transition: width .3s; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; grid-template-columns: 26px minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: var(--border); }
+.step:first-child { padding-top: 0; }
+.step-mark { width: 26px; height: 26px; display: grid; place-items: center; font-size: 0.78rem; font-weight: 600; border: 1.5px solid var(--gray-300); color: var(--gray-500); }
+.step.is-next .step-mark { border-color: var(--g600); color: var(--g700); }
+.step.is-done .step-mark { background: var(--g600); border-color: var(--g600); color: var(--white); }
+.step-t { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+.step.is-done .step-t { color: var(--gray-500); font-weight: 500; }
+.step-d { font-size: 0.8rem; color: var(--gray-500); margin-top: 1px; }
+.step.is-done .step-d { display: none; }
+.steps-help { font-size: 0.82rem; color: var(--gray-500); margin: 14px 0 0; }
+.steps-help a { color: var(--g700); text-decoration: underline; text-underline-offset: 2px; }
+.steps-all { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: 0.88rem; color: var(--g900); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .steps-bar i { transition: none; } }
