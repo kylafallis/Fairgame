@@ -82,3 +82,25 @@
     .custom-marker-inner { width: 10px; height: 10px; background: white; border-radius: 50%; }
     .leaflet-popup-content-wrapper { border-radius: 0 !important; border-top: 3px solid #357a38; }
     .leaflet-popup-tip { background: white !important; }
+
+/* Match request from the list */
+.judge-item-req {
+  margin-top: 10px; padding: 6px 12px;
+  background: var(--white); color: var(--green-700);
+  border: 1.5px solid var(--gray-200); font-family: var(--ff-sans);
+  font-size: 0.76rem; font-weight: 600; cursor: pointer;
+}
+.judge-item-req:hover { border-color: var(--green-500); background: var(--green-50); }
+.judge-item-req:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; }
+
+/* When the map library is blocked */
+#judgeMap.map-unavailable { display: flex; align-items: center; justify-content: center; min-height: 160px; padding: 24px; background: var(--gray-50); text-align: center; }
+#judgeMap.map-unavailable div { max-width: 340px; font-size: 0.86rem; color: var(--gray-500); line-height: 1.6; }
+#judgeMap.map-unavailable strong { display: block; color: var(--green-900); margin-bottom: 4px; }
+
+/* Phones: stats in a 2 by 2 grid */
+@media (max-width: 600px) {
+  .map-stats { grid-template-columns: repeat(2, 1fr); }
+  .map-stat:nth-child(2) { border-right: none; }
+  .map-stat:nth-child(-n+2) { border-bottom: var(--border); }
+}

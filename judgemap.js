@@ -8,6 +8,16 @@ const US_ZOOM   = 4;
 const judgePoints = new Map();
 
 function initMap() {
+  // The map library loads from an outside site that some school networks block.
+  // Without it the judge list, filters and match requests still work.
+  if (!window.L) {
+    map = null;
+    const el = document.getElementById('judgeMap');
+    el.classList.add('map-unavailable');
+    el.innerHTML = '<div><strong>The map couldn\u2019t load on this network.</strong>' +
+      '<span>The judge list still works, and you can send a match request from it.</span></div>';
+    return;
+  }
   map = L.map('judgeMap').setView(US_CENTER, US_ZOOM);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
     attribution: '© OpenStreetMap contributors © CARTO',
@@ -30,7 +40,7 @@ function makeMarkerIcon(color = '#357a38') {
 function renderJudges(judges) {
   const list = document.getElementById('judgeList');
   // Clear existing markers
-  Object.values(markers).forEach(m => map.removeLayer(m));
+  if (map) Object.values(markers).forEach(m => map.removeLayer(m));
   markers = {};
 
   const filtered = judges.filter(j => {
@@ -62,17 +72,23 @@ function renderJudges(judges) {
       <div class="judge-item-name">${judge.name}</div>
       <div class="judge-item-org">${judge.org || 'Independent'}</div>
       <div class="judge-item-tags">${(judge.expertise || []).map(e => `<span class="judge-tag">${e.split('/')[0].trim()}</span>`).join('')}</div>
-      <div class="judge-item-level">${judge.available_level || 'Any level'} · ${FG_GEO.label(judge)}</div>`;
+      <div class="judge-item-level">${judge.available_level || 'Any level'} · ${FG_GEO.label(judge)}</div>
+      <button type="button" class="judge-item-req">Send match request →</button>`;
+    // A request straight from the list, so phones and blocked-map networks don't need the map popup
+    item.querySelector('.judge-item-req').addEventListener('click', e => {
+      e.stopPropagation();
+      openMatchModal(judge.id, judge.name);
+    });
     item.addEventListener('click', () => {
       document.querySelectorAll('.judge-item').forEach(i => i.classList.remove('highlighted'));
       item.classList.add('highlighted');
-      if (markers[judge.id]) {
+      if (map && markers[judge.id]) {
         map.setView(coords, 10, { animate: true });
         markers[judge.id].openPopup();
       }
     });
     list.appendChild(item);
-    if (!coords) return;
+    if (!coords || !map) return;
 
     // Map marker
     const marker = L.marker(coords, { icon: makeMarkerIcon() }).addTo(map);
@@ -92,7 +108,7 @@ function renderJudges(judges) {
     });
   });
 
-  if (bounds.length && !map._fgFitted) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 }); map._fgFitted = true; }
+  if (map && bounds.length && !map._fgFitted) { map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 }); map._fgFitted = true; }
 
   // Update stats
   const districts = new Set(filtered.map(j => (j.country || 'US') + ':' + (j.state_code || j.region || '')).filter(k => !k.endsWith(':'))).size;
