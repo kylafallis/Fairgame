@@ -38,6 +38,21 @@ requireAuth('teacher', async (user) => {
       : { text: 'Finish your school setup and the plan adds approval, funding, recruiting and judge steps where you need them.', label: 'Finish school setup', act: () => window.openTeacherOnboarding?.() },
   });
   window.addEventListener('fg:teacher-answers', () => window.FGMyPlan?.refresh());
+  // Fair Day reads the fair details each time it opens, so a new project count or date shows up.
+  window.FGFairDay?.mount({
+    user, section: document.getElementById('sec-fairday'),
+    defaults: () => {
+      const est = parseInt(document.getElementById('fStudents')?.value, 10);
+      const n = est > 0 ? est : teacherStudents.length;
+      return {
+        projects: n || null,
+        projectsNote: est > 0 ? 'From your fair details' : teacherStudents.length ? 'Students on your list' : '',
+        date: currentFair?.fair_date ? fgNiceDate(currentFair.fair_date) : '',
+        school: document.getElementById('fSchool')?.value.trim() || '',
+      };
+    },
+  });
+  onSectionLoad('fairday', () => window.FGFairDay?.refresh());
   window.fgTeacherReadyUser = user;
   window.dispatchEvent(new CustomEvent('fg:teacher-ready', { detail: { user } }));
 });

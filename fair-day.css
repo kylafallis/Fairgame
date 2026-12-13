@@ -1,0 +1,63 @@
+/* FairGame teacher Fair Day planner (fair-day.js). Uses the portal colors and type. */
+.fd-inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 20px; padding: 18px 22px; }
+.fd-field { display: flex; flex-direction: column; gap: 6px; }
+.fd-field label, .fd-label { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--gray-500); }
+.fd-field input { font: inherit; font-size: .95rem; padding: 8px 10px; border: var(--border-med); border-radius: var(--radius); width: 100%; max-width: 140px; color: var(--g900); background: var(--white); }
+.fd-field input:focus { outline: 2px solid var(--g500); outline-offset: 1px; border-color: var(--g500); }
+.fd-field small { font-size: .72rem; color: var(--gray-500); }
+.fd-seg { display: inline-flex; border: var(--border-med); align-self: flex-start; }
+.fd-seg button { font: inherit; font-size: .84rem; padding: 7px 12px; background: var(--white); border: 0; color: var(--gray-700); cursor: pointer; }
+.fd-seg button + button { border-left: var(--border-med); }
+.fd-seg button[aria-checked="true"] { background: var(--g800); color: var(--white); }
+
+.fd-load { font-size: .88rem; line-height: 1.6; color: var(--gray-700); padding: 12px 16px; border-left: 3px solid var(--g600); background: var(--g50); margin: 16px 0; }
+.fd-load b { color: var(--g900); font-weight: 600; }
+.fd-load.is-tight { border-left-color: var(--amber); background: var(--amber-light); }
+
+.fd-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.fd-grid .card { margin: 0; }
+@media (max-width: 980px) { .fd-grid { grid-template-columns: 1fr; } }
+.fd-span { font-size: .78rem; color: var(--gray-500); }
+
+.fd-day { list-style: none; margin: 0; padding: 8px 22px 14px; }
+.fd-day li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 14px; padding: 12px 0; position: relative; }
+.fd-day li + li { border-top: var(--border); }
+.fd-day time { font-family: var(--ff-serif); font-weight: 600; font-size: .98rem; color: var(--g800); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.fd-day b { font-weight: 600; color: var(--g900); font-size: .9rem; }
+.fd-len { font-size: .74rem; color: var(--gray-500); margin-left: 4px; }
+.fd-day p { font-size: .82rem; line-height: 1.5; color: var(--gray-700); margin: 3px 0 2px; }
+.fd-day small { font-size: .72rem; color: var(--g600); font-weight: 500; }
+.fd-day li.is-side { padding-left: 14px; border-left: 3px solid var(--g100); margin-left: 74px; grid-template-columns: 60px minmax(0, 1fr); }
+.fd-day li.is-side time { font-size: .84rem; color: var(--gray-500); }
+@media (max-width: 560px) { .fd-day { padding: 4px 14px 10px; } .fd-day li.is-side { margin-left: 20px; } }
+
+.fd-lists { padding: 6px 22px 4px; }
+.fd-judge { padding: 10px 0; }
+.fd-judge + .fd-judge { border-top: var(--border); }
+.fd-judge-top { display: flex; justify-content: space-between; gap: 10px; font-size: .84rem; }
+.fd-judge-top b { color: var(--g900); font-weight: 600; }
+.fd-judge-top span { font-size: .76rem; color: var(--gray-500); }
+.fd-tables { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.fd-tables span { min-width: 28px; padding: 3px 6px; text-align: center; font-size: .74rem; font-variant-numeric: tabular-nums; color: var(--g800); background: var(--g50); border: 1px solid var(--g100); }
+.fd-note { font-size: .8rem; line-height: 1.55; color: var(--gray-500); padding: 6px 22px 18px; margin: 0; }
+
+#fdPrint { display: none; }
+@media print {
+  body.fd-printing { background: #fff !important; }
+  body.fd-printing > *:not(#fdPrint) { display: none !important; }
+  body.fd-printing #fdPrint { display: block; font-family: var(--ff-sans); color: #1a1e1a; font-size: 9.5pt; }
+  #fdPrint .fd-p-head { display: flex; align-items: center; gap: 12px; padding-bottom: 10px; border-bottom: 3px solid #1c3a1c; }
+  #fdPrint .fd-p-head b { display: block; font-family: var(--ff-serif); font-size: 15pt; color: #1c3a1c; }
+  #fdPrint .fd-p-head span { font-size: 8.5pt; color: #6b756b; }
+  #fdPrint h2 { font-family: var(--ff-serif); font-size: 12pt; color: #1c3a1c; margin: 16px 0 6px; }
+  #fdPrint table { width: 100%; border-collapse: collapse; }
+  #fdPrint td, #fdPrint th { padding: 5px 6px; border-bottom: 1px solid #e2e6e2; vertical-align: top; text-align: left; }
+  #fdPrint th { font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #6b756b; border-bottom: 2px solid #1c3a1c; }
+  #fdPrint td:first-child { white-space: nowrap; font-weight: 600; color: #254f25; width: 64px; }
+  #fdPrint tr.is-side td { color: #6b756b; }
+  #fdPrint .fd-p-lists td:first-child { width: 40px; }
+  #fdPrint .fd-p-blank { width: 34%; }
+  #fdPrint tr { break-inside: avoid; }
+  #fdPrint .fd-p-note { margin-top: 14px; font-size: 8pt; color: #6b756b; }
+  @page { margin: 15mm; }
+}
