@@ -25,7 +25,6 @@
     }
     @media (max-width: 820px) {
       .mr-hero-split { grid-template-columns: 1fr; min-height: auto; }
-      .mr-hero-right { display: none; }
     }
     .mr-hero-left {
       padding: 72px 56px 56px;
@@ -140,7 +139,27 @@
     }
     .form-msg.success { background: var(--green-50); color: var(--green-800); display: block; }
     .form-msg.error { background: #fef2f2; color: #991b1b; display: block; }
-  </style>
+  
+/* Matching paused: shown only while the #mrPaused notice is on the page. */
+.mr-when-paused { display: none; }
+body:has(#mrPaused) .mr-when-paused { display: block; }
+body:has(#mrPaused) .mr-when-open { display: none; }
+.mr-paused-note { font-size: 0.84rem; color: #92400e; background: var(--amber-light, #fffbeb); border-left: 3px solid #d97706; padding: 10px 14px; margin: 0 0 14px; }
+
+/* Phones and tablets: the three facts sit in one short row under the
+   heading instead of a tall column. (The old rule meant to hide them here
+   was overridden by the later .mr-hero-right rule, so they showed full size.) */
+@media (max-width: 820px) {
+  .mr-hero-right {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    border-left: none; border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 24px 28px;
+  }
+  .mr-hero-divider { display: none; }
+  .mr-hero-stat-num { font-size: 1.25rem; }
+  .mr-hero-stat-label { font-size: 0.66rem; letter-spacing: 0.04em; line-height: 1.35; }
+}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -182,8 +201,11 @@
   </div>
 </nav>
 
-<!-- Mentor program status notice. Delete this block when matching reopens. -->
-<div class="notice-banner">
+<!-- Mentor program status notice. Delete this block when matching reopens.
+     While it is on the page, the hero shows "Paused" in place of "3-5 days" and a
+     note sits above the Submit button; both go back to normal by themselves once
+     this block is deleted. -->
+<div class="notice-banner" id="mrPaused">
   <div class="notice-banner-inner">
     <span class="notice-banner-icon" aria-hidden="true">&#9432;</span>
     <p><strong>Our mentor and mentee program is being updated.</strong>
@@ -207,9 +229,13 @@
         <div class="mr-hero-stat-label">No cost, ever</div>
       </div>
       <hr class="mr-hero-divider" />
-      <div class="mr-hero-stat">
+      <div class="mr-hero-stat mr-when-open">
         <div class="mr-hero-stat-num">3&ndash;5 days</div>
         <div class="mr-hero-stat-label">Typical time to be matched</div>
+      </div>
+      <div class="mr-hero-stat mr-when-paused">
+        <div class="mr-hero-stat-num">Paused</div>
+        <div class="mr-hero-stat-label">Matching reopens shortly</div>
       </div>
       <hr class="mr-hero-divider" />
       <div class="mr-hero-stat">
@@ -295,6 +321,7 @@
         </select>
       </div>
 
+      <p class="mr-when-paused mr-paused-note">Matching is paused for now, so your match will take longer than usual.</p>
       <button class="btn btn-primary" onclick="submitStudentMentorRequest()" style="width:100%;justify-content:center;">Submit Mentor Request &rarr;</button>
       <div id="srMsg" class="form-msg"></div>
     </div>
