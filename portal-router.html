@@ -9,13 +9,15 @@
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signing you in - FairGame</title>
   <link rel="icon" href="/images/Logo_transparent.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/portal-router.css"/>
 </head>
 <body>
-  <div class="box">
+  <div class="box" role="status" aria-live="polite">
+    <img class="logo" src="/files/brand/fairgame-logo-white.svg" alt="FairGame" onerror="this.style.display='none'" />
     <div class="spinner"></div>
     <h2>Signing you in…</h2>
-    <p>Verifying your magic link, please wait.</p>
+    <p>Checking your sign-in link. This usually takes a few seconds.</p>
     <div class="err" id="errMsg"></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
