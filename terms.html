@@ -68,7 +68,7 @@
     By creating an account or using any part of the FairGame Initiative Platform, you agree to these Terms of Service. If you are under 18, your parent or guardian must review and agree to these terms on your behalf. If you are a teacher uploading student information, additional obligations apply to you under Section 7.
   </div>
 
-  <div class="toc">
+  <div class="toc" id="contents">
     <h2>Table of Contents</h2>
     <ol>
       <li><a href="#acceptance">Acceptance of Terms</a></li>
@@ -263,6 +263,18 @@
 
 </div>
 
+<a class="toc-return" href="#contents" aria-label="Back to the table of contents"><span aria-hidden="true">↑</span> Contents</a>
+<script>
+(function(){
+  var btn=document.querySelector('.toc-return'), toc=document.getElementById('contents');
+  if(!btn||!toc||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    var past=!e[0].isIntersecting && e[0].boundingClientRect.top<0;
+    btn.classList.toggle('is-shown',past); btn.tabIndex=past?0:-1;
+  }).observe(toc);
+  btn.tabIndex=-1;
+})();
+</script>
 <footer>
   <div class="container">
     <div class="footer-grid">

@@ -42,3 +42,17 @@
   .highlight-box{background:#fff;border:1.5px solid var(--gray-200);border-left:4px solid var(--g600);padding:16px 20px;margin:16px 0 20px;border-radius:2px;}
   .highlight-box p{margin-bottom:0;font-size:.88rem;}
   /* Footer */
+  /* Links inside the document text use the brand green, not the browser blue */
+  .doc-section a{color:var(--g700);text-decoration:underline;text-underline-offset:2px;}
+  .doc-section a:hover{color:var(--g900);}
+  .toc{scroll-margin-top:88px;}
+  /* Return to the contents list on long pages */
+  .toc-return{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:6px;
+    background:var(--g900);color:#fff;font-family:var(--ff-sans);font-size:.82rem;font-weight:500;
+    padding:10px 14px;text-decoration:none;border:1px solid var(--g700);
+    opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;}
+  .toc-return.is-shown{opacity:1;transform:none;pointer-events:auto;}
+  .toc-return:hover{background:var(--g700);}
+  .toc-return:focus-visible{outline:2px solid var(--g400);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){.toc-return{transition:none;}}
+  @media print{.toc-return{display:none;}}

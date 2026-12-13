@@ -68,7 +68,7 @@
     FairGame Initiative collects personal information from students, including minors under 18. This policy explains exactly what we collect, why, how it is protected, and your rights as a parent, guardian, or student. If you have any questions, contact us at <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a> before creating an account.
   </div>
 
-  <div class="toc">
+  <div class="toc" id="contents">
     <h2>Table of Contents</h2>
     <ol>
       <li><a href="#who">Who We Are</a></li>
@@ -299,6 +299,18 @@
 
 </div>
 
+<a class="toc-return" href="#contents" aria-label="Back to the table of contents"><span aria-hidden="true">↑</span> Contents</a>
+<script>
+(function(){
+  var btn=document.querySelector('.toc-return'), toc=document.getElementById('contents');
+  if(!btn||!toc||!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    var past=!e[0].isIntersecting && e[0].boundingClientRect.top<0;
+    btn.classList.toggle('is-shown',past); btn.tabIndex=past?0:-1;
+  }).observe(toc);
+  btn.tabIndex=-1;
+})();
+</script>
 <footer>
   <div class="container">
     <div class="footer-grid">
