@@ -54,6 +54,12 @@ requireAuth('student', async (user) => {
   document.getElementById('welcomeName').textContent = name;
   await loadProject();
   renderNextSteps();
+  window.FGMyPlan?.mount({
+    role: 'student', user,
+    prefill: { grade: String(parseInt(projectData.grade, 10) || ''), stage: projectData.stage || '' , field: projectData.field || '' },
+    homeAnchor: document.querySelector('#sec-home .kpi-row'),
+    section: document.getElementById('sec-plan'),
+  });
   onSectionLoad('resources', () => markStep('resources'));
   loadMilestones();
   loadNotes();

@@ -1,0 +1,113 @@
+/* FairGame "My Plan" (my-plan.js). Uses the portal colors and type. */
+
+/* ── Setup questions ── */
+.mp-setup { max-width: 560px; }
+.mp-setup-top { display: flex; justify-content: space-between; align-items: center; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500); font-weight: 500; }
+.mp-setup-top .btn-ghost { text-transform: none; letter-spacing: 0; }
+.mp-setup-bar { height: 3px; background: var(--gray-100); margin: 10px 0 22px; }
+.mp-setup-bar i { display: block; height: 100%; background: var(--g600); transition: width .25s; }
+.mp-q h3 { font-size: 1.3rem; line-height: 1.3; }
+.mp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.mp-chip { font: inherit; font-size: .88rem; padding: 10px 16px; border: 1px solid var(--gray-300); background: var(--white); color: var(--gray-700); cursor: pointer; }
+.mp-chip b { font-weight: 500; }
+.mp-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 6px; }
+.mp-card { font: inherit; text-align: left; padding: 14px 16px; border: 1px solid var(--gray-300); background: var(--white); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.mp-card b { font-weight: 600; color: var(--g900); font-size: .9rem; }
+.mp-card span { font-size: .78rem; color: var(--gray-500); line-height: 1.45; }
+.mp-chip:hover, .mp-card:hover { border-color: var(--g500); background: var(--g50); }
+.mp-chip[aria-checked="true"], .mp-chip[aria-pressed="true"],
+.mp-card[aria-checked="true"], .mp-card[aria-pressed="true"] { border-color: var(--g600); background: var(--g100); box-shadow: inset 3px 0 0 var(--g600); }
+.mp-chip[aria-checked="true"] { color: var(--g900); }
+.mp-date input { font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid var(--gray-300); border-radius: 3px; width: 100%; max-width: 260px; }
+.mp-skip { display: block; margin-top: 12px; background: none; border: 0; padding: 0; font: inherit; font-size: .84rem; color: var(--g700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ── Plan page ── */
+.mp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.mp-summary { font-size: .86rem; color: var(--g700); font-weight: 500; }
+.mp-load { font-size: .86rem; line-height: 1.6; color: var(--gray-700); padding: 10px 14px; border-left: 3px solid var(--g500); background: var(--g50); margin-bottom: 22px; }
+.mp-load b { color: var(--g900); font-weight: 600; }
+.mp-load.is-tight { border-left-color: var(--amber); background: var(--amber-light); }
+.mp-note { font-size: .8rem; color: var(--gray-500); margin-top: 14px; }
+.mp-link { background: none; border: 0; padding: 0; font: inherit; color: var(--g700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* The season bar: every phase sized by its real length, with today marked. */
+.mp-season { position: relative; padding: 18px 0 22px; }
+.mp-season-row { position: relative; height: 34px; margin-bottom: 4px; }
+.mp-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 8px; overflow: hidden; text-decoration: none;
+  background: var(--g100); color: var(--g900); border-right: 2px solid var(--white); font-size: .72rem; font-weight: 500; }
+.mp-seg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-seg.is-now { background: var(--g600); color: var(--white); }
+.mp-seg.is-late { background: var(--amber-light); color: #7c4a03; box-shadow: inset 0 -3px 0 var(--amber); }
+.mp-seg.is-done { background: var(--gray-100); color: var(--gray-500); }
+.mp-seg:hover { filter: brightness(.96); }
+@media (max-width: 640px) { .mp-seg span { display: none; } .mp-season-row { height: 22px; } }
+.mp-today { position: absolute; top: 4px; bottom: 16px; width: 0; border-left: 2px solid var(--g900); pointer-events: none; }
+.mp-today span { position: absolute; top: -4px; left: 4px; font-size: .62rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--g900); background: var(--white); padding: 0 3px; }
+.mp-flag { position: absolute; bottom: 16px; width: 9px; height: 9px; margin-left: -4px; background: var(--g900); transform: rotate(45deg); }
+.mp-season-ends { display: flex; justify-content: space-between; font-size: .7rem; color: var(--gray-500); position: absolute; left: 0; right: 0; bottom: 0; }
+
+.mp-now .card-header h3 { font-size: 1rem; }
+.mp-now-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; }
+@media (max-width: 860px) { .mp-now-grid { grid-template-columns: 1fr; } }
+
+.mp-tasks { list-style: none; margin: 0; padding: 0; }
+.mp-tasks li + li { border-top: var(--border); }
+.mp-tasks label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; font-size: .86rem; line-height: 1.5; color: var(--gray-700); cursor: pointer; }
+.mp-tasks input { accent-color: var(--g600); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.mp-tasks input:checked + span { color: var(--gray-500); text-decoration: line-through; text-decoration-color: var(--gray-300); }
+
+.mp-res-list { display: grid; gap: 8px; align-content: start; }
+.mp-res { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-content: start; padding: 12px 14px; border: var(--border); text-decoration: none; color: inherit; background: var(--white); }
+.mp-res:hover { border-color: var(--g500); background: var(--g50); }
+.mp-res-kind { grid-row: span 3; align-self: start; font-size: .6rem; font-weight: 700; letter-spacing: .06em; color: var(--g700); border: 1px solid var(--g400); padding: 3px 5px; min-width: 40px; text-align: center; }
+.mp-res-t { font-weight: 600; font-size: .86rem; color: var(--g900); }
+.mp-res-d { font-size: .78rem; color: var(--gray-500); line-height: 1.45; }
+.mp-res-why { font-size: .74rem; color: var(--g700); font-style: italic; }
+
+.mp-timeline { list-style: none; margin: 0; padding: 8px 20px 4px; }
+.mp-phase { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 12px; position: relative; }
+.mp-phase::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; border-left: 2px solid var(--gray-200); }
+.mp-phase:first-child::before { top: 22px; }
+.mp-phase:last-child::before { bottom: calc(100% - 22px); }
+.mp-phase-mark { position: relative; z-index: 1; width: 12px; height: 12px; margin: 17px 0 0 5px; background: var(--white); border: 2px solid var(--gray-300); }
+.mp-phase.is-now .mp-phase-mark { background: var(--g600); border-color: var(--g600); }
+.mp-phase.is-done .mp-phase-mark { background: var(--g100); border-color: var(--g400); }
+.mp-phase.is-late .mp-phase-mark { background: var(--amber); border-color: var(--amber); }
+.mp-phase details { border-bottom: var(--border); }
+.mp-phase:last-child details { border-bottom: 0; }
+.mp-phase summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "t when pill" "bar bar bar"; column-gap: 14px; row-gap: 8px; align-items: center; padding: 12px 0; }
+.mp-phase summary::-webkit-details-marker { display: none; }
+.mp-phase-t { grid-area: t; font-family: var(--ff-serif); font-weight: 600; font-size: .98rem; color: var(--g900); }
+.mp-phase.is-done .mp-phase-t { color: var(--gray-500); }
+.mp-phase-when { grid-area: when; font-size: .78rem; color: var(--gray-500); white-space: nowrap; }
+.mp-pill { grid-area: pill; font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; background: var(--gray-100); color: var(--gray-500); white-space: nowrap; }
+.mp-pill.is-now { background: var(--g600); color: var(--white); }
+.mp-pill.is-late { background: var(--amber-light); color: #7c4a03; }
+.mp-pill.is-done { background: var(--g100); color: var(--g700); }
+.mp-phase-bar { grid-area: bar; height: 3px; background: var(--gray-100); }
+.mp-phase-bar i { display: block; height: 100%; background: var(--g500); }
+.mp-phase-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; padding: 2px 0 18px; }
+@media (max-width: 860px) { .mp-phase-body { grid-template-columns: 1fr; } .mp-phase summary { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t pill" "when when" "bar bar"; } }
+
+.mp-milestones { border-top: var(--border); padding: 14px 20px 18px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.mp-ms { display: flex; gap: 10px; align-items: baseline; font-size: .82rem; color: var(--gray-700); }
+.mp-ms-date { font-weight: 600; color: var(--g900); white-space: nowrap; }
+.mp-ms::before { content: ''; width: 8px; height: 8px; background: var(--g900); transform: rotate(45deg); align-self: center; flex-shrink: 0; }
+
+.mp-empty .card-body { padding: 32px; }
+.mp-empty-t, .mp-home-t { font-family: var(--ff-serif); font-weight: 600; font-size: 1.1rem; color: var(--g900); margin-bottom: 6px; }
+.mp-empty p, .mp-home-empty p { font-size: .86rem; color: var(--gray-500); line-height: 1.65; max-width: 560px; margin-bottom: 16px; }
+
+/* ── Dashboard card ── */
+.mp-home { border-top: 3px solid var(--g600); }
+.mp-home-empty { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.mp-home-empty p { margin-bottom: 0; }
+.mp-home-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mp-home-grid > div + div { border-left: var(--border); padding-left: 20px; }
+@media (max-width: 700px) { .mp-home-grid { grid-template-columns: 1fr; } .mp-home-grid > div + div { border-left: 0; padding-left: 0; border-top: var(--border); padding-top: 14px; } }
+.mp-k { font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-500); font-weight: 600; margin-bottom: 4px; }
+.mp-v { font-family: var(--ff-serif); font-size: 1.15rem; font-weight: 600; color: var(--g900); line-height: 1.3; }
+.mp-s { font-size: .78rem; color: var(--gray-500); margin-top: 2px; }
+.mp-pace.is-tight { color: #a35a05; }
+
+@media print { .mp-head .btn-outline, .mp-note { display: none; } }
