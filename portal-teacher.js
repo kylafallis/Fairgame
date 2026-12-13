@@ -53,6 +53,12 @@ requireAuth('teacher', async (user) => {
     },
   });
   onSectionLoad('fairday', () => window.FGFairDay?.refresh());
+  // Scores and Awards can fill its project list from the student list.
+  window.FGTally?.mount({
+    user, section: document.getElementById('sec-scores'),
+    school: () => document.getElementById('fSchool')?.value.trim() || '',
+    students: async () => { if (!teacherStudents.length && sb) await loadTeacherStudents(); return teacherStudents; },
+  });
   window.fgTeacherReadyUser = user;
   window.dispatchEvent(new CustomEvent('fg:teacher-ready', { detail: { user } }));
 });

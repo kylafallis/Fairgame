@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/teacher-onboarding.css"/>
   <link rel="stylesheet" href="/my-plan.css"/>
   <link rel="stylesheet" href="/fair-day.css"/>
+  <link rel="stylesheet" href="/score-tally.css"/>
 </head>
 <body>
 <button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
@@ -36,6 +37,7 @@
     <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"       onclick="showSection('home',this)">Dashboard</a>
     <a href="#fair" class="pnav-link"       data-section="fair"      data-label="My Fair"          onclick="showSection('fair',this)">My Fair</a>
     <a href="#fairday" class="pnav-link"    data-section="fairday"   data-label="Fair Day"         onclick="showSection('fairday',this)">Fair Day</a>
+    <a href="#scores" class="pnav-link"     data-section="scores"    data-label="Scores and Awards" onclick="showSection('scores',this)">Scores and Awards</a>
     <a href="#judges" class="pnav-link"       data-section="judges"    data-label="Judge Matching"   onclick="showSection('judges',this)">Judge Matching <span class="pnav-badge" id="navJudgeBadge" style="display:none;"></span></a>
     <a href="#students" class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
     <a href="#documents" class="pnav-link"       data-section="documents" data-label="Documents"        onclick="showSection('documents',this)">Documents</a>
@@ -145,6 +147,9 @@
 
     <!-- FAIR DAY: drawn by fair-day.js -->
     <div class="portal-section" id="sec-fairday"></div>
+
+    <!-- SCORES AND AWARDS: drawn by score-tally.js -->
+    <div class="portal-section" id="sec-scores"></div>
 
     <!-- JUDGE MATCHING -->
     <div class="portal-section" id="sec-judges">
@@ -1017,6 +1022,7 @@
 <script src="/plan-engine.js"></script>
 <script src="/my-plan.js"></script>
 <script src="/fair-day.js"></script>
+<script src="/score-tally.js"></script>
 <script src="/portal-teacher.js"></script>
 <script src="/teacher-onboarding.js"></script>
 </body>
