@@ -789,3 +789,9 @@ html.js .reveal.vis { opacity:1; transform:translateY(0); }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 
 @media (prefers-reduced-motion: reduce) { html.js .reveal { opacity:1; transform:none; transition:none; } }
+
+/* Fields left empty on submit */
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: #b91c1c !important;
+  box-shadow: 0 0 0 1px #b91c1c;
+}

@@ -92,10 +92,10 @@
         <div class="card-header"><h3>Edit Profile</h3><button class="btn-primary" onclick="saveProfile()" style="font-size:.78rem;padding:8px 16px;">Save Changes</button></div>
         <div class="card-body">
           <div class="form-grid">
-            <div class="form-group"><label class="form-label">Full name</label><input type="text" id="pName" placeholder="Dr. Jane Smith"/></div>
-            <div class="form-group"><label class="form-label">Organization</label><input type="text" id="pOrg" placeholder="Ohio State University"/></div>
+            <div class="form-group"><label for="pName" class="form-label">Full name</label><input type="text" id="pName" placeholder="Dr. Jane Smith"/></div>
+            <div class="form-group"><label for="pOrg" class="form-label">Organization</label><input type="text" id="pOrg" placeholder="Ohio State University"/></div>
             <div class="form-group" id="pLocation" style="grid-column:1/-1;"></div>
-            <div class="form-group"><label class="form-label">Willing to travel</label>
+            <div class="form-group"><label for="pTravel" class="form-label">Willing to travel</label>
               <select id="pTravel" onchange="handlePTravelOther(this)">
                 <option value="10">Within 10 miles</option>
                 <option value="20">10–20 miles</option>
@@ -108,11 +108,11 @@
               </select>
               <input type="number" id="pTravelOther" placeholder="Miles" min="1" max="500" style="display:none;margin-top:6px;width:100%;padding:9px;border:1.5px solid var(--gray-200);border-radius:3px;font-size:.85rem;"/>
             </div>
-            <div class="form-group"><label class="form-label">Available for</label>
+            <div class="form-group"><label for="pLevel" class="form-label">Available for</label>
               <select id="pLevel"><option>School fair</option><option>District fair</option><option>State fair</option><option>Any level</option></select>
             </div>
-            <div class="form-group"><label class="form-label">LinkedIn (optional)</label><input type="url" id="pLinkedIn" placeholder="linkedin.com/in/yourname"/></div>
-            <div class="form-group"><label class="form-label">Work email (optional)</label><input type="email" id="pWorkEmail" placeholder="you@employer.com"/></div>
+            <div class="form-group"><label for="pLinkedIn" class="form-label">LinkedIn (optional)</label><input type="url" id="pLinkedIn" placeholder="linkedin.com/in/yourname"/></div>
+            <div class="form-group"><label for="pWorkEmail" class="form-label">Work email (optional)</label><input type="email" id="pWorkEmail" placeholder="you@employer.com"/></div>
           </div>
           <div class="form-group">
             <label class="form-label">Grade levels</label>
@@ -150,8 +150,8 @@
         <div class="card-body">
           <p class="text-sm text-muted mb-16">If you signed in via a magic link, set a password here so you can sign in with email and password in the future.</p>
           <div class="form-grid">
-            <div class="form-group"><label class="form-label">New password (min 8 characters)</label><input type="password" id="newPw" placeholder="Create a password" autocomplete="new-password"/></div>
-            <div class="form-group"><label class="form-label">Confirm password</label><input type="password" id="newPwConfirm" placeholder="Repeat password" autocomplete="new-password"/></div>
+            <div class="form-group"><label for="newPw" class="form-label">New password (min 8 characters)</label><input type="password" id="newPw" placeholder="Create a password" autocomplete="new-password"/></div>
+            <div class="form-group"><label for="newPwConfirm" class="form-label">Confirm password</label><input type="password" id="newPwConfirm" placeholder="Repeat password" autocomplete="new-password"/></div>
           </div>
           <button class="btn-primary" onclick="setPassword()" style="font-size:.78rem;padding:8px 16px;">Set Password</button>
           <div class="msg-strip" id="pwMsg"></div>

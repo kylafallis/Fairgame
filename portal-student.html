@@ -389,7 +389,7 @@
         <div class="card-header"><h3>Send a Message</h3></div>
         <div class="card-body">
           <div class="form-group">
-            <label class="form-label">What do you need help with? <span class="req">*</span></label>
+            <label for="helpTopic" class="form-label">What do you need help with? <span class="req">*</span></label>
             <select id="helpTopic">
               <option value="">Select a topic…</option>
               <option>Choosing a research topic</option>
@@ -403,7 +403,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Your message <span class="req">*</span></label>
+            <label for="helpMessage" class="form-label">Your message <span class="req">*</span></label>
             <textarea id="helpMessage" placeholder="Describe your question or what you're working on - the more detail the better!" style="min-height:120px;"></textarea>
           </div>
           <button class="btn-primary" onclick="sendHelpMessage()">Send Message →</button>
@@ -420,11 +420,11 @@
           </p>
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label">Preferred date <span class="req">*</span></label>
+              <label for="callDate" class="form-label">Preferred date <span class="req">*</span></label>
               <input type="date" id="callDate"/>
             </div>
             <div class="form-group">
-              <label class="form-label">Preferred time</label>
+              <label for="callTime" class="form-label">Preferred time</label>
               <select id="callTime">
                 <option>Morning (9–12)</option>
                 <option>Afternoon (12–4)</option>
@@ -433,7 +433,7 @@
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">What would you like to cover?</label>
+            <label for="callNotes" class="form-label">What would you like to cover?</label>
             <textarea id="callNotes" placeholder="e.g. I want to talk through my hypothesis before I start my experiment…" style="min-height:80px;"></textarea>
           </div>
           <button class="btn-primary" onclick="scheduleCall()">Request Call →</button>
@@ -453,11 +453,11 @@
     <p class="modal-sub">Tell us about your science fair project - this helps us connect you with the right resources and support.</p>
     <div class="form-grid">
       <div class="form-group" style="grid-column:1/-1;">
-        <label class="form-label">Project title <span class="req">*</span></label>
+        <label for="projTitle" class="form-label">Project title <span class="req">*</span></label>
         <input type="text" id="projTitle" placeholder="e.g. Effect of microplastics on water filtration efficiency"/>
       </div>
       <div class="form-group">
-        <label class="form-label">Project field</label>
+        <label for="projField" class="form-label">Project field</label>
         <select id="projField">
           <option value="">Select…</option>
           <option>Biology / Life Sciences</option>
@@ -470,11 +470,11 @@
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">Grade</label>
+        <label for="projGrade" class="form-label">Grade</label>
         <input type="text" id="projGrade" placeholder="e.g. 10th"/>
       </div>
       <div class="form-group">
-        <label class="form-label">Current stage</label>
+        <label for="projStage" class="form-label">Current stage</label>
         <select id="projStage">
           <option value="planning">Planning / Choosing a topic</option>
           <option value="research">Conducting background research</option>
@@ -485,12 +485,12 @@
         </select>
       </div>
       <div class="form-group">
-        <label class="form-label">School name</label>
+        <label for="projSchool" class="form-label">School name</label>
         <input type="text" id="projSchool" placeholder="Your school"/>
       </div>
     </div>
     <div class="form-group">
-      <label class="form-label">Project description / hypothesis</label>
+      <label for="projDesc" class="form-label">Project description / hypothesis</label>
       <textarea id="projDesc" placeholder="Briefly describe what you're investigating and your hypothesis…" rows="3"></textarea>
     </div>
     <div class="modal-actions">
@@ -507,7 +507,7 @@
     <h3>Introduce Yourself</h3>
     <p class="modal-sub">Share a quick intro to the community - what you're working on and what you're excited about.</p>
     <div class="form-group">
-      <label class="form-label">Your introduction <span class="req">*</span></label>
+      <label for="introText" class="form-label">Your introduction <span class="req">*</span></label>
       <textarea id="introText" placeholder="Hi, I'm [name] from [school]. I'm working on [project topic]. I'm most excited about…" rows="4"></textarea>
     </div>
     <div class="modal-actions">
@@ -524,7 +524,7 @@
     <h3>Post to Community</h3>
     <p class="modal-sub">Share a question, update, or milestone with the FairGame community.</p>
     <div class="form-group">
-      <label class="form-label">Your post <span class="req">*</span></label>
+      <label for="postText" class="form-label">Your post <span class="req">*</span></label>
       <textarea id="postText" placeholder="What's on your mind? Share a milestone, question, or encouragement for your fellow students…" rows="4"></textarea>
     </div>
     <div class="modal-actions">

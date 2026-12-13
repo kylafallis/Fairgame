@@ -643,6 +643,51 @@ window.doSubscribe = doSubscribe;
 
 
 /* ─────────────────────────────────────────────────────────────
+   REQUIRED FIELDS
+   Names the empty fields in the message instead of "fill out every
+   field" and outlines them. The person stays where they are, next to
+   the message, rather than being scrolled away from it.
+   ───────────────────────────────────────────────────────────── */
+function fgFieldName(el) {
+  if (el.dataset.name) return el.dataset.name;
+  const lab = document.querySelector('label[for="' + el.id + '"]');
+  let t = lab ? lab.textContent : (el.getAttribute('aria-label') || el.placeholder || el.id);
+  return t.replace(/\(optional[^)]*\)/i, '').replace(/[*:]/g, '').replace(/\s+/g, ' ').trim();
+}
+// Lower-cases ordinary words for the middle of a sentence and keeps words
+// such as LinkedIn and STEM as written.
+function fgInSentence(t) {
+  return t.split(' ').map(w => /[A-Z]/.test(w.slice(1)) ? w : w.toLowerCase()).join(' ');
+}
+function fgListNames(names) {
+  names = names.map(fgInSentence);
+  if (names.length < 2) return names[0] || '';
+  return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+}
+/* Returns a sentence such as "Please fill in Full name and School." or
+   '' when nothing is missing. */
+function fgMissing(ids) {
+  const els = ids.map(id => document.getElementById(id)).filter(Boolean);
+  els.forEach(el => el.removeAttribute('aria-invalid'));
+  const empty = els.filter(el => !String(el.value || '').trim());
+  if (!empty.length) return '';
+  empty.forEach(el => el.setAttribute('aria-invalid', 'true'));
+  return 'Please fill in ' + fgListNames(empty.map(fgFieldName)) + '.';
+}
+window.fgMissing = fgMissing;
+// A field stops showing as missing as soon as the person types in it.
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  if (e.target && e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true'
+      && String(e.target.value || '').trim()) e.target.removeAttribute('aria-invalid');
+}));
+// Messages under forms are read out by screen readers when they change.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.form-msg, .portal-msg, #contactFormMsg').forEach(m => {
+    if (!m.hasAttribute('role')) m.setAttribute('role', 'status');
+  });
+});
+
+/* ─────────────────────────────────────────────────────────────
    PORTAL FORMS  (index.html - teacher & ambassador sign-up)
    ───────────────────────────────────────────────────────────── */
 async function regTeacher() {
@@ -858,7 +903,7 @@ async function submitJudge() {
   // the rest by email never worked. City, ZIP and everything marked
   // optional are the exceptions.
   if (!name || !email || !org || !travelSel || !level) {
-    return fail('Please fill out every field marked with *.');
+    return fail(fgMissing(['jName', 'jEmail', 'jOrg', 'jTravel', 'jLevel']));
   }
   if (!judgeLocation) return fail('The location list did not load - please refresh the page.');
   const loc = await judgeLocation.read();
@@ -1038,7 +1083,7 @@ async function submitMentor() {
   if (!msgEl) return;
 
   if (!name || !email || !role || !field || !hours || !format || !bio) {
-    msgEl.textContent = 'Please fill out every field - all of them are required, including your bio.';
+    msgEl.textContent = fgMissing(['mName', 'mEmail', 'mRole', 'mField', 'mHours', 'mFormat', 'mBio']);
     msgEl.className   = 'form-msg error';
     return;
   }
@@ -1122,7 +1167,7 @@ async function submitStudentMentorRequest() {
   if (!msgEl) return;
 
   if (!name || !email || !school || !grade || !state || !format || !title || !desc || !help) {
-    msgEl.textContent = 'Please fill out every field - all of them are required.';
+    msgEl.textContent = fgMissing(['srName', 'srEmail', 'srSchool', 'srGrade', 'srState', 'srFormat', 'srTitle', 'srDesc', 'srHelp']);
     msgEl.className   = 'form-msg error';
     return;
   }
@@ -1467,7 +1512,8 @@ async function submitContactForm(type) {
   // School is required on both tabs - too many enquiries arrived with no
   // school on them, which leaves nothing to follow up on.
   if (!name || !email || !school || !message) {
-    msgEl.textContent = 'Please fill out every field - all of them are required.';
+    const p = type === 'school' ? 'cs' : 'ct';
+    msgEl.textContent = fgMissing([p + 'Name', p + 'Email', p + 'School', p + 'Msg']);
     msgEl.style.color = '#c0392b';
     return;
   }

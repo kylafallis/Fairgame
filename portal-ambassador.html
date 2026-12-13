@@ -145,12 +145,12 @@
         <div class="card-header"><h3>Request a Meeting</h3></div>
         <div class="card-body">
           <div class="form-grid">
-            <div class="form-group"><label class="form-label">Preferred date <span class="req">*</span></label><input type="date" id="schedDate"/></div>
-            <div class="form-group"><label class="form-label">Preferred time</label>
+            <div class="form-group"><label for="schedDate" class="form-label">Preferred date <span class="req">*</span></label><input type="date" id="schedDate"/></div>
+            <div class="form-group"><label for="schedTime" class="form-label">Preferred time</label>
               <select id="schedTime"><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–7)</option></select>
             </div>
           </div>
-          <div class="form-group"><label class="form-label">What do you need help with? <span class="req">*</span></label>
+          <div class="form-group"><label for="schedNotes" class="form-label">What do you need help with? <span class="req">*</span></label>
             <textarea id="schedNotes" placeholder="e.g. Help with ProjectBoard registration for 3 students, need to review project proposals…"></textarea>
           </div>
           <button class="btn-primary" onclick="requestMeeting()">Request Meeting →</button>
@@ -252,10 +252,10 @@
     <h3>Add a Student</h3>
     <p class="modal-sub">Add a student to your club. You can upload their paperwork afterward.</p>
     <div class="form-grid">
-      <div class="form-group"><label class="form-label">Name <span class="req">*</span></label><input type="text" id="snName" placeholder="First Last"/></div>
-      <div class="form-group"><label class="form-label">Grade</label><input type="text" id="snGrade" placeholder="9th"/></div>
-      <div class="form-group"><label class="form-label">Student email</label><input type="email" id="snEmail" placeholder="student@school.edu"/></div>
-      <div class="form-group"><label class="form-label">Project field</label>
+      <div class="form-group"><label for="snName" class="form-label">Name <span class="req">*</span></label><input type="text" id="snName" placeholder="First Last"/></div>
+      <div class="form-group"><label for="snGrade" class="form-label">Grade</label><input type="text" id="snGrade" placeholder="9th"/></div>
+      <div class="form-group"><label for="snEmail" class="form-label">Student email</label><input type="email" id="snEmail" placeholder="student@school.edu"/></div>
+      <div class="form-group"><label for="snField" class="form-label">Project field</label>
         <select id="snField">
           <option value="">Select…</option>
           <option>Biology / Life Sciences</option><option>Chemistry</option>
@@ -264,8 +264,8 @@
         </select>
       </div>
     </div>
-    <div class="form-group"><label class="form-label">Project title (if known)</label><input type="text" id="snTitle" placeholder="e.g. Effect of microplastics on aquatic invertebrates"/></div>
-    <div class="form-group"><label class="form-label">Notes / abstract</label><textarea id="snDesc" placeholder="Optional additional info…" rows="2"></textarea></div>
+    <div class="form-group"><label for="snTitle" class="form-label">Project title (if known)</label><input type="text" id="snTitle" placeholder="e.g. Effect of microplastics on aquatic invertebrates"/></div>
+    <div class="form-group"><label for="snDesc" class="form-label">Notes / abstract</label><textarea id="snDesc" placeholder="Optional additional info…" rows="2"></textarea></div>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="closeModal('addStudentModal')">Cancel</button>
       <button class="btn-primary" onclick="saveStudent()">Add Student →</button>
@@ -280,7 +280,7 @@
     <h3>Upload Document</h3>
     <p class="modal-sub" id="uploadFor">Select a student and file type, then upload.</p>
     <input type="hidden" id="uploadStudentId"/>
-    <div class="form-group"><label class="form-label">Document type</label>
+    <div class="form-group"><label for="docType" class="form-label">Document type</label>
       <select id="docType">
         <option>Project Proposal</option><option>Permission Slip</option><option>Research Paper Draft</option>
         <option>Data Tables</option><option>Safety Form</option><option>Display Board Photo</option>

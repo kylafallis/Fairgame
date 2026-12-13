@@ -42,7 +42,7 @@
     <!-- ══════════════════════════════════════════ -->
     <div class="auth-panel active" id="panel-login">
       <div class="form-group">
-        <label class="form-label">Email address</label>
+        <label for="loginEmail" class="form-label">Email address</label>
         <input type="email" id="loginEmail" placeholder="you@school.edu" autocomplete="email"/>
       </div>
       <div class="form-group">
@@ -89,14 +89,14 @@
     <!-- ══════════════════════════════════════════ -->
     <div class="auth-panel" id="panel-code">
       <div class="form-group">
-        <label class="form-label">Email address</label>
+        <label for="codeEmail" class="form-label">Email address</label>
         <input type="email" id="codeEmail" placeholder="you@school.edu" autocomplete="email"/>
       </div>
       <button class="btn-main" id="codeSendBtn" onclick="sendSignInCode()">Email me a code →</button>
 
       <div id="codeEntry" style="display:none;margin-top:18px;">
         <div class="form-group">
-          <label class="form-label">6-digit code</label>
+          <label for="codeToken" class="form-label">6-digit code</label>
           <input type="text" id="codeToken" placeholder="123456" inputmode="numeric" autocomplete="one-time-code"
                  maxlength="6" style="letter-spacing:.35em;font-size:1.1rem;text-align:center;"/>
           <span class="form-hint">Check your inbox for a 6-digit code. It expires shortly, so request a new one if you have been waiting.</span>
@@ -125,7 +125,7 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Confirm new password</label>
+        <label for="resetPwConfirm" class="form-label">Confirm new password</label>
         <input type="password" id="resetPwConfirm" placeholder="Repeat password" autocomplete="new-password"/>
       </div>
       <button class="btn-main" id="resetPwBtn" onclick="submitNewPassword()">Save password and continue →</button>
@@ -191,19 +191,19 @@
         <p class="form-hint" style="margin-bottom:14px;">Every field below is required.</p>
 
         <div class="form-group">
-          <label class="form-label">Full name</label>
+          <label for="signupName" class="form-label">Full name</label>
           <input type="text" id="signupName" placeholder="Your name" autocomplete="name"/>
         </div>
         <div class="form-group">
-          <label class="form-label">Email address</label>
+          <label for="signupEmail" class="form-label">Email address</label>
           <input type="email" id="signupEmail" placeholder="you@school.edu" autocomplete="email"/>
         </div>
         <div class="form-group">
-          <label class="form-label">School name</label>
+          <label for="signupSchool" class="form-label">School name</label>
           <input type="text" id="signupSchool" placeholder="Bath High School" autocomplete="organization"/>
         </div>
         <div class="form-group" id="districtGroup" style="display:none;">
-          <label class="form-label">School district website</label>
+          <label for="signupDistrict" class="form-label">School district website</label>
           <input type="url" id="signupDistrict" placeholder="https://www.bathschools.org"/>
           <span class="form-hint">The district or school site that lists your school - we use it to confirm you teach there before approving the account.</span>
         </div>

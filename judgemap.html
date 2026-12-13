@@ -134,11 +134,11 @@
     <p>This sends an email to the judge with your fair details and a link to accept or decline.</p>
     <input type="hidden" id="targetJudgeId" />
     <input type="hidden" id="targetJudgeName" />
-    <div class="modal-row"><label class="modal-label">Your name *</label><input type="text" id="reqTeacher" placeholder="Ms. Williams" /></div>
-    <div class="modal-row"><label class="modal-label">Your email *</label><input type="email" id="reqTeacherEmail" placeholder="mwilliams@school.edu" /></div>
-    <div class="modal-row"><label class="modal-label">School name *</label><input type="text" id="reqSchool" placeholder="Bath High School" /></div>
-    <div class="modal-row"><label class="modal-label">Fair date *</label><input type="date" id="reqDate" /></div>
-    <div class="modal-row"><label class="modal-label">Message to judge</label><textarea id="reqMessage" rows="3" placeholder="We have 35 student projects in biology and environmental science..."></textarea></div>
+    <div class="modal-row"><label for="reqTeacher" class="modal-label">Your name *</label><input type="text" id="reqTeacher" placeholder="Ms. Williams" /></div>
+    <div class="modal-row"><label for="reqTeacherEmail" class="modal-label">Your email *</label><input type="email" id="reqTeacherEmail" placeholder="mwilliams@school.edu" /></div>
+    <div class="modal-row"><label for="reqSchool" class="modal-label">School name *</label><input type="text" id="reqSchool" placeholder="Bath High School" /></div>
+    <div class="modal-row"><label for="reqDate" class="modal-label">Fair date *</label><input type="date" id="reqDate" /></div>
+    <div class="modal-row"><label for="reqMessage" class="modal-label">Message to judge</label><textarea id="reqMessage" rows="3" placeholder="We have 35 student projects in biology and environmental science..."></textarea></div>
     <div id="reqMsg" style="font-size:0.78rem;margin-top:4px;"></div>
     <div class="modal-actions">
       <button class="modal-cancel" onclick="closeModal()">Cancel</button>

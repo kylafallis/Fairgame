@@ -127,10 +127,10 @@
             <div class="log-form">
               <h5>Log a Session</h5>
               <div class="log-form-row">
-                <div><label class="log-form-label">Date</label><input type="date" id="newSessionDate" /></div>
-                <div><label class="log-form-label">Hours</label><input type="number" id="newSessionHours" placeholder="1.5" min="0.5" max="10" step="0.5" /></div>
+                <div><label for="newSessionDate" class="log-form-label">Date</label><input type="date" id="newSessionDate" /></div>
+                <div><label for="newSessionHours" class="log-form-label">Hours</label><input type="number" id="newSessionHours" placeholder="1.5" min="0.5" max="10" step="0.5" /></div>
               </div>
-              <div style="margin-bottom:10px;"><label class="log-form-label">Session notes</label><textarea id="newSessionNotes" rows="3" placeholder="What did you cover? What's the student's next step?"></textarea></div>
+              <div style="margin-bottom:10px;"><label for="newSessionNotes" class="log-form-label">Session notes</label><textarea id="newSessionNotes" rows="3" placeholder="What did you cover? What's the student's next step?"></textarea></div>
               <button class="btn btn-primary" onclick="logSession()" style="font-size:0.82rem;padding:10px 20px;">Save Session →</button>
               <span id="sessionMsg" style="font-size:0.78rem;margin-left:12px;"></span>
             </div>
@@ -187,13 +187,13 @@
     <h3>New Mentor-Student Pair</h3>
     <p>Create a new mentorship pair. Both the student and mentor will be tracked here throughout the year.</p>
     <div class="pair-form-grid">
-      <div class="pair-form-row"><label class="pair-form-label">Student name *</label><input type="text" id="pStudentName" placeholder="Rishi Pampati" /></div>
-      <div class="pair-form-row"><label class="pair-form-label">Student email</label><input type="email" id="pStudentEmail" placeholder="student@school.edu" /></div>
-      <div class="pair-form-row"><label class="pair-form-label">Mentor name *</label><input type="text" id="pMentorName" placeholder="Dr. Jane Smith" /></div>
-      <div class="pair-form-row"><label class="pair-form-label">Mentor email</label><input type="email" id="pMentorEmail" placeholder="mentor@org.com" /></div>
+      <div class="pair-form-row"><label for="pStudentName" class="pair-form-label">Student name *</label><input type="text" id="pStudentName" placeholder="Rishi Pampati" /></div>
+      <div class="pair-form-row"><label for="pStudentEmail" class="pair-form-label">Student email</label><input type="email" id="pStudentEmail" placeholder="student@school.edu" /></div>
+      <div class="pair-form-row"><label for="pMentorName" class="pair-form-label">Mentor name *</label><input type="text" id="pMentorName" placeholder="Dr. Jane Smith" /></div>
+      <div class="pair-form-row"><label for="pMentorEmail" class="pair-form-label">Mentor email</label><input type="email" id="pMentorEmail" placeholder="mentor@org.com" /></div>
     </div>
-    <div class="pair-form-row"><label class="pair-form-label">School</label><input type="text" id="pSchool" placeholder="Walnut Hills High School" /></div>
-    <div class="pair-form-row"><label class="pair-form-label">Project topic / description</label><input type="text" id="pTopic" placeholder="e.g. Effect of microplastics on aquatic invertebrates" /></div>
+    <div class="pair-form-row"><label for="pSchool" class="pair-form-label">School</label><input type="text" id="pSchool" placeholder="Walnut Hills High School" /></div>
+    <div class="pair-form-row"><label for="pTopic" class="pair-form-label">Project topic / description</label><input type="text" id="pTopic" placeholder="e.g. Effect of microplastics on aquatic invertebrates" /></div>
     <div style="display:flex;gap:10px;margin-top:16px;">
       <button class="modal-cancel" onclick="closeAddPair()" style="background:none;border:1.5px solid var(--gray-200);padding:10px 18px;font-size:0.82rem;font-family:var(--ff-sans);cursor:pointer;color:var(--gray-500);">Cancel</button>
       <button class="btn btn-primary" onclick="createPair()">Create Pair →</button>

@@ -107,14 +107,14 @@
         <div class="card-header"><h3>Fair Details</h3><span class="chip" id="fairStatusChip" style="display:none;"></span></div>
         <div class="card-body">
           <div class="form-grid">
-            <div class="form-group"><label class="form-label">School name <span class="req">*</span></label><input type="text" id="fSchool" placeholder="Bath High School"/></div>
-            <div class="form-group"><label class="form-label">Your name <span class="req">*</span></label><input type="text" id="fTeacher" placeholder="Ms. Williams"/></div>
-            <div class="form-group"><label class="form-label">Email <span class="req">*</span></label><input type="email" id="fEmail" placeholder="mwilliams@school.edu"/></div>
-            <div class="form-group"><label class="form-label">Fair date</label><input type="date" id="fDate"/></div>
-            <div class="form-group"><label class="form-label">City</label><input type="text" id="fCity" placeholder="Lima"/></div>
-            <div class="form-group"><label class="form-label">County <span class="req">*</span></label><input type="text" id="fCounty" placeholder="Allen County"/></div>
-            <div class="form-group"><label class="form-label">Estimated student projects</label><input type="number" id="fStudents" placeholder="35" min="1"/></div>
-            <div class="form-group"><label class="form-label">Program type</label>
+            <div class="form-group"><label for="fSchool" class="form-label">School name <span class="req">*</span></label><input type="text" id="fSchool" placeholder="Bath High School"/></div>
+            <div class="form-group"><label for="fTeacher" class="form-label">Your name <span class="req">*</span></label><input type="text" id="fTeacher" placeholder="Ms. Williams"/></div>
+            <div class="form-group"><label for="fEmail" class="form-label">Email <span class="req">*</span></label><input type="email" id="fEmail" placeholder="mwilliams@school.edu"/></div>
+            <div class="form-group"><label for="fDate" class="form-label">Fair date</label><input type="date" id="fDate"/></div>
+            <div class="form-group"><label for="fCity" class="form-label">City</label><input type="text" id="fCity" placeholder="Lima"/></div>
+            <div class="form-group"><label for="fCounty" class="form-label">County <span class="req">*</span></label><input type="text" id="fCounty" placeholder="Allen County"/></div>
+            <div class="form-group"><label for="fStudents" class="form-label">Estimated student projects</label><input type="number" id="fStudents" placeholder="35" min="1"/></div>
+            <div class="form-group"><label for="fProgram" class="form-label">Program type</label>
               <select id="fProgram">
                 <option>School fair only</option><option>OAS District fair</option>
                 <option>Multi-school</option><option>Virtual / Hybrid</option>
@@ -183,14 +183,14 @@
         <div class="card-header"><h3>Upload School Document</h3></div>
         <div class="card-body">
           <div class="form-grid">
-            <div class="form-group"><label class="form-label">Document type</label>
+            <div class="form-group"><label for="teacherDocType" class="form-label">Document type</label>
               <select id="teacherDocType">
                 <option>Administrator Approval</option><option>OAS Registration Confirmation</option>
                 <option>Venue Confirmation</option><option>Insurance Waiver</option>
                 <option>Budget Approval</option><option>Other</option>
               </select>
             </div>
-            <div class="form-group"><label class="form-label">File (PDF or image)</label>
+            <div class="form-group"><label for="teacherDocFile" class="form-label">File (PDF or image)</label>
               <input type="file" id="teacherDocFile" accept=".pdf,.jpg,.jpeg,.png" onchange="previewTeacherDoc(this)"/>
             </div>
           </div>
@@ -987,10 +987,10 @@
   <div class="modal-box">
     <h3>Add a Student</h3>
     <div class="form-grid">
-      <div class="form-group"><label class="form-label">Name <span class="req">*</span></label><input type="text" id="tsnName" placeholder="First Last"/></div>
-      <div class="form-group"><label class="form-label">Grade</label><input type="text" id="tsnGrade" placeholder="10th"/></div>
-      <div class="form-group"><label class="form-label">Email</label><input type="email" id="tsnEmail" placeholder="student@school.edu"/></div>
-      <div class="form-group"><label class="form-label">Project field</label>
+      <div class="form-group"><label for="tsnName" class="form-label">Name <span class="req">*</span></label><input type="text" id="tsnName" placeholder="First Last"/></div>
+      <div class="form-group"><label for="tsnGrade" class="form-label">Grade</label><input type="text" id="tsnGrade" placeholder="10th"/></div>
+      <div class="form-group"><label for="tsnEmail" class="form-label">Email</label><input type="email" id="tsnEmail" placeholder="student@school.edu"/></div>
+      <div class="form-group"><label for="tsnField" class="form-label">Project field</label>
         <select id="tsnField">
           <option value="">Select…</option>
           <option>Biology / Life Sciences</option><option>Chemistry</option>
@@ -999,7 +999,7 @@
         </select>
       </div>
     </div>
-    <div class="form-group"><label class="form-label">Project title</label><input type="text" id="tsnTitle" placeholder="Project title if known"/></div>
+    <div class="form-group"><label for="tsnTitle" class="form-label">Project title</label><input type="text" id="tsnTitle" placeholder="Project title if known"/></div>
     <div class="modal-actions">
       <button class="btn-ghost" onclick="closeModal('addTeacherStudentModal')">Cancel</button>
       <button class="btn-primary" onclick="saveTeacherStudent()">Add Student →</button>

@@ -381,18 +381,18 @@
           </div>
 
           <div id="contactSchool">
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your name *</label><input type="text" id="csName" placeholder="Ms. Williams" /></div>
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Email address *</label><input type="email" id="csEmail" placeholder="mwilliams@school.edu" /></div>
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">School name *</label><input type="text" id="csSchool" placeholder="Bath High School" /></div>
-            <div style="margin-bottom:16px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Tell us about your school *</label><textarea id="csMsg" rows="3" placeholder="School size, current science fair situation, what you're hoping to do..."></textarea></div>
+            <div style="margin-bottom:12px;"><label for="csName" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your name *</label><input type="text" id="csName" placeholder="Ms. Williams" /></div>
+            <div style="margin-bottom:12px;"><label for="csEmail" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Email address *</label><input type="email" id="csEmail" placeholder="mwilliams@school.edu" /></div>
+            <div style="margin-bottom:12px;"><label for="csSchool" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">School name *</label><input type="text" id="csSchool" placeholder="Bath High School" /></div>
+            <div style="margin-bottom:16px;"><label for="csMsg" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Tell us about your school *</label><textarea id="csMsg" data-name="About your school" rows="3" placeholder="School size, current science fair situation, what you're hoping to do..."></textarea></div>
             <button class="btn btn-primary" onclick="submitContactForm('school')" style="width:100%;justify-content:center;">Get in Touch →</button>
           </div>
 
           <div id="contactStudent" style="display:none;">
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your name *</label><input type="text" id="ctName" placeholder="Rishi Pampati" /></div>
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Email address *</label><input type="email" id="ctEmail" placeholder="your@email.com" /></div>
-            <div style="margin-bottom:12px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your school *</label><input type="text" id="ctSchool" placeholder="School name (or 'no school fair')" /></div>
-            <div style="margin-bottom:16px;"><label style="font-size:0.72rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">What's your project idea or question? *</label><textarea id="ctMsg" rows="3" placeholder="Brief description of what you're interested in studying or what help you need..."></textarea></div>
+            <div style="margin-bottom:12px;"><label for="ctName" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your name *</label><input type="text" id="ctName" placeholder="Rishi Pampati" /></div>
+            <div style="margin-bottom:12px;"><label for="ctEmail" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Email address *</label><input type="email" id="ctEmail" placeholder="your@email.com" /></div>
+            <div style="margin-bottom:12px;"><label for="ctSchool" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">Your school *</label><input type="text" id="ctSchool" placeholder="School name (or 'no school fair')" /></div>
+            <div style="margin-bottom:16px;"><label for="ctMsg" style="font-size:0.8rem;font-weight:500;color:var(--gray-700);display:block;margin-bottom:3px;">What's your project idea or question? *</label><textarea id="ctMsg" data-name="Your project idea or question" rows="3" placeholder="Brief description of what you're interested in studying or what help you need..."></textarea></div>
             <button class="btn btn-primary" onclick="submitContactForm('student')" style="width:100%;justify-content:center;">Get in Touch →</button>
           </div>
 
