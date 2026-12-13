@@ -91,47 +91,87 @@ function initNav() {
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav(); // run once on load in case page is already scrolled
 
-  // Mobile hamburger toggle
+  // Skip link: the first Tab stop on every public page, so keyboard and
+  // screen reader users can jump past the menu.
+  if (!document.querySelector('.skip-link')) {
+    let target = document.querySelector('main');
+    if (!target) {
+      target = nav.nextElementSibling;
+      while (target && /^(SCRIPT|STYLE|TEMPLATE)$/.test(target.tagName)) target = target.nextElementSibling;
+    }
+    if (target) {
+      if (!target.id) target.id = 'main-content';
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      const skip = document.createElement('a');
+      skip.className = 'skip-link';
+      skip.href = '#' + target.id;
+      skip.textContent = 'Skip to content';
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+  }
+
+  // Resources / Get Involved: open on click or keyboard as well as hover,
+  // and say whether they are open.
+  const tops = [...nav.querySelectorAll('.nav-links .dropdown > a')];
+  const closeDropdowns = except => tops.forEach(t => {
+    if (t === except) return;
+    t.parentElement.classList.remove('open');
+    t.setAttribute('aria-expanded', 'false');
+  });
+  tops.forEach(t => {
+    t.setAttribute('role', 'button');
+    t.setAttribute('aria-expanded', 'false');
+    t.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (navLinks && navLinks.classList.contains('mobile-open')) return; // headings in the phone menu
+      const open = !t.parentElement.classList.contains('open');
+      closeDropdowns(t);
+      t.parentElement.classList.toggle('open', open);
+      t.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Phone menu
   const hamburger = nav.querySelector('.nav-hamburger');
   const navLinks  = nav.querySelector('.nav-links');
   if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = navLinks.classList.contains('mobile-open');
-      if (isOpen) {
-        navLinks.classList.remove('mobile-open');
-        Object.assign(navLinks.style, { display: '' });
-      } else {
-        navLinks.classList.add('mobile-open');
-        Object.assign(navLinks.style, {
-          display:       'flex',
-          flexDirection: 'column',
-          position:      'fixed',
-          top:           '68px',
-          left:          '0',
-          right:         '0',
-          background:    'var(--green-900)',
-          padding:       '8px 0 16px',
-          borderBottom:  '1px solid rgba(255,255,255,0.08)',
-          boxShadow:     'var(--shadow-md)',
-          zIndex:        '99'
-        });
-      }
-    });
+    if (!navLinks.id) navLinks.id = 'siteMenu';
+    hamburger.setAttribute('type', 'button');
+    hamburger.setAttribute('aria-controls', navLinks.id);
+    const setOpen = open => {
+      navLinks.classList.toggle('mobile-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      hamburger.textContent = open ? '\u2715' : '\u2630';
+      document.body.classList.toggle('menu-open', open);
+    };
+    setOpen(false);
+    hamburger.addEventListener('click', () => setOpen(!navLinks.classList.contains('mobile-open')));
 
-    // Close mobile nav when any link is clicked
+    // Close the phone menu when a page link is chosen
     navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('mobile-open');
-        Object.assign(navLinks.style, { display: '' });
-      });
+      if (a.parentElement.classList.contains('dropdown')) return;
+      a.addEventListener('click', () => setOpen(false));
     });
 
-    // Close mobile nav on outside click
+    // Close on outside click
     document.addEventListener('click', e => {
-      if (!nav.contains(e.target) && navLinks.classList.contains('mobile-open')) {
-        navLinks.classList.remove('mobile-open');
-        Object.assign(navLinks.style, { display: '' });
+      if (!nav.contains(e.target)) {
+        if (navLinks.classList.contains('mobile-open')) setOpen(false);
+        closeDropdowns();
       }
+    });
+
+    // Escape closes whichever menu is open and returns focus to its button
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (navLinks.classList.contains('mobile-open')) { setOpen(false); hamburger.focus(); return; }
+      const open = tops.find(t => t.parentElement.classList.contains('open') || t.parentElement.contains(document.activeElement));
+      if (open) { closeDropdowns(); open.focus(); open.parentElement.classList.add('esc'); }
+    });
+    nav.addEventListener('focusout', e => {
+      tops.forEach(t => { if (!t.parentElement.contains(e.relatedTarget)) t.parentElement.classList.remove('esc'); });
     });
   }
 }
