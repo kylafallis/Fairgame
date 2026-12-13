@@ -3,6 +3,7 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cloud.umami.is; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://cdn.jsdelivr.net https://*.basemaps.cartocdn.com; connect-src 'self' https://buzcxrbjutexiofetgvn.supabase.co wss://buzcxrbjutexiofetgvn.supabase.co https://api.emailjs.com https://cloud.umami.is https://api-gateway.umami.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script src="/clean-url.js"></script>
     <script src="/umami-redact.js"></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="fbdc0182-de28-426e-bd4f-9b22c5f8e220" data-before-send="fgUmamiRedact"></script>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
@@ -24,7 +25,7 @@
   <div class="login-card">
     <h1>Welcome back</h1>
     <p class="login-sub">Sign in to your portal account.</p>
-    <p style="font-size:.76rem;color:#6b756b;margin:-14px 0 18px;">Already signed in to another account? <a href="/login.html?switch=1" style="color:#357a38;font-weight:600;">Switch account</a></p>
+    <p style="font-size:.76rem;color:#6b756b;margin:-14px 0 18px;">Already signed in to another account? <a href="/login?switch=1" style="color:#357a38;font-weight:600;">Switch account</a></p>
     <div id="switchAccountNotice" class="link-error" hidden style="background:#f1faf2;border-color:#6ab86e;color:#1c3a1c;">You are switching accounts in this browser. Sign in with a different account or choose <strong>Create Account</strong> below.</div>
 
     <!-- Filled in by readAuthHashError() when an email link arrives dead.
@@ -77,8 +78,8 @@
       <!-- Legal footer for sign-in panel -->
       <div class="legal-links">
         By signing in, you agree to our
-        <a href="/terms.html" target="_blank">Terms of Service</a> and
-        <a href="/privacy.html" target="_blank">Privacy Policy</a>.
+        <a href="/terms" target="_blank">Terms of Service</a> and
+        <a href="/privacy" target="_blank">Privacy Policy</a>.
       </div>
     </div>
 
@@ -183,7 +184,7 @@
       <!-- Judge redirect - shown when judge is selected -->
       <div class="judge-redirect" id="judgeRedirect" style="display:none;">
         <p>Judge and mentor accounts are created through our volunteer registration form, not through this page.</p>
-        <a href="/volunteer.html" class="btn-main" style="display:block;text-align:center;margin-top:10px;padding:12px;text-decoration:none;">Go to Volunteer Registration →</a>
+        <a href="/volunteer" class="btn-main" style="display:block;text-align:center;margin-top:10px;padding:12px;text-decoration:none;">Go to Volunteer Registration →</a>
       </div>
 
       <!-- ─── STEP 2: ACCOUNT DETAILS (hidden until role selected) ─── -->
@@ -238,8 +239,8 @@
             <input type="checkbox" id="termsCheck"/>
             <label for="termsCheck">
               I have read and agree to FairGame's
-              <a href="/terms.html" target="_blank">Terms of Service</a> and
-              <a href="/privacy.html" target="_blank">Privacy Policy</a>.
+              <a href="/terms" target="_blank">Terms of Service</a> and
+              <a href="/privacy" target="_blank">Privacy Policy</a>.
             </label>
           </div>
         </div>
@@ -273,11 +274,11 @@
   <div class="login-footer">
     <a href="/">← Back to fairgameinitiative.org</a>
     &nbsp;·&nbsp;
-    <a href="/volunteer.html">Register as a judge</a>
+    <a href="/volunteer">Register as a judge</a>
     &nbsp;·&nbsp;
-    <a href="/privacy.html">Privacy</a>
+    <a href="/privacy">Privacy</a>
     &nbsp;·&nbsp;
-    <a href="/terms.html">Terms</a>
+    <a href="/terms">Terms</a>
   </div>
 
 </div>

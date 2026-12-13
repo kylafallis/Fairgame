@@ -93,7 +93,7 @@ async function buildJudges() {
       <div class="stat-box"><div class="stat-n">${fmt(virtual)}</div><div class="stat-l">Will judge online</div></div>
     </div>
     <p class="card-line" id="judgeRequestsLine" hidden></p>
-    <a href="/judgemap.html" class="btn btn-outline btn-sm">View Judge Map →</a>`;
+    <a href="/judgemap" class="btn btn-outline btn-sm">View Judge Map →</a>`;
   return { judges: data.length };
 }
 
@@ -242,7 +242,7 @@ function buildMentorshipSummary(pairs) {
     <p class="card-line">${sessions
       ? `${fmt(sessions)} sessions logged, ${fmt(Math.round(hours * 10) / 10)} hours in all.`
       : 'No sessions have been logged yet.'}</p>
-    <a href="/mentorlog.html" class="btn btn-outline btn-sm">View Mentor Log →</a>`;
+    <a href="/mentorlog" class="btn btn-outline btn-sm">View Mentor Log →</a>`;
 }
 
 function buildGoalsTable(now) {

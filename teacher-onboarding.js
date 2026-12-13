@@ -98,11 +98,11 @@ function renderProfile(){
  if(!card){card=document.createElement('div');card.id='fgTeacherProfileCard';card.className='card fg-profile-card';const k=home.querySelector('.kpi-row');if(k)k.insertAdjacentElement('afterend',card);else home.prepend(card);}
  const location=[answers.city,answers.state_code].filter(Boolean).join(', '),summary=[location,answers.school_type,answers.program_stage].filter(Boolean).join(' · ');
  const todo=[
- ['admin_buy_in',['No','In progress','Not sure who to ask'],'Get administrative approval','/setupguide.html'],
- ['funding_status',['No funding yet','Need help identifying funding','Partially funded','Not sure'],'Identify funding and sponsor options','/teachers-professionals.html'],
- ['judge_status',['No judges yet','Need help finding them','A few judges'],'Build your judging panel','/volunteer.html'],
- ['venue_status',['No','Need help finding a venue'],'Confirm an event location','/setupguide.html'],
- ['student_interest',['Not yet','Need help recruiting','Some interest / informal conversations'],'Build student interest','/researchguide.html']
+ ['admin_buy_in',['No','In progress','Not sure who to ask'],'Get administrative approval','/setupguide'],
+ ['funding_status',['No funding yet','Need help identifying funding','Partially funded','Not sure'],'Identify funding and sponsor options','/teachers-professionals'],
+ ['judge_status',['No judges yet','Need help finding them','A few judges'],'Build your judging panel','/volunteer'],
+ ['venue_status',['No','Need help finding a venue'],'Confirm an event location','/setupguide'],
+ ['student_interest',['Not yet','Need help recruiting','Some interest / informal conversations'],'Build student interest','/researchguide']
  ];
  const priorities=todo.filter(x=>x[1].includes(answers[x[0]])).slice(0,4);
  card.innerHTML='<div class="card-header"><h3>Your School Profile</h3><button class="btn-xs" type="button" id="fgEditTeacherProfile">Edit answers →</button></div><div class="card-body"><div><div class="fw-500" style="color:var(--g900);margin-bottom:3px">'+esc(answers.school_name||'Your school profile')+'</div><div class="fg-profile-summary">'+esc(summary||'Add your school details to personalize your portal.')+'</div><div class="fg-profile-summary">'+(answers.student_count?esc(answers.student_count)+' students anticipated · ':'')+(answers.fair_format?esc(answers.fair_format)+' format':'')+'</div></div><div><div class="fw-600" style="font-size:.8rem;color:var(--g900)">Suggested next priorities</div><div class="fg-priority-list">'+(priorities.length?priorities.map(x=>'<div class="fg-priority-item"><span>'+esc(x[2])+'</span><a href="'+x[3]+'">Open resource →</a></div>').join(''):'<div class="fg-priority-item">Your profile is saved. Keep it updated as your plans develop.</div>')+'</div></div></div>';

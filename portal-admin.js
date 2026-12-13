@@ -363,7 +363,7 @@ function renderApprovals() {
 
         const topics  = a.data?.topics || [];
         const matches = matchMentorsForTopics(topics);
-        const pairUrl = `/mentorlog.html?student=${encodeURIComponent(a.name||'')}&email=${encodeURIComponent(a.email||'')}&school=${encodeURIComponent(a.school||'')}&topic=${encodeURIComponent(a.data?.title || topics.join(', '))}`;
+        const pairUrl = `/mentorlog?student=${encodeURIComponent(a.name||'')}&email=${encodeURIComponent(a.email||'')}&school=${encodeURIComponent(a.school||'')}&topic=${encodeURIComponent(a.data?.title || topics.join(', '))}`;
         const detail = `<tr class="row-detail row-click" onclick="openPortfolio('${esc(a.id)}')">
         <td colspan="7" style="background:var(--g50,#f7faf7);padding:10px 16px;font-size:.8rem;color:var(--gray-600);">
           <strong>Topics:</strong> ${topics.map(esc).join(', ') || '–'}
@@ -500,7 +500,7 @@ function openPortfolio(id) {
   // could be filled by, so the matching work stays on the same sheet.
   if (a.type === 'student_mentor_request') {
     const matches = matchMentorsForTopics(data.topics || []);
-    const pairUrl = `/mentorlog.html?student=${encodeURIComponent(a.name || '')}&email=${encodeURIComponent(a.email || '')}&school=${encodeURIComponent(a.school || '')}&topic=${encodeURIComponent(data.title || (data.topics || []).join(', '))}`;
+    const pairUrl = `/mentorlog?student=${encodeURIComponent(a.name || '')}&email=${encodeURIComponent(a.email || '')}&school=${encodeURIComponent(a.school || '')}&topic=${encodeURIComponent(data.title || (data.topics || []).join(', '))}`;
     parts.push(`
     <div class="pf-group">
       <div class="pf-group-title">Matching</div>
@@ -1793,7 +1793,7 @@ async function fillStateSelects() {
 function previewState(code) {
   const st = code || document.getElementById('stPreviewState').value;
   if (!st) { fgToast('Pick a state first.', 'err'); return; }
-  window.open('/portal-state.html?state=' + encodeURIComponent(st), '_blank', 'noopener');
+  window.open('/portal-state?state=' + encodeURIComponent(st), '_blank', 'noopener');
 }
 window.previewState = previewState;
 
