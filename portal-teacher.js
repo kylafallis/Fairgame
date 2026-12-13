@@ -28,6 +28,16 @@ requireAuth('teacher', async (user) => {
   onSectionLoad('judges', loadJudgeSection);
   onSectionLoad('students', loadTeacherStudents);
   onSectionLoad('documents', loadSchoolDocs);
+  // My Plan reads the school setup answers and the registered fair date.
+  window.FGMyPlan?.mount({
+    role: 'teacher', user, sectionId: 'timeline',
+    extraAnswers: () => Object.assign({}, window.fgTeacherAnswers || {}, currentFair?.fair_date ? { fair_date: currentFair.fair_date } : {}),
+    homeAnchor: document.getElementById('teacherKpis'),
+    section: document.getElementById('sec-timeline'),
+    notice: () => window.fgTeacherAnswers && Object.keys(window.fgTeacherAnswers).length > 3 ? null
+      : { text: 'Finish your school setup and the plan adds approval, funding, recruiting and judge steps where you need them.', label: 'Finish school setup', act: () => window.openTeacherOnboarding?.() },
+  });
+  window.addEventListener('fg:teacher-answers', () => window.FGMyPlan?.refresh());
   window.fgTeacherReadyUser = user;
   window.dispatchEvent(new CustomEvent('fg:teacher-ready', { detail: { user } }));
 });
@@ -52,6 +62,7 @@ function prefillFair(fair) {
   document.getElementById('kConfirmed').textContent = '0';
   document.getElementById('teacherKpis').style.display = '';
   document.getElementById('fairAlert').style.display = 'none';
+  window.FGMyPlan?.refresh();
   const chip = document.getElementById('fairStatusChip');
   chip.outerHTML = fgChip(fair.status || 'planning').replace('<span ', '<span id="fairStatusChip" ');
   const summary = document.getElementById('fairSummary');
@@ -289,6 +300,7 @@ async function dlDoc(path) { const url = await getSignedUrl('student-docs', path
 window.dlDoc = dlDoc;
 
 function renderTimeline() {
+  if (!document.getElementById('timelineBody')) return;   // replaced by My Plan
   const saved = JSON.parse(localStorage.getItem('fg_tl')||'{}');
   document.getElementById('timelineBody').innerHTML = TIMELINE.map((t,i) => `
     <div class="flex items-center gap-12" style="padding:12px 0;border-bottom:var(--border,1px solid #e2e6e2);">

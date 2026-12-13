@@ -94,6 +94,7 @@ async function nextStep(){if(busy)return;collect();busy=true;$('fgOnboardingNext
 async function saveAndClose(){if(busy)return;collect();busy=true;$('fgOnboardingStatus').textContent='Saving…';const r=await persist(false);busy=false;if(r.error){$('fgOnboardingStatus').textContent='Could not save. Please try again.';console.error('[Teacher onboarding]',r.error);return;}$('fgTeacherOnboarding').hidden=true;document.body.style.overflow='';renderProfile();}
 function openWizard(){if(!ready)return;ensureUi();step=0;renderStep();$('fgTeacherOnboarding').hidden=false;document.body.style.overflow='hidden';}
 function renderProfile(){
+ window.fgTeacherAnswers=answers;window.dispatchEvent(new CustomEvent('fg:teacher-answers'));
  const home=$('sec-home');if(!home)return;let card=$('fgTeacherProfileCard');
  if(!card){card=document.createElement('div');card.id='fgTeacherProfileCard';card.className='card fg-profile-card';const k=home.querySelector('.kpi-row');if(k)k.insertAdjacentElement('afterend',card);else home.prepend(card);}
  const location=[answers.city,answers.state_code].filter(Boolean).join(', '),summary=[location,answers.school_type,answers.program_stage].filter(Boolean).join(' · ');

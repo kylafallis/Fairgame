@@ -88,8 +88,11 @@ function questions() {
   const extra = S.extraAnswers ? S.extraAnswers() : null;
   return Q[S.role].filter(q => !(extra && extra[q.k]));
 }
-function openSetup() {
+async function openSetup() {
   draft = Object.assign({}, S.prefill || {}, S.answers || {});
+  if (!questions().length) {   // everything is already known from elsewhere
+    S.answers = draft; await saveAnswers(S.answers); render(); showSection(S.sectionId); return;
+  }
   step = 0;
   ensureDialog();
   renderQ();
@@ -160,7 +163,7 @@ async function next() {
   closeSetup();
   render();
   window.fgTrack?.('plan-built', { role: S.role });
-  if (typeof showSection === 'function') showSection('plan');
+  if (typeof showSection === 'function') showSection(S.sectionId);
 }
 
 // ── Drawing the plan ─────────────────────────────────────────
@@ -210,7 +213,8 @@ function taskList(p) {
 function phaseProgress(p) { const t = ticks(); const n = p.tasks.filter((_, i) => t[p.key + ':' + i]).length; return p.done ? 1 : n / (p.tasks.length || 1); }
 
 function render() {
-  const plan = S.answers || S.extraAnswers?.() ? build() : null;
+  const ex = S.extraAnswers ? S.extraAnswers() : null;
+  const plan = S.answers || (ex && Object.keys(ex).length) ? build() : null;
   const today = FGPlan.fmt(new Date());
   drawHome(plan);
   const sec = S.section; if (!sec) return;
@@ -227,6 +231,7 @@ function render() {
     + '<div class="mp-load is-' + plan.load + '"><b>' + LOAD[plan.load] + '.</b> ' + esc(plan.loadNote) + '</div>'
     + seasonBar(plan, today)
     + (plan.fairKnown ? '' : '<p class="mp-note">Your fair date is an estimate. <button type="button" class="mp-link" data-mp-open>Add the real date</button> and every date here moves to fit.</p>')
+    + notice()
     + '</div></div>'
     + (now ? '<div class="card mp-now"><div class="card-header"><h3>Right now: ' + esc(now.label) + '</h3><span class="steps-count">' + range(now.start, now.end) + '</span></div>'
       + '<div class="card-body"><div class="mp-now-grid"><div>' + taskList(now) + '</div>'
@@ -242,6 +247,10 @@ function render() {
     + '</ol>'
     + '<div class="mp-milestones">' + plan.milestones.map(m => '<div class="mp-ms"><span class="mp-ms-date">' + nice(m.date) + '</span><span>' + esc(m.label) + '</span></div>').join('') + '</div></div>';
   wire(sec);
+}
+function notice() {
+  const n = S.notice && S.notice();
+  return n ? '<p class="mp-note">' + esc(n.text) + ' <button type="button" class="mp-link" id="mpNotice">' + esc(n.label) + '</button></p>' : '';
 }
 const INTRO = {
   student: 'Tell us your grade, your fair date and what kind of project you are doing. We lay out each step with dates and pick the worksheets that fit your project.',
@@ -259,7 +268,7 @@ function drawHome(plan) {
   } else {
     const now = plan.now, ms = plan.milestones.find(m => m.date >= FGPlan.fmt(new Date()));
     const days = ms ? FGPlan.diff(FGPlan.fmt(new Date()), ms.date) : null;
-    card.innerHTML = '<div class="card-header"><h3>Your plan</h3><a class="btn-xs" href="#plan" onclick="showSection(\'plan\');return false;">Open plan</a></div>'
+    card.innerHTML = '<div class="card-header"><h3>Your plan</h3><a class="btn-xs" href="#' + S.sectionId + '" data-mp-go>Open plan</a></div>'
       + '<div class="card-body mp-home-grid">'
       + '<div><div class="mp-k">Right now</div><div class="mp-v">' + esc(now ? now.label : 'All done') + '</div>' + (now ? '<div class="mp-s">' + range(now.start, now.end) + '</div>' : '') + '</div>'
       + (ms ? '<div><div class="mp-k">Next date</div><div class="mp-v">' + (days === 0 ? 'Today' : days + ' day' + (days === 1 ? '' : 's')) + '</div><div class="mp-s">' + esc(ms.label.split('.')[0]) + ', ' + nice(ms.date) + '</div></div>' : '')
@@ -269,6 +278,8 @@ function drawHome(plan) {
   wire(card);
 }
 function wire(root) {
+  root.querySelectorAll('[data-mp-go]').forEach(a => a.onclick = e => { e.preventDefault(); showSection(S.sectionId); });
+  const nb = root.querySelector('#mpNotice'); if (nb && S.notice) nb.onclick = () => S.notice().act();
   root.querySelectorAll('[data-mp-open]').forEach(b => b.onclick = openSetup);
   root.querySelectorAll('[data-tick]').forEach(c => c.onchange = () => { setTick(c.dataset.tick, c.checked); render(); });
   root.querySelectorAll('[data-res]').forEach(a => a.addEventListener('click', () => {
@@ -278,7 +289,7 @@ function wire(root) {
 
 function mount(opts) {
   if (!window.FGPlan || !window.FG_RESOURCES) return;
-  S = Object.assign({ role: 'student' }, opts);
+  S = Object.assign({ role: 'student', sectionId: 'plan' }, opts);
   S.answers = loadAnswers();
   render();
 }

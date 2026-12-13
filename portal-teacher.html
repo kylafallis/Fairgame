@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/portal.css"/>
   <link rel="stylesheet" href="/teacher-onboarding.css"/>
+  <link rel="stylesheet" href="/my-plan.css"/>
 </head>
 <body>
 <button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
@@ -37,7 +38,7 @@
     <a href="#students" class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
     <a href="#documents" class="pnav-link"       data-section="documents" data-label="Documents"        onclick="showSection('documents',this)">Documents</a>
     <div class="pnav-section">Support</div>
-    <a href="#timeline" class="pnav-link"       data-section="timeline"  data-label="Planning Timeline" onclick="showSection('timeline',this)">Timeline</a>
+    <a href="#timeline" class="pnav-link"       data-section="timeline"  data-label="My Plan"          onclick="showSection('timeline',this)">My Plan</a>
     <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resources"        onclick="showSection('resources',this)">Resources</a>
     <a class="pnav-link" href="#" onclick="openTeacherOnboarding();return false;">School Profile &amp; Setup</a>
     <div class="pnav-divider"></div>
@@ -207,15 +208,8 @@
       </div>
     </div>
 
-    <!-- TIMELINE -->
-    <div class="portal-section" id="sec-timeline">
-      <div class="section-heading"><h2>Planning Timeline</h2><p>Check off tasks as you go - saved to your browser</p></div>
-      <div class="card" style="max-width:600px;">
-        <div class="card-header"><h3>Your Year Plan</h3><span class="steps-count" id="tlCount" role="status"></span></div>
-        <div class="steps-bar" aria-hidden="true"><i id="tlBar"></i></div>
-        <div class="card-body" id="timelineBody"></div>
-      </div>
-    </div>
+    <!-- MY PLAN: drawn by my-plan.js from the school setup answers and the fair date -->
+    <div class="portal-section" id="sec-timeline"></div>
 
     <!-- RESOURCES -->
     <div class="portal-section" id="sec-resources">
@@ -1014,6 +1008,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="/portal-shared.js"></script>
+<script src="/resource-catalog.js"></script>
+<script src="/plan-engine.js"></script>
+<script src="/my-plan.js"></script>
 <script src="/portal-teacher.js"></script>
 <script src="/teacher-onboarding.js"></script>
 </body>
