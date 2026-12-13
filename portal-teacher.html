@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/teacher-onboarding.css"/>
 </head>
 <body>
-<button class="pnav-mobile-toggle" onclick="openMobileNav()">☰</button>
+<button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
 <div class="pnav-overlay" onclick="closeMobileNav()"></div>
 
 <div class="portal-shell">
@@ -29,14 +29,14 @@
   </div>
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
-    <a class="pnav-link active" data-section="home"     data-label="Dashboard"       onclick="showSection('home',this)">Dashboard</a>
-    <a class="pnav-link"       data-section="fair"      data-label="My Fair"          onclick="showSection('fair',this)">My Fair</a>
-    <a class="pnav-link"       data-section="judges"    data-label="Judge Matching"   onclick="showSection('judges',this)">Judge Matching <span class="pnav-badge" id="navJudgeBadge" style="display:none;"></span></a>
-    <a class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
-    <a class="pnav-link"       data-section="documents" data-label="Documents"        onclick="showSection('documents',this)">Documents</a>
+    <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"       onclick="showSection('home',this)">Dashboard</a>
+    <a href="#fair" class="pnav-link"       data-section="fair"      data-label="My Fair"          onclick="showSection('fair',this)">My Fair</a>
+    <a href="#judges" class="pnav-link"       data-section="judges"    data-label="Judge Matching"   onclick="showSection('judges',this)">Judge Matching <span class="pnav-badge" id="navJudgeBadge" style="display:none;"></span></a>
+    <a href="#students" class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
+    <a href="#documents" class="pnav-link"       data-section="documents" data-label="Documents"        onclick="showSection('documents',this)">Documents</a>
     <div class="pnav-section">Support</div>
-    <a class="pnav-link"       data-section="timeline"  data-label="Planning Timeline" onclick="showSection('timeline',this)">Timeline</a>
-    <a class="pnav-link"       data-section="resources" data-label="Resources"        onclick="showSection('resources',this)">Resources</a>
+    <a href="#timeline" class="pnav-link"       data-section="timeline"  data-label="Planning Timeline" onclick="showSection('timeline',this)">Timeline</a>
+    <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resources"        onclick="showSection('resources',this)">Resources</a>
     <a class="pnav-link" href="#" onclick="openTeacherOnboarding();return false;">School Profile &amp; Setup</a>
     <div class="pnav-divider"></div>
     <a class="pnav-link" href="/" style="font-size:.78rem;color:rgba(255,255,255,.3);">← Public site</a>

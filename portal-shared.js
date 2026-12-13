@@ -691,11 +691,30 @@ function showSection(id, linkEl) {
   if (navLink) navLink.classList.add('active');
   const titleEl = document.getElementById('topbarTitle');
   if (titleEl && navLink) titleEl.textContent = navLink.dataset.label || navLink.textContent.trim();
+  document.querySelectorAll('.pnav-link[aria-current]').forEach(l => l.removeAttribute('aria-current'));
+  if (navLink) navLink.setAttribute('aria-current', 'page');
   closeMobileNav();
   document.querySelector('.portal-main')?.scrollTo(0, 0);
   runSectionLoader(id);
 }
 window.showSection = showSection;
+
+// Sidebar links carry #section addresses, so the browser's Back button and a
+// page refresh return to the same section. Only names that match a sidebar
+// link are used; anything else in the address (such as a sign-in link) is left alone.
+function sectionFromHash() {
+  const id = (location.hash || '').slice(1);
+  if (!/^[a-z0-9_-]+$/i.test(id)) return null;
+  return document.querySelector(`.pnav-link[data-section="${id}"]`) ? id : null;
+}
+window.addEventListener('hashchange', () => {
+  const id = sectionFromHash();
+  if (id && !document.getElementById('sec-' + id)?.classList.contains('active')) showSection(id);
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const id = sectionFromHash();
+  if (id && id !== 'home') setTimeout(() => showSection(id), 0);
+});
 
 async function runSectionLoader(id) {
   const fn = _loaders[id];

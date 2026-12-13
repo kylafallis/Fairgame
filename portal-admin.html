@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous"/>
 </head>
 <body>
-<button class="pnav-mobile-toggle" onclick="openMobileNav()">☰</button>
+<button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
 <div class="pnav-overlay" onclick="closeMobileNav()"></div>
 <div class="portal-shell">
 <nav class="pnav">
@@ -30,25 +30,25 @@
   </div>
   <div class="pnav-body">
     <div class="pnav-section">Overview</div>
-    <a class="pnav-link active" data-section="home"     data-label="Dashboard"    onclick="showSection('home',this)">Dashboard</a>
-    <a class="pnav-link"       data-section="activity"  data-label="Live Activity" onclick="showSection('activity',this)">Live Activity</a>
+    <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"    onclick="showSection('home',this)">Dashboard</a>
+    <a href="#activity" class="pnav-link"       data-section="activity"  data-label="Live Activity" onclick="showSection('activity',this)">Live Activity</a>
     <div class="pnav-section">Programs</div>
-    <a class="pnav-link"       data-section="approvals" data-label="User Approvals" onclick="showSection('approvals',this)">User Approvals <span class="pnav-badge" id="approvalBadge" style="display:none;"></span></a>
-    <a class="pnav-link"       data-section="schools"   data-label="Schools"       onclick="showSection('schools',this)">Schools</a>
-    <a class="pnav-link"       data-section="states"    data-label="States &amp; Directors" onclick="showSection('states',this)">States &amp; Directors</a>
+    <a href="#approvals" class="pnav-link"       data-section="approvals" data-label="User Approvals" onclick="showSection('approvals',this)">User Approvals <span class="pnav-badge" id="approvalBadge" style="display:none;"></span></a>
+    <a href="#schools" class="pnav-link"       data-section="schools"   data-label="Schools"       onclick="showSection('schools',this)">Schools</a>
+    <a href="#states" class="pnav-link"       data-section="states"    data-label="States &amp; Directors" onclick="showSection('states',this)">States &amp; Directors</a>
     <div class="pnav-section">Judges</div>
-    <a class="pnav-link"       data-section="judges"    data-label="Judge Network" onclick="showSection('judges',this)">Judge Network <span class="pnav-badge" id="judgeBadge" style="display:none;"></span></a>
-    <a class="pnav-link"       data-section="judgemap"  data-label="Judge Map"     onclick="showSection('judgemap',this)">Judge Map</a>
+    <a href="#judges" class="pnav-link"       data-section="judges"    data-label="Judge Network" onclick="showSection('judges',this)">Judge Network <span class="pnav-badge" id="judgeBadge" style="display:none;"></span></a>
+    <a href="#judgemap" class="pnav-link"       data-section="judgemap"  data-label="Judge Map"     onclick="showSection('judgemap',this)">Judge Map</a>
     <div class="pnav-section">Mentoring</div>
-    <a class="pnav-link"       data-section="mentors"   data-label="Mentorships"   onclick="showSection('mentors',this)">Mentorships</a>
-    <a class="pnav-link"       data-section="convos"    data-label="Conversations"  onclick="showSection('convos',this)">Conversations</a>
-    <a class="pnav-link"       data-section="review"    data-label="Message Review" onclick="showSection('review',this)">Message Review <span class="pnav-badge" id="reviewBadge" style="display:none;"></span></a>
+    <a href="#mentors" class="pnav-link"       data-section="mentors"   data-label="Mentorships"   onclick="showSection('mentors',this)">Mentorships</a>
+    <a href="#convos" class="pnav-link"       data-section="convos"    data-label="Conversations"  onclick="showSection('convos',this)">Conversations</a>
+    <a href="#review" class="pnav-link"       data-section="review"    data-label="Message Review" onclick="showSection('review',this)">Message Review <span class="pnav-badge" id="reviewBadge" style="display:none;"></span></a>
     <div class="pnav-section">Reports</div>
     <a class="pnav-link" href="/impactreport.html">Impact Report ↗</a>
     <a class="pnav-link" href="/mentorlog.html">Mentor Log ↗</a>
     <div class="pnav-section">Settings</div>
-    <a class="pnav-link"       data-section="resources" data-label="Resource Library" onclick="showSection('resources',this)">Resource Library</a>
-    <a class="pnav-link"       data-section="settings"  data-label="Settings"      onclick="showSection('settings',this)">Site Settings</a>
+    <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resource Library" onclick="showSection('resources',this)">Resource Library</a>
+    <a href="#settings" class="pnav-link"       data-section="settings"  data-label="Settings"      onclick="showSection('settings',this)">Site Settings</a>
     <div class="pnav-divider"></div>
     <a class="pnav-link" href="/" style="font-size:.78rem;color:rgba(255,255,255,.3);">← Public site</a>
   </div>

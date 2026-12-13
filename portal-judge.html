@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/portal.css"/>
 </head>
 <body>
-<button class="pnav-mobile-toggle" onclick="openMobileNav()">☰</button>
+<button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
 <div class="pnav-overlay" onclick="closeMobileNav()"></div>
 <div class="portal-shell">
 <nav class="pnav">
@@ -27,11 +27,11 @@
   </div>
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
-    <a class="pnav-link active" data-section="home"      data-label="Dashboard"   onclick="showSection('home',this)">Dashboard</a>
-    <a class="pnav-link"       data-section="profile"   data-label="My Profile"   onclick="showSection('profile',this)">My Profile & Code</a>
-    <a class="pnav-link"       data-section="requests"  data-label="Requests"     onclick="showSection('requests',this)">Match Requests <span class="pnav-badge" id="reqBadge" style="display:none;"></span></a>
-    <a class="pnav-link"       data-section="confirmed" data-label="Confirmed"    onclick="showSection('confirmed',this)">Confirmed Fairs</a>
-    <a class="pnav-link"       data-section="resources" data-label="Resources"    onclick="showSection('resources',this)">Resources</a>
+    <a href="#home" class="pnav-link active" data-section="home"      data-label="Dashboard"   onclick="showSection('home',this)">Dashboard</a>
+    <a href="#profile" class="pnav-link"       data-section="profile"   data-label="My Profile"   onclick="showSection('profile',this)">My Profile & Code</a>
+    <a href="#requests" class="pnav-link"       data-section="requests"  data-label="Requests"     onclick="showSection('requests',this)">Match Requests <span class="pnav-badge" id="reqBadge" style="display:none;"></span></a>
+    <a href="#confirmed" class="pnav-link"       data-section="confirmed" data-label="Confirmed"    onclick="showSection('confirmed',this)">Confirmed Fairs</a>
+    <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resources"    onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-divider"></div>
     <a class="pnav-link" href="/" style="font-size:.78rem;color:rgba(255,255,255,.3);">← Public site</a>
   </div>
