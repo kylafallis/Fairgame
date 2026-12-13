@@ -19,7 +19,7 @@ const ROUTES = {
 function routerFail(html) {
   const sp = document.querySelector('.spinner');
   if (sp) sp.style.display = 'none';
-  const h = document.querySelector('.box h2');
+  const h = document.querySelector('.box h1');
   const p = document.querySelector('.box p');
   if (h) h.textContent = 'We could not sign you in';
   if (p) p.style.display = 'none';
