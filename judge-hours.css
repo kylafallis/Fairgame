@@ -1,0 +1,39 @@
+/* FairGame judge volunteer hours (judge-hours.js). Uses the portal colors and type. */
+.jh-input { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--gray-500); white-space: nowrap; }
+.jh-input input { width: 62px; font: inherit; font-size: .86rem; color: var(--g900); padding: 5px 8px; border: var(--border-med); border-radius: var(--radius); background: var(--white); }
+.jh-input input:focus { outline: 2px solid var(--g500); outline-offset: 1px; border-color: var(--g500); }
+.jh-planned { font-size: .8rem; color: var(--gray-500); white-space: nowrap; }
+
+.jh-card { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); }
+@media (max-width: 760px) { .jh-card { grid-template-columns: 1fr; } }
+.jh-nums { display: grid; grid-template-columns: repeat(3, auto); background: var(--g900); color: var(--white); }
+.jh-nums div { padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.jh-nums div + div { border-left: 1px solid rgba(255,255,255,.12); }
+.jh-nums b { font-family: var(--ff-serif); font-size: 2rem; font-weight: 600; line-height: 1; }
+.jh-nums div:first-child b { color: var(--g400); }
+.jh-nums span { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.62); }
+.jh-body { padding: 18px 22px; }
+.jh-body p { font-size: .86rem; line-height: 1.6; color: var(--gray-700); margin: 0; max-width: 62ch; }
+.jh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.jh-actions button:disabled { opacity: .45; cursor: default; }
+.jh-wait { font-size: .78rem; color: var(--gray-500); }
+
+/* The printed record. Hidden on screen; only it prints while printing. */
+#jhPrint { display: none; }
+@media print {
+  body.jh-printing { background: #fff !important; }
+  body.jh-printing > *:not(#jhPrint) { display: none !important; }
+  body.jh-printing #jhPrint { display: block; font-family: var(--ff-sans); color: #1a1e1a; padding: 0; }
+  #jhPrint .jh-p-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 3px solid #1c3a1c; }
+  #jhPrint .jh-p-head b { display: block; font-family: var(--ff-serif); font-size: 16pt; color: #1c3a1c; }
+  #jhPrint .jh-p-head span { font-size: 9pt; color: #6b756b; }
+  #jhPrint h1 { font-family: var(--ff-serif); font-size: 22pt; color: #1c3a1c; margin: 22px 0 4px; }
+  #jhPrint .jh-p-who { font-size: 11pt; margin: 0 0 18px; }
+  #jhPrint table { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  #jhPrint th { text-align: left; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: #6b756b; border-bottom: 2px solid #1c3a1c; padding: 6px 8px; }
+  #jhPrint td { padding: 8px; border-bottom: 1px solid #e2e6e2; }
+  #jhPrint th:last-child, #jhPrint td:last-child { text-align: right; }
+  #jhPrint tfoot td { font-weight: 700; border-top: 2px solid #1c3a1c; border-bottom: 0; }
+  #jhPrint .jh-p-note { margin-top: 22px; font-size: 9pt; color: #6b756b; line-height: 1.5; }
+  @page { margin: 18mm; }
+}

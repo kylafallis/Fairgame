@@ -23,7 +23,17 @@ const EMPTY_JOKES = [
 // Next accepted fair date, read by My Plan (declared before requireAuth for preview mode).
 let judgeNextFair = null;
 
+// Preview-mode fairs for the Confirmed Fairs page and the hours record.
+const DEMO_CONFIRMED = [
+  { id:'c1', school:'Demo Middle School',  fair_date:'2026-03-14', teacher_name:'Ms. Rivera', status:'accepted' },
+  { id:'c2', school:'Demo High School',    fair_date:'2026-04-18', teacher_name:'Mr. Okafor', status:'accepted' },
+  { id:'c3', school:'Demo STEM Academy',   fair_date:'2027-03-06', teacher_name:'Dr. Haines', status:'accepted' },
+];
+
 requireAuth('judge', async (user) => {
+  if (window.FGJudgeHours) FGJudgeHours.onTotal = t => {
+    document.getElementById('kHours').textContent = (Math.round(t.judged * 10) / 10) + 'h';
+  };
   const locEl = document.getElementById('pLocation');
   if (locEl && window.FG_GEO) profileLocation = FG_GEO.mountPicker(locEl, { prefix: 'p' });
   if (sb) {
@@ -35,6 +45,7 @@ requireAuth('judge', async (user) => {
       document.getElementById('navUserEmail').textContent = user.email;
     }
   }
+  window.FGJudgeHours?.setJudge({ id: judgeRecord?.id || user.id, name: judgeRecord?.name, email: judgeRecord?.email || user.email });
   await loadRequests();
   loadConfirmed();
   // My Plan: the next accepted fair fills in the date question.
@@ -357,7 +368,8 @@ async function loadConfirmed() {
   setConfirmedTotals(0);
   return fgLoad('confirmedTbody',
     async () => {
-      if (!sb || !judgeRecord?.id) return [];
+      if (!sb) return DEMO_CONFIRMED;
+      if (!judgeRecord?.id) return [];
       return fgRows(await sb.from('judge_requests').select('*')
         .eq('judge_id', judgeRecord.id).eq('status','accepted').order('fair_date'));
     },
@@ -365,11 +377,12 @@ async function loadConfirmed() {
     { empty: 'No confirmed fairs yet. Fairs you accept in Match Requests will show here.' });
 }
 
-function setConfirmedTotals(n) {
+// Hours come from judge-hours.js: only fairs that have happened count, at
+// the length the judge set for each day (4 hours unless they changed it).
+function setConfirmedTotals(n, reqs) {
   document.getElementById('kConfirmed').textContent = n;
-  const hours = n * 4;
-  document.getElementById('kHours').textContent     = hours + 'h';
-  document.getElementById('totalHours').textContent = hours + ' hrs';
+  if (window.FGJudgeHours) FGJudgeHours.render(reqs || []);
+  else document.getElementById('kHours').textContent = '0h';
 }
 
 function isPast(d) {
@@ -382,12 +395,13 @@ function isPast(d) {
 function renderConfirmed(reqs) {
   const next = (reqs || []).map(r => String(r.fair_date || '').slice(0, 10)).filter(d => d && !isPast(d)).sort()[0] || null;
   if (next !== judgeNextFair) { judgeNextFair = next; window.FGMyPlan?.refresh(); }
-  setConfirmedTotals(reqs.length);
+  setConfirmedTotals(reqs.length, reqs);
   document.getElementById('confirmedTbody').innerHTML = reqs.map(r => `<tr>
     <td class="col-name">${_esc(r.school)}</td>
     <td class="col-sm">${fairWhen(r.fair_date)}</td>
     <td class="col-sm">${_esc(r.teacher_name)}</td>
     <td>${fgChip(isPast(r.fair_date) ? 'closed' : 'confirmed', isPast(r.fair_date) ? 'Judged' : 'Upcoming')}</td>
+    <td class="col-sm">${window.FGJudgeHours ? FGJudgeHours.cell(r) : ''}</td>
     <td><a href="/files/judges/2026-Judging-Score-Cards-Vertical-layout.pdf" target="_blank" class="btn-xs">Score Cards</a></td>
   </tr>`).join('');
 }
