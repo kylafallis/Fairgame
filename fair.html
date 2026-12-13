@@ -44,6 +44,10 @@
     .fp-list a:hover { background: var(--green-50); }
     .fp-list strong { color: var(--green-900); font-weight: 600; }
     .fp-list span { font-size: .85rem; color: #6b756b; }
+    .fp-find { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 18px; }
+    .fp-find label { font-weight: 600; color: var(--green-900); }
+    .fp-find input { flex: 1 1 220px; max-width: 320px; padding: 10px 12px; border: 1px solid #cfd6cf; border-radius: 8px; font: inherit; }
+    .fp-find-note { font-size: .85rem; color: #6b756b; margin: 0 0 12px; }
     .fp-msg { padding: 60px 0; text-align: center; color: #6b756b; }
     .fp-msg p { margin-bottom: 18px; }
     .fp-retry:disabled { opacity: .6; cursor: default; }
@@ -289,12 +293,48 @@
       var list = res.data || [];
       if (res.error) { fail(function () { showState(code); }); return; }
       if (!list.length) { msg('No ' + esc(st) + ' fairs have been checked yet. Our state team is working on it.<br><br><a href="/stateresources">Back to State Resources</a>'); return; }
-      $('fpMain').innerHTML = '<ul class="fp-list">' + list.map(function (f) {
-        var bits = [LEVEL[f.level], f.city || (f.county ? f.county + ' County' : ''), grades(f)].filter(Boolean).join(' · ');
-        return '<li><a href="/fair?f=' + esc(f.slug) + '"><strong>' + esc(f.name) + '</strong><span>' +
-          esc(shortD(f.event_start_date || f.judging_date) || 'Date to be announced') + '</span><span style="flex-basis:100%;">' + esc(bits) + '</span></a></li>';
-      }).join('') + '</ul>';
+      var counties = {};
+      list.forEach(function (f) { countiesOf(f).forEach(function (c) { counties[c] = c; }); });
+      var names = Object.keys(counties).sort();
+      var finder = names.length ? '<div class="fp-find"><label for="fpCounty">Find your fair by county</label>' +
+        '<input id="fpCounty" list="fpCounties" autocomplete="off" placeholder="Start typing a county">' +
+        '<datalist id="fpCounties">' + names.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></div>' +
+        '<p class="fp-find-note" id="fpFindNote" aria-live="polite"></p>' : '';
+      $('fpMain').innerHTML = finder + '<ul class="fp-list" id="fpList"></ul>';
+      draw(list, '');
+      var box = $('fpCounty');
+      if (box) box.addEventListener('input', function () {
+        var want = key(box.value);
+        if (!want) { draw(list, ''); return; }
+        var hits = list.filter(function (f) {
+          return countiesOf(f).some(function (c) { return key(c).indexOf(want) === 0; }) || ['state', 'national'].indexOf(f.level) >= 0;
+        });
+        var shown = names.filter(function (c) { return key(c).indexOf(want) === 0; })[0] || box.value.trim();
+        draw(hits, shown);
+      });
     }, function () { fail(function () { showState(code); }); });
+  }
+
+  // Counties a fair serves: its list, or its own county when the list is empty.
+  function countiesOf(f) {
+    var c = (f.counties_served || []).filter(Boolean);
+    return c.length ? c : (f.county ? [f.county] : []);
+  }
+  function key(t) { return String(t || '').toLowerCase().replace(/\s+county$/, '').replace(/[^a-z]/g, ''); }
+
+  function draw(list, typed) {
+    var note = $('fpFindNote');
+    var local = list.filter(function (f) { return ['state', 'national'].indexOf(f.level) < 0; });
+    if (note) note.textContent = !typed ? '' : local.length
+      ? 'Students in ' + typed.replace(/\s+county$/i, '') + ' County go to the fair' + (local.length > 1 ? 's' : '') + ' below first. Superior projects move on to the state fair.'
+      : 'We have not matched ' + typed.replace(/\s+county$/i, '') + ' County to a fair yet. Check the full list, or tell us which fair serves it.';
+    $('fpList').innerHTML = list.map(function (f) {
+      var serves = countiesOf(f);
+      var bits = [LEVEL[f.level], f.city || (f.county ? f.county + ' County' : ''), grades(f)].filter(Boolean).join(' · ');
+      return '<li><a href="/fair?f=' + esc(f.slug) + '"><strong>' + esc(f.name) + '</strong><span>' +
+        esc(shortD(f.event_start_date || f.judging_date) || 'Date to be announced') + '</span><span style="flex-basis:100%;">' + esc(bits) +
+        (serves.length > 1 ? ' · Serves ' + esc(serves.join(', ')) : '') + '</span></a></li>';
+    }).join('');
   }
 })();
 </script>
