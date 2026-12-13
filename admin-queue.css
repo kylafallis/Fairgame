@@ -1,0 +1,46 @@
+/* FairGame admin "What needs you" (admin-queue.js). Uses the portal colors and type. */
+.aq-on #alertArea { display: none; }
+.aq { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; margin: 0 0 18px; align-items: start; }
+@media (max-width: 1000px) { .aq { grid-template-columns: minmax(0, 1fr); } }
+.aq .card { margin: 0; }
+.aq-when { font-size: .74rem; color: var(--gray-500); }
+.aq-head { margin: 0; padding: 16px 22px 6px; font-family: var(--ff-serif); font-size: 1.12rem; color: var(--g900); line-height: 1.4; font-variant-numeric: lining-nums; }
+.aq-list { list-style: none; margin: 0; padding: 6px 0 8px; }
+.aq-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto auto; gap: 6px 16px; align-items: center; padding: 12px 22px; border-top: var(--border); position: relative; }
+.aq-row:first-child { border-top: 0; }
+.aq-row::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--g100); }
+.aq-row.is-slow::before { background: var(--amber); }
+.aq-row.is-safety::before { background: var(--coral, #e8827d); }
+.aq-n { font-family: var(--ff-serif); font-size: 1.75rem; font-weight: 600; color: var(--g800); line-height: 1; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.aq-row.is-safety .aq-n { color: #a4413b; }
+.aq-t { min-width: 0; }
+.aq-l { display: block; font-weight: 600; color: var(--g900); font-size: .92rem; }
+.aq-l::first-letter { text-transform: uppercase; }
+.aq-s { display: block; font-size: .8rem; color: var(--gray-500); margin-top: 2px; line-height: 1.45; }
+.aq-age { font-size: .8rem; color: var(--gray-500); white-space: nowrap; font-variant-numeric: lining-nums; }
+.aq-age b { font-weight: 600; color: var(--gray-700); }
+.aq-row.is-slow .aq-age b { color: #8a4b03; }
+.aq-clear, .aq-none, .aq-fail { margin: 0; padding: 8px 22px 20px; font-size: .86rem; color: var(--gray-500); line-height: 1.55; }
+.aq-fail { color: #a4413b; padding-top: 0; }
+@media (max-width: 640px) {
+  .aq-row { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 12px 16px; }
+  .aq-age { grid-column: 2; grid-row: 2; }
+  .aq-row .btn-xs { grid-row: 1 / span 2; grid-column: 3; }
+  .aq-n { font-size: 1.5rem; }
+  .aq-head { padding: 14px 16px 4px; }
+}
+.aq-fairs { list-style: none; margin: 0; padding: 4px 0 6px; }
+.aq-fairs li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 20px; border-top: var(--border); }
+.aq-fairs li:first-child { border-top: 0; }
+.aq-fd { display: flex; flex-direction: column; align-items: center; border: var(--border-med); padding: 4px 0 5px; line-height: 1; }
+.aq-fdm { font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--g700); }
+.aq-fdd { font-family: var(--ff-serif); font-size: 1.2rem; font-weight: 600; color: var(--g900); margin-top: 3px; font-variant-numeric: lining-nums; }
+.aq-fn { display: block; font-weight: 600; color: var(--g900); font-size: .88rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aq-fs { display: block; font-size: .78rem; color: var(--gray-500); margin-top: 2px; font-variant-numeric: lining-nums; }
+.aq-fairs .chip { white-space: nowrap; }
+.aq-week { margin: 0; padding: 12px 20px 16px; border-top: var(--border); font-size: .8rem; color: var(--gray-500); line-height: 1.55; font-variant-numeric: lining-nums; }
+.aq h3 { font-variant-numeric: lining-nums; }
+@media (max-width: 640px) {
+  .aq-fairs li { grid-template-columns: 46px minmax(0, 1fr); padding: 10px 16px; }
+  .aq-fairs .chip { grid-column: 2; justify-self: start; }
+}

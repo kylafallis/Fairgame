@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/portal.css"/>
+  <link rel="stylesheet" href="/admin-queue.css"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous"/>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" integrity="sha384-wgw+aLYNQ7dlhK47ZPK7FRACiq7ROZwgFNg0m04avm4CaXS+Z9Y7nMu8yNjBKYC+" crossorigin="anonymous"/>
@@ -73,6 +74,7 @@
     <!-- DASHBOARD -->
     <div class="portal-section active" id="sec-home">
       <div id="alertArea"></div>
+      <div id="adminQueue"></div>
       <div class="kpi-row" id="homeKpis">
         <div class="kpi-card"><div class="kpi-card-n" id="kSchools">–</div><div class="kpi-card-l">Active Schools</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kPending">–</div><div class="kpi-card-l">Pending Approvals</div></div>
@@ -889,6 +891,7 @@
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 <script src="/portal-shared.js"></script>
 <script src="/geo.js"></script>
+<script src="/admin-queue.js"></script>
 <script src="/portal-admin.js"></script>
 </body>
 </html>

@@ -196,6 +196,11 @@ function esc(v) {
 }
 
 requireAuth('admin', () => {
+  window.FGAdminQueue?.mount({
+    section: document.getElementById('adminQueue'),
+    sb: () => sb,
+    demo: () => demoQueue(),
+  });
   loadAllData();
   onSectionLoad('activity',  loadActivity);
   onSectionLoad('approvals', loadApprovals);
@@ -210,7 +215,31 @@ requireAuth('admin', () => {
   onSectionLoad('settings',  loadStats);
 });
 
+// Demo queue for preview mode: ages are counted back from today.
+function demoQueue() {
+  const ago = d => new Date(Date.now() - d * 86400000).toISOString();
+  const ahead = d => { const x = new Date(Date.now() + d * 86400000); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  return {
+    messages: [{ id: 'm1', created_at: ago(0) }],
+    requests: [
+      { id: 'a1', type: 'teacher', created_at: ago(9) }, { id: 'a2', type: 'ambassador', created_at: ago(3) },
+      { id: 'a7', type: 'mentor', created_at: ago(1) }, { id: 'a4', type: 'student_mentor_request', created_at: ago(4) },
+      { id: 'a8', type: 'student_mentor_request', created_at: ago(2) },
+    ],
+    judges: DEMO.judges.filter(j => j.status === 'unverified').map((j, i) => ({ id: j.id, created_at: ago([12, 5, 2, 1][i] ?? 1) })),
+    mentorships: [{ id: 'p1', created_at: ago(15) }, { id: 'p2', created_at: ago(6) }, { id: 'p3', created_at: ago(6) }],
+    fairs: [
+      { id: 'f1', school_name: 'Bath High School', fair_date: ahead(26), student_count: 35, asked: 0 },
+      { id: 'f2', school_name: 'Lima Senior HS', fair_date: ahead(41), student_count: 55, asked: 6 },
+      { id: 'f3', school_name: 'Linden-McKinley STEM', fair_date: ahead(58), student_count: 20, asked: 0 },
+    ],
+    recentJudges: [ago(1), ago(2), ago(5), ago(9)].map(c => ({ created_at: c })),
+    recentRequests: [ago(1), ago(3), ago(4), ago(9), ago(10), ago(12)].map(c => ({ created_at: c })),
+  };
+}
+
 async function loadAllData() {
+  window.FGAdminQueue?.refresh();
   if (!sb) {
     document.getElementById('kSchools').textContent    = DEMO.schools.filter(s=>s.status==='active').length;
     document.getElementById('kPending').textContent    = DEMO.approvals.filter(a=>a.status==='pending').length;
