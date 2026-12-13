@@ -122,11 +122,25 @@ function updateActiveLabel() {}
 window.updateActiveLabel = updateActiveLabel;
 
 async function saveVisibility() {
-  if (!sb || !judgeRecord?.id) return;
-  const visible = document.getElementById('pActive').checked;
-  const status  = visible ? 'active' : 'inactive';
-  await sb.from('judges').update({ status }).eq('id', judgeRecord.id).catch(()=>{});
+  const box = document.getElementById('pActive');
+  const visible = box.checked;
+  if (!sb || !judgeRecord?.id) {
+    showMsg('visMsg', visible ? 'You are on the judge map.' : 'You are off the judge map.');
+    return;
+  }
+  const status = visible ? 'active' : 'inactive';
+  box.disabled = true;
+  let error;
+  try { ({ error } = await sb.from('judges').update({ status }).eq('id', judgeRecord.id)); }
+  catch (e) { error = e; }
+  box.disabled = false;
+  if (error) {
+    box.checked = !visible;   // put the box back so it matches what is saved
+    showMsg('visMsg', 'That did not save. Check your connection and try again.', 'err');
+    return;
+  }
   judgeRecord.status = status;
+  showMsg('visMsg', visible ? 'You are on the judge map. Teachers can now find you.' : 'You are off the judge map. Requests you already have stay open.');
 }
 window.saveVisibility = saveVisibility;
 
@@ -348,13 +362,20 @@ function setConfirmedTotals(n) {
   document.getElementById('totalHours').textContent = hours + ' hrs';
 }
 
+function isPast(d) {
+  if (!d) return false;
+  const t = new Date(String(d).slice(0, 10) + 'T00:00:00');
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return !isNaN(t) && t < today;
+}
+
 function renderConfirmed(reqs) {
   setConfirmedTotals(reqs.length);
   document.getElementById('confirmedTbody').innerHTML = reqs.map(r => `<tr>
     <td class="col-name">${_esc(r.school)}</td>
     <td class="col-sm">${fairWhen(r.fair_date)}</td>
     <td class="col-sm">${_esc(r.teacher_name)}</td>
-    <td><span class="chip chip-verified">Confirmed</span></td>
+    <td>${fgChip(isPast(r.fair_date) ? 'closed' : 'confirmed', isPast(r.fair_date) ? 'Judged' : 'Upcoming')}</td>
     <td><a href="/files/judges/2026-Judging-Score-Cards-Vertical-layout.pdf" target="_blank" class="btn-xs">Score Cards</a></td>
   </tr>`).join('');
 }

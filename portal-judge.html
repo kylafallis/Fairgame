@@ -74,8 +74,9 @@
           <p class="text-sm text-muted mt-4 mb-16">Share this code with teachers. It encodes your expertise and region.</p>
           <label class="check-item gap-8 mb-16" style="cursor:pointer;">
             <input type="checkbox" id="pActive" onchange="saveVisibility()" style="width:15px;height:15px;accent-color:var(--g600);flex-shrink:0;"/>
-            <span class="text-sm">Visible on judge map - checked means teachers can find and request you</span>
+            <span class="text-sm"><strong class="fw-600">Show me on the judge map</strong><br><span class="text-muted">Teachers can find you and ask you to judge. Turn this off when you need a break.</span></span>
           </label>
+          <div class="msg-strip" id="visMsg" role="status"></div>
         </div>
       </div>
       <div class="card" style="max-width:620px;">
