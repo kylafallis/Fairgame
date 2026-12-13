@@ -59,10 +59,10 @@ function renderJudges(judges) {
     item.className = 'judge-item';
     item.dataset.id = judge.id;
     item.innerHTML = `
-      <div class="judge-item-name">${judge.name}</div>
-      <div class="judge-item-org">${judge.org || 'Independent'}</div>
-      <div class="judge-item-tags">${(judge.expertise || []).map(e => `<span class="judge-tag">${e.split('/')[0].trim()}</span>`).join('')}</div>
-      <div class="judge-item-level">${judge.available_level || 'Any level'} · ${FG_GEO.label(judge)}</div>`;
+      <div class="judge-item-name">${escHtml(judge.name)}</div>
+      <div class="judge-item-org">${escHtml(judge.org || 'Independent')}</div>
+      <div class="judge-item-tags">${(judge.expertise || []).map(e => `<span class="judge-tag">${escHtml(String(e).split('/')[0].trim())}</span>`).join('')}</div>
+      <div class="judge-item-level">${escHtml(judge.available_level || 'Any level')} · ${escHtml(FG_GEO.label(judge))}</div>`;
     item.addEventListener('click', () => {
       document.querySelectorAll('.judge-item').forEach(i => i.classList.remove('highlighted'));
       item.classList.add('highlighted');
@@ -79,15 +79,21 @@ function renderJudges(judges) {
     markers[judge.id] = marker;
     marker.bindPopup(`
       <div class="judge-popup">
-        <div class="judge-popup-name">${judge.name}</div>
-        <div class="judge-popup-org">${judge.org || 'Independent'} · ${FG_GEO.label(judge)}</div>
-        <div class="judge-popup-tags">${(judge.expertise || []).map(e => `<span class="judge-popup-tag">${e.split('/')[0].trim()}</span>`).join('')}</div>
-        <div style="font-size:0.75rem;color:#6b756b;margin-bottom:8px;">Available for: ${judge.available_level || 'Any level'}</div>
-        <button class="judge-popup-btn" onclick="openMatchModal('${judge.id}','${escHtml(judge.name)}')">Send Match Request →</button>
+        <div class="judge-popup-name">${escHtml(judge.name)}</div>
+        <div class="judge-popup-org">${escHtml(judge.org || 'Independent')} · ${escHtml(FG_GEO.label(judge))}</div>
+        <div class="judge-popup-tags">${(judge.expertise || []).map(e => `<span class="judge-popup-tag">${escHtml(String(e).split('/')[0].trim())}</span>`).join('')}</div>
+        <div style="font-size:0.75rem;color:#6b756b;margin-bottom:8px;">Available for: ${escHtml(judge.available_level || 'Any level')}</div>
+        <button class="judge-popup-btn" type="button">Send Match Request →</button>
       </div>`);
+    // The button is wired here, not with an inline onclick, so a judge's
+    // name never has to be written into a line of JavaScript.
+    marker.on('popupopen', (ev) => {
+      const btn = ev.popup.getElement()?.querySelector('.judge-popup-btn');
+      if (btn) btn.onclick = () => openMatchModal(judge.id, judge.name);
+    });
     marker.on('click', () => {
       document.querySelectorAll('.judge-item').forEach(i => i.classList.remove('highlighted'));
-      const sidebarItem = list.querySelector(`[data-id="${judge.id}"]`);
+      const sidebarItem = list.querySelector(`[data-id="${CSS.escape(String(judge.id))}"]`);
       if (sidebarItem) { sidebarItem.classList.add('highlighted'); sidebarItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     });
   });
@@ -103,7 +109,13 @@ function renderJudges(judges) {
   document.getElementById('statDistricts').textContent = districts;
 }
 
-function escHtml(s) { return s.replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+/* Judge names and organisations come from the public sign-up form, so
+   everything shown here is escaped before it goes into the page. */
+function escHtml(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
 function filterJudges(field, btn) {
   document.querySelectorAll('#filterChips .chip').forEach(c => c.classList.remove('active'));

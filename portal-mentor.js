@@ -75,7 +75,7 @@ async function loadSessionSection() {
   const sel = document.getElementById('sessPair');
   sel.innerHTML = '<option value="">– Choose –</option>' +
     mentorPairs.filter(m => m.status === 'active')
-      .map(m => `<option value="${m.id}">${m.student_name}</option>`).join('');
+      .map(m => `<option value="${fgEsc(m.id)}">${fgEsc(m.student_name)}</option>`).join('');
   await loadSessionHistory();
 }
 
@@ -98,7 +98,7 @@ function renderSessionHistory(rows) {
     <div class="flex items-center gap-12" style="padding:11px 16px;border-bottom:1px solid var(--gray-100,#eef1ee);">
       <div style="flex:1;">
         <div class="fw-500 text-sm" style="color:var(--g900);">${nameFor(s.pair_id)}</div>
-        <div class="text-xs text-muted" style="line-height:1.5;margin-top:2px;">${s.notes || '–'}</div>
+        <div class="text-xs text-muted" style="line-height:1.5;margin-top:2px;">${fgEsc(s.notes || '–')}</div>
       </div>
       <div class="text-xs text-muted" style="white-space:nowrap;text-align:right;">
         ${new Date(s.date + 'T00:00').toLocaleDateString()}<br/>

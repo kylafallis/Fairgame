@@ -744,7 +744,7 @@ function renderTeam() {
       <td class="col-sm">${esc(p.email || '')}</td>
       <td class="col-sm">${esc(ROLE_LABEL[p.role] || p.role)}</td>
       <td class="col-sm">${esc(regionName(p.region_id))}</td>
-      <td>${removable ? `<button class="btn-xs danger" type="button" onclick="removePerson('${esc(p.user_id)}','${esc(p.full_name || p.email)}')">Remove</button>` : ''}</td>
+      <td>${removable ? `<button class="btn-xs danger" type="button" onclick="removePerson(${fgJsArg(p.user_id)},${fgJsArg(p.full_name || p.email)})">Remove</button>` : ''}</td>
     </tr>`;
   }).join('');
 

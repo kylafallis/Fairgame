@@ -1,3 +1,9 @@
+function esc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
 /* ── IMPACT REPORT LOGIC ─────────────────────────────────── */
 
 // Chart.js global defaults
@@ -144,8 +150,8 @@ function buildSchoolTable(schools) {
     <thead><tr><th>School</th><th>City</th><th>Program</th><th>Students</th><th>Status</th></tr></thead>
     <tbody>${schools.map(s => `
       <tr>
-        <td style="font-weight:500;color:var(--green-900);">${s.name}</td>
-        <td>${s.city}</td>
+        <td style="font-weight:500;color:var(--green-900);">${esc(s.name)}</td>
+        <td>${esc(s.city)}</td>
         <td style="font-size:0.78rem;">${s.program}</td>
         <td>${s.students_est || '–'}</td>
         <td><span class="status-pill ${s.status}">${s.status}</span></td>

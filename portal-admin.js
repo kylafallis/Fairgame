@@ -603,7 +603,7 @@ function renderSchools(data) {
         <td class="col-sm">${s.program_type||'–'}</td>
         <td class="col-sm">${s.fair_date||'TBD'}</td>
         <td class="col-sm">${s.student_count||'–'}</td>
-        <td class="col-sm">${s.county||'–'}</td>
+        <td class="col-sm">${esc(s.county||'–')}</td>
         <td><span class="chip chip-${s.status||'planning'}">${s.status||'planning'}</span></td>
       </tr>`).join('');
 }
@@ -1447,9 +1447,9 @@ async function loadMentors() {
 
 function renderMentors(data) {
   document.getElementById('mentorsTbody').innerHTML = data.map(m => `<tr>
-        <td class="col-name">${m.student_name}</td>
-        <td class="col-sm">${m.mentor_name}</td>
-        <td class="col-sm">${m.school||'–'}</td>
+        <td class="col-name">${esc(m.student_name)}</td>
+        <td class="col-sm">${esc(m.mentor_name)}</td>
+        <td class="col-sm">${esc(m.school||'–')}</td>
         <td class="col-sm" style="color:var(--g700);font-weight:500;">${m.total_hours||0}h</td>
         <td class="col-sm">${m.session_count||0}</td>
         <td><span class="chip chip-${m.status==='active'?'active':'declined'}">${m.status}</span></td>

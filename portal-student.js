@@ -47,15 +47,15 @@ function renderProjectDisplay(d) {
     <div style="display:grid;gap:14px;">
       <div>
         <div class="text-xs text-muted" style="margin-bottom:2px;">Project Title</div>
-        <div class="text-serif fw-600" style="font-size:1.05rem;color:var(--g900);">${d.title}</div>
+        <div class="text-serif fw-600" style="font-size:1.05rem;color:var(--g900);">${fgEsc(d.title)}</div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;">
-        <div><div class="text-xs text-muted">Field</div><div class="text-sm fw-500">${d.field || '–'}</div></div>
-        <div><div class="text-xs text-muted">Grade</div><div class="text-sm fw-500">${d.grade || '–'}</div></div>
+        <div><div class="text-xs text-muted">Field</div><div class="text-sm fw-500">${fgEsc(d.field || '–')}</div></div>
+        <div><div class="text-xs text-muted">Grade</div><div class="text-sm fw-500">${fgEsc(d.grade || '–')}</div></div>
         <div><div class="text-xs text-muted">Stage</div><div class="text-sm fw-500">${stageLabel(d.stage)}</div></div>
-        <div><div class="text-xs text-muted">School</div><div class="text-sm fw-500">${d.school || '–'}</div></div>
+        <div><div class="text-xs text-muted">School</div><div class="text-sm fw-500">${fgEsc(d.school || '–')}</div></div>
       </div>
-      ${d.description ? `<div><div class="text-xs text-muted" style="margin-bottom:4px;">Description / Hypothesis</div><p class="text-sm" style="line-height:1.6;color:var(--gray-700,#3d453d);">${d.description}</p></div>` : ''}
+      ${d.description ? `<div><div class="text-xs text-muted" style="margin-bottom:4px;">Description / Hypothesis</div><p class="text-sm" style="line-height:1.6;color:var(--gray-700,#3d453d);">${fgEsc(d.description)}</p></div>` : ''}
     </div>
   `;
 }

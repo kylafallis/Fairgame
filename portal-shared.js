@@ -6,6 +6,19 @@
 
 'use strict';
 
+/* Text that other people typed (names, schools, notes, messages) is
+   escaped before it goes into a page, so it shows as text and can never
+   run as code in someone else's session. fgJsArg is for the rare value
+   that has to sit inside an onclick="..." attribute. */
+function fgEsc(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function fgJsArg(v) { return fgEsc(JSON.stringify(String(v == null ? '' : v))); }
+window.fgEsc = fgEsc;
+window.fgJsArg = fgJsArg;
+
 const SB_URL = 'https://buzcxrbjutexiofetgvn.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';
 

@@ -45,7 +45,7 @@ function renderRecentStudents(students) {
   el.innerHTML = `<table class="data-table">
     <thead><tr><th>Name</th><th>Project</th><th>Paperwork</th></tr></thead>
     <tbody>${students.map(s => `<tr>
-      <td class="col-name">${s.full_name}</td>
+      <td class="col-name">${fgEsc(s.full_name)}</td>
       <td class="col-sm text-muted">${s.project_title || '<em>Not set</em>'}</td>
       <td><span class="chip chip-${s.paperwork_status||'pending'}">${s.paperwork_status||'pending'}</span></td>
     </tr>`).join('')}</tbody>
@@ -60,15 +60,15 @@ function renderStudentTable(students) {
     return;
   }
   tbody.innerHTML = students.map(s => `<tr>
-    <td class="col-name">${s.full_name}</td>
+    <td class="col-name">${fgEsc(s.full_name)}</td>
     <td class="col-sm">${s.grade_level || '–'}</td>
     <td class="col-sm" style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.project_title || '<span class="text-muted"><em>Not set</em></span>'}</td>
     <td class="col-sm text-muted">${s.project_field || '–'}</td>
     <td><span class="chip chip-${s.paperwork_status||'pending'}">${s.paperwork_status||'pending'}</span></td>
     <td class="col-sm">${s.mentor_id ? '<span class="text-green">Assigned</span>' : '<span class="text-muted">None</span>'}</td>
     <td style="white-space:nowrap;">
-      <button class="btn-xs" onclick="openUploadFor('${s.id}','${(s.full_name||'').replace(/'/g,"\\'")}')">Upload</button>
-      <button class="btn-xs" onclick="viewDocSection('${s.id}','${(s.full_name||'').replace(/'/g,"\\'")}')">Files</button>
+      <button class="btn-xs" onclick="openUploadFor(${fgJsArg(s.id)},${fgJsArg(s.full_name)})">Upload</button>
+      <button class="btn-xs" onclick="viewDocSection(${fgJsArg(s.id)},${fgJsArg(s.full_name)})">Files</button>
     </td>
   </tr>`).join('');
 }
@@ -106,7 +106,7 @@ window.saveStudent = saveStudent;
 function populateDocSelect() {
   const sel = document.getElementById('docStudentSelect');
   sel.innerHTML = '<option value="">– Choose a student –</option>' +
-    allStudents.map(s => `<option value="${s.id}">${s.full_name}</option>`).join('');
+    allStudents.map(s => `<option value="${fgEsc(s.id)}">${fgEsc(s.full_name)}</option>`).join('');
 }
 
 async function loadStudentDocs(studentId) {
@@ -132,7 +132,7 @@ function renderDocList(list, docs) {
         <div class="fw-500" style="font-size:.86rem;color:#1c3a1c;">${d.file_name}</div>
         <div class="text-xs text-muted">${d.file_type} · ${new Date(d.created_at).toLocaleDateString()}</div>
       </div>
-      <button class="btn-xs" onclick="downloadDoc('${d.storage_path}')">Download</button>
+      <button class="btn-xs" onclick="downloadDoc(${fgJsArg(d.storage_path)})">Download</button>
     </div>`).join('');
 }
 window.loadStudentDocs = loadStudentDocs;

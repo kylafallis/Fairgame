@@ -141,11 +141,11 @@ async function loadJudgeSection() {
     <div class="card" style="margin:0;">
       <div class="card-body">
         <div class="col-mono mb-4">${j.code || '–'}</div>
-        <div class="fw-500" style="font-size:.88rem;color:var(--g900);margin-bottom:2px;">${j.name}</div>
-        <div class="text-sm text-muted mb-4">${(j.expertise||[]).join(', ')}</div>
-        <div class="text-xs text-muted mb-4">${j.city || '–'}</div>
+        <div class="fw-500" style="font-size:.88rem;color:var(--g900);margin-bottom:2px;">${fgEsc(j.name)}</div>
+        <div class="text-sm text-muted mb-4">${fgEsc((j.expertise||[]).join(', '))}</div>
+        <div class="text-xs text-muted mb-4">${fgEsc(j.city || '–')}</div>
         <div class="text-xs text-muted mb-16" style="color:var(--g600);">Travels: ${travelLabel(j.travel_miles)} · ${j.available_level || 'Any level'}</div>
-        <button class="btn-primary w-full" onclick="requestJudge('${j.id}','${(j.name||'').replace(/'/g,"\\'")}','${j.email||''}')" style="justify-content:center;font-size:.78rem;padding:8px;">Request →</button>
+        <button class="btn-primary w-full" onclick="requestJudge(${fgJsArg(j.id)},${fgJsArg(j.name)},${fgJsArg(j.email)})" style="justify-content:center;font-size:.78rem;padding:8px;">Request →</button>
       </div>
     </div>`).join('');
 }
@@ -217,7 +217,7 @@ async function loadTeacherStudents() {
 function renderTeacherStudentTable(students) {
   const tbody = document.getElementById('teacherStudentTbody');
   tbody.innerHTML = students.map(s => `<tr>
-    <td class="col-name">${s.full_name}</td>
+    <td class="col-name">${fgEsc(s.full_name)}</td>
     <td class="col-sm">${s.grade_level||'–'}</td>
     <td class="col-sm">${s.project_title||'<em class="text-muted">Not set</em>'}</td>
     <td class="col-sm">${s.project_field||'–'}</td>
@@ -249,7 +249,7 @@ function renderSchoolDocs(docs) {
   list.innerHTML = docs.map(d => `
     <div class="flex items-center gap-12" style="padding:10px 0;border-bottom:var(--border,1px solid #e2e6e2);">
       <div style="flex:1;"><div class="fw-500 text-sm" style="color:var(--g900);">${d.file_name}</div><div class="text-xs text-muted">${d.file_type} · ${new Date(d.created_at).toLocaleDateString()}</div></div>
-      <button class="btn-xs" onclick="dlDoc('${d.storage_path}')">Download</button>
+      <button class="btn-xs" onclick="dlDoc(${fgJsArg(d.storage_path)})">Download</button>
     </div>`).join('');
 }
 

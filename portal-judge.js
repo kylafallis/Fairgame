@@ -233,12 +233,12 @@ async function loadRequests() {
       <div class="card" style="margin:0;border-left:3px solid ${r.status==='pending'?'var(--g600)':'var(--gray-200)'};">
         <div class="card-body">
           <div class="flex justify-between items-center mb-4" style="flex-wrap:wrap;gap:6px;">
-            <span class="text-serif fw-600" style="color:var(--g900);font-size:.95rem;">${r.school}</span>
+            <span class="text-serif fw-600" style="color:var(--g900);font-size:.95rem;">${fgEsc(r.school)}</span>
             <span class="chip chip-${r.status}">${r.status}</span>
           </div>
           <div class="text-sm text-muted mb-4">Fair date: ${r.fair_date||'TBD'} · ${r.teacher_name} &lt;${r.teacher_email}&gt;</div>
-          ${r.message ? `<div class="text-sm" style="font-style:italic;color:var(--gray-500);margin-bottom:12px;">"${r.message}"</div>` : ''}
-          ${r.status==='pending' ? `<div class="flex gap-8"><button class="btn-primary" onclick="respond('${r.id}','${r.teacher_email}','accepted')" style="font-size:.78rem;padding:7px 14px;">Accept</button><button class="btn-outline" onclick="respond('${r.id}','${r.teacher_email}','declined')" style="font-size:.78rem;padding:7px 14px;">Decline</button></div>` : ''}
+          ${r.message ? `<div class="text-sm" style="font-style:italic;color:var(--gray-500);margin-bottom:12px;">"${fgEsc(r.message)}"</div>` : ''}
+          ${r.status==='pending' ? `<div class="flex gap-8"><button class="btn-primary" onclick="respond(${fgJsArg(r.id)},${fgJsArg(r.teacher_email)},'accepted')" style="font-size:.78rem;padding:7px 14px;">Accept</button><button class="btn-outline" onclick="respond(${fgJsArg(r.id)},${fgJsArg(r.teacher_email)},'declined')" style="font-size:.78rem;padding:7px 14px;">Decline</button></div>` : ''}
         </div>
       </div>`).join('');
   };
@@ -283,7 +283,7 @@ function setConfirmedTotals(n) {
 function renderConfirmed(reqs) {
   setConfirmedTotals(reqs.length);
   document.getElementById('confirmedTbody').innerHTML = reqs.map(r => `<tr>
-    <td class="col-name">${r.school}</td>
+    <td class="col-name">${fgEsc(r.school)}</td>
     <td class="col-sm">${r.fair_date||'TBD'}</td>
     <td class="col-sm">${r.teacher_name}</td>
     <td><span class="chip chip-verified">Confirmed</span></td>
