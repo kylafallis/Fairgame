@@ -51,6 +51,7 @@ requireAuth('judge', async (user) => {
   // My Plan: the next accepted fair fills in the date question.
   window.FGMyPlan?.mount({
     role: 'judge', user,
+    autoTicks: () => (judgeRecord?.expertise || []).length ? { 'j-prepare:2': 'On your profile' } : {},
     extraAnswers: () => judgeNextFair ? { fairDate: judgeNextFair } : {},
     homeAnchor: document.querySelector('#sec-home .kpi-row'),
     section: document.getElementById('sec-plan'),
@@ -227,6 +228,7 @@ async function saveProfile() {
   document.getElementById('kCode').textContent       = code;
   showRefLink(code);
   showMsg('profileMsg', 'Profile saved!', 'ok');
+  window.FGMyPlan?.refresh();
 }
 window.saveProfile = saveProfile;
 

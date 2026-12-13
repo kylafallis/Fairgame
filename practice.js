@@ -43,7 +43,7 @@
     state.runs = Array.isArray(state.runs) ? state.runs : [];
     state.q = Math.min(Math.max(0, state.q | 0), QUESTIONS.length - 1);
   }
-  const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} };
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch {} window.FGMyPlan?.refresh(); };
 
   function elapsed() { return run.banked + (run.on ? Date.now() - run.started : 0); }
 
@@ -240,6 +240,8 @@
   });
 
   window.FGPractice = {
+    // Read by My Plan to tick the practice steps on its own.
+    stats() { return state ? { runs: state.runs.length, notes: state.notes.filter(n => n && n.trim()).length } : { runs: 0, notes: 0 }; },
     mount({ user, section }) {
       root = section; if (!root) return;
       key = 'fg_practice_' + (user && user.id ? user.id : 'guest');

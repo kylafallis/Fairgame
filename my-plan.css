@@ -54,6 +54,8 @@
 .mp-tasks li + li { border-top: var(--border); }
 .mp-tasks label { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; font-size: .86rem; line-height: 1.5; color: var(--gray-700); cursor: pointer; }
 .mp-tasks input { accent-color: var(--g600); width: 16px; height: 16px; margin-top: 2px; flex-shrink: 0; }
+.mp-auto { display: inline-block; width: 100%; font-style: normal; font-size: .74rem; color: var(--g600); font-weight: 500; text-decoration: none; margin-top: 1px; }
+.mp-tasks input:checked + span .mp-auto { color: var(--g600); }
 .mp-tasks input:checked + span { color: var(--gray-500); text-decoration: line-through; text-decoration-color: var(--gray-300); }
 
 .mp-res-list { display: grid; gap: 8px; align-content: start; }

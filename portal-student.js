@@ -54,13 +54,19 @@ requireAuth('student', async (user) => {
   document.getElementById('welcomeName').textContent = name;
   await loadProject();
   renderNextSteps();
+  window.FGPractice?.mount({ user, section: document.getElementById('sec-practice') });
   window.FGMyPlan?.mount({
     role: 'student', user,
+    autoTicks: () => {
+      const p = window.FGPractice?.stats() || {}, t = {};
+      if (p.runs) t['practice:0'] = 'Timed in the Practice Room';
+      if (p.notes >= 10) t['practice:1'] = 'Notes on ' + p.notes + ' questions in the Practice Room';
+      return t;
+    },
     prefill: { grade: String(parseInt(projectData.grade, 10) || ''), stage: projectData.stage || '' , field: projectData.field || '' },
     homeAnchor: document.querySelector('#sec-home .kpi-row'),
     section: document.getElementById('sec-plan'),
   });
-  window.FGPractice?.mount({ user, section: document.getElementById('sec-practice') });
   onSectionLoad('resources', () => markStep('resources'));
   loadMilestones();
   loadNotes();

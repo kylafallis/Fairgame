@@ -2,7 +2,7 @@
    Uses plan-engine.js (FGPlan) and resource-catalog.js (FG_RESOURCES).
 
    A portal calls:
-     FGMyPlan.mount({ role, user, prefill, homeAnchor, section, extraAnswers })
+     FGMyPlan.mount({ role, user, prefill, homeAnchor, section, extraAnswers, autoTicks })
    role         'student' | 'teacher' | 'judge' | 'mentor' | 'ambassador'
    user         the signed-in Supabase user
    prefill      answers already known elsewhere (grade, stage...)
@@ -83,8 +83,12 @@ async function saveAnswers(a) {
     try { await sb.auth.updateUser({ data: { ['fg_plan_' + S.role]: a } }); } catch (_) { /* the copy on this device still works */ }
   }
 }
-function ticks() { try { return JSON.parse(localStorage.getItem(doneKey()) || '{}'); } catch (_) { return {}; } }
-function setTick(id, on) { const t = ticks(); if (on) t[id] = 1; else delete t[id]; try { localStorage.setItem(doneKey(), JSON.stringify(t)); } catch (_) {} }
+function ownTicks() { try { return JSON.parse(localStorage.getItem(doneKey()) || '{}'); } catch (_) { return {}; } }
+// Steps the portal can see are done on its own (a signed policy, a timed practice run).
+// They come from opts.autoTicks as { 'phase:index': 'short note' } and cannot be unticked here.
+function autoTicks() { try { return (S.autoTicks && S.autoTicks()) || {}; } catch (_) { return {}; } }
+function ticks() { return Object.assign(ownTicks(), autoTicks()); }
+function setTick(id, on) { const t = ownTicks(); if (on) t[id] = 1; else delete t[id]; try { localStorage.setItem(doneKey(), JSON.stringify(t)); } catch (_) {} }
 
 // ── Setup dialog ─────────────────────────────────────────────
 let step = 0, draft = {};
@@ -210,8 +214,9 @@ function resCard(r) {
 function taskList(p) {
   const t = ticks();
   return '<ul class="mp-tasks">' + p.tasks.map((x, i) => {
-    const id = p.key + ':' + i, on = !!t[id] || !!p.done;
-    return '<li><label><input type="checkbox" data-tick="' + esc(id) + '"' + (on ? ' checked' : '') + (p.done ? ' disabled' : '') + '/><span>' + esc(x) + '</span></label></li>';
+    const id = p.key + ':' + i, on = !!t[id] || !!p.done, auto = typeof autoTicks()[id] === 'string' ? autoTicks()[id] : '';
+    return '<li><label><input type="checkbox" data-tick="' + esc(id) + '"' + (on ? ' checked' : '') + (p.done || auto ? ' disabled' : '') + '/><span>' + esc(x)
+      + (auto ? '<em class="mp-auto">' + esc(auto) + '</em>' : '') + '</span></label></li>';
   }).join('') + '</ul>';
 }
 function phaseProgress(p) { const t = ticks(); const n = p.tasks.filter((_, i) => t[p.key + ':' + i]).length; return p.done ? 1 : n / (p.tasks.length || 1); }

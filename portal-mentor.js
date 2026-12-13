@@ -26,6 +26,12 @@ requireAuth('mentor', async (user) => {
   await loadMentorHome();
   window.FGMyPlan?.mount({
     role: 'mentor', user,
+    autoTicks: () => {
+      const t = {};
+      if (policySignedAt) t['m-start:1'] = 'Signed ' + new Date(policySignedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      if (mentorPairs.some(m => Number(m.session_count || 0) > 0)) t['m-start:2'] = 'In your Session Log';
+      return t;
+    },
     homeAnchor: document.querySelector('#sec-home .kpi-row'),
     section: document.getElementById('sec-plan'),
   });
@@ -136,6 +142,7 @@ async function logMentorSession() {
   document.getElementById('sessNotes').value = '';
   await loadMentorHome();
   await loadSessionHistory();
+  window.FGMyPlan?.refresh();
 }
 window.logMentorSession = logMentorSession;
 
@@ -169,6 +176,7 @@ async function signPolicy() {
   portalLog('mentor_policy_attested', {});
   await loadMentorHome();
   await loadPolicyState();
+  window.FGMyPlan?.refresh();
 }
 window.signPolicy = signPolicy;
 
