@@ -60,6 +60,7 @@ requireAuth('student', async (user) => {
     homeAnchor: document.querySelector('#sec-home .kpi-row'),
     section: document.getElementById('sec-plan'),
   });
+  window.FGPractice?.mount({ user, section: document.getElementById('sec-practice') });
   onSectionLoad('resources', () => markStep('resources'));
   loadMilestones();
   loadNotes();

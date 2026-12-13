@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/portal.css"/>
   <link rel="stylesheet" href="/my-plan.css"/>
+  <link rel="stylesheet" href="/practice.css"/>
 </head>
 <body>
 <!-- Mobile nav toggle -->
@@ -37,6 +38,7 @@
     <a href="#plan" class="pnav-link"          data-section="plan"      data-label="My Plan"        onclick="showSection('plan',this)">My Plan</a>
     <a href="#project" class="pnav-link"       data-section="project"   data-label="My Project"     onclick="showSection('project',this)">My Project</a>
     <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resources"      onclick="showSection('resources',this)">Resources</a>
+    <a href="#practice" class="pnav-link"      data-section="practice"  data-label="Practice Room"  onclick="showSection('practice',this)">Practice Room</a>
     <div class="pnav-section">Connect</div>
     <a href="#mentor" class="pnav-link"       data-section="mentor"    data-label="My Mentor"      onclick="showSection('mentor',this)">My Mentor</a>
     <a href="#community" class="pnav-link"       data-section="community" data-label="Community"      onclick="showSection('community',this)">Community</a>
@@ -116,6 +118,9 @@
 
     <!-- ── MY PLAN: drawn by my-plan.js ── -->
     <div class="portal-section" id="sec-plan"></div>
+
+    <!-- ── PRACTICE ROOM: drawn by practice.js ── -->
+    <div class="portal-section" id="sec-practice"></div>
 
     <!-- ── MY PROJECT ── -->
     <div class="portal-section" id="sec-project">
@@ -549,6 +554,7 @@
 <script src="/resource-catalog.js"></script>
 <script src="/plan-engine.js"></script>
 <script src="/my-plan.js"></script>
+<script src="/practice.js"></script>
 <script src="/portal-student.js"></script>
 </body>
 </html>
