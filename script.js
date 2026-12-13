@@ -110,6 +110,16 @@ function initNav() {
     }
   }
 
+  // Mark the page you are on, and the menu it sits under.
+  const here = (location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '') || '/');
+  nav.querySelectorAll('.nav-links a[href^="/"]:not(.nav-cta)').forEach(a => {
+    const path = a.getAttribute('href').split('#')[0].replace(/\.html$/, '');
+    if (path === here && path !== '/login') {
+      a.setAttribute('aria-current', 'page');
+      a.closest('.dropdown')?.classList.add('is-current');
+    }
+  });
+
   // Resources / Get Involved: open on click or keyboard as well as hover,
   // and say whether they are open.
   const tops = [...nav.querySelectorAll('.nav-links .dropdown > a')];

@@ -75,6 +75,9 @@
 
     /* ── TOC BAR ─────────────────────────────────────────────── */
     .sg-toc-bar {
+      /* It is a <nav>, so the site-wide nav rule made it fixed at the top,
+         covering the main menu. Keep it in the page flow instead. */
+      position: static; height: auto; display: block; z-index: auto;
       background: var(--green-900);
       border-bottom: 1px solid rgba(255,255,255,0.1);
       width: 100%;
