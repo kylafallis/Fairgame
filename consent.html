@@ -125,9 +125,9 @@
 
     <!-- Bad / expired / missing token -->
     <div id="stInvalid" class="state hide">
-      <div class="big">This link is not valid</div>
+      <div class="big" id="invalidTitle">This link is not valid</div>
       <p id="invalidWhy">It may have expired, or the address may have been copied incompletely.</p>
-      <p style="margin-top:16px;">Email <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a> and we will send a new one.</p>
+      <p style="margin-top:16px;" id="invalidHelp">Email <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a> and we will send a new one.</p>
     </div>
 
     <!-- The form -->
@@ -247,9 +247,11 @@
 const SB_URL = 'https://buzcxrbjutexiofetgvn.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';
 
-const sb = window.supabase.createClient(SB_URL, SB_KEY, {
-  auth: { persistSession: false, autoRefreshToken: false }
-});
+// If the Supabase script is blocked or slow to download, keep the page
+// usable: boot() shows a clear message instead of a spinner that never stops.
+const sb = window.supabase
+  ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } })
+  : null;
 
 const TOKEN = new URLSearchParams(location.search).get('t');
 
@@ -270,6 +272,13 @@ function invalid(why) {
 async function boot() {
   if (!TOKEN || !/^[0-9a-f-]{36}$/i.test(TOKEN)) {
     invalid('This address is missing its permission code, or the code was copied incompletely.');
+    return;
+  }
+
+  if (!sb) {
+    invalid('Part of this page did not download. Check your connection and reload it. Your link is still good.');
+    document.getElementById('invalidTitle').textContent = 'The form did not load';
+    document.getElementById('invalidHelp').textContent = 'If it keeps happening, email fairgameinitiative@outlook.com.';
     return;
   }
 
