@@ -25,7 +25,6 @@
     }
     @media (max-width: 820px) {
       .tp-hero-split { grid-template-columns: 1fr; min-height: auto; }
-      .tp-hero-right { display: none; }
     }
     .tp-hero-left {
       padding: 72px 56px 56px;
@@ -73,6 +72,9 @@
       font-size: 0.8rem; color: rgba(255,255,255,0.4);
       margin-top: 2px;
     }
+    .tp-hero-role:focus-visible { outline: 2px solid var(--green-400); outline-offset: -2px; background: rgba(255,255,255,0.07); }
+    /* On phones the tab bar right below does this job */
+    @media (max-width: 820px) { .tp-hero-right { display: none; } }
 
     /* ── TAB BAR ─────────────────────────────────────────────── */
     .tp-tab-bar {
@@ -100,6 +102,10 @@
       color: var(--green-700);
       border-bottom-color: var(--green-600);
       font-weight: 600;
+    }
+    /* Phones: all three tabs share the width, so For Administrators is never hidden off the edge */
+    @media (max-width: 600px) {
+      .tp-tab { flex: 1 1 0; padding: 14px 6px; white-space: normal; text-align: center; font-size: 0.84rem; line-height: 1.3; }
     }
 
     /* ── PANELS ──────────────────────────────────────────────── */
@@ -280,7 +286,7 @@
       <p>Resources, downloads, and tools for educators running science fairs and STEM professionals who want to get involved as judges or mentors.</p>
     </div>
     <div class="tp-hero-right">
-      <div class="tp-hero-role active-role" onclick="showTpTab('teachers',0)">
+      <div class="tp-hero-role active-role" role="button" tabindex="0" aria-controls="tp-teachers" onclick="showTpTab('teachers',0)">
         <div class="tp-hero-role-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
         </div>
@@ -289,7 +295,7 @@
           <div class="tp-hero-role-sub">Templates, rubrics, and portal access</div>
         </div>
       </div>
-      <div class="tp-hero-role" onclick="showTpTab('judges',1)">
+      <div class="tp-hero-role" role="button" tabindex="0" aria-controls="tp-judges" onclick="showTpTab('judges',1)">
         <div class="tp-hero-role-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
@@ -298,7 +304,7 @@
           <div class="tp-hero-role-sub">Volunteer your expertise, 3&ndash;5 hours</div>
         </div>
       </div>
-      <div class="tp-hero-role" onclick="showTpTab('admins',2)">
+      <div class="tp-hero-role" role="button" tabindex="0" aria-controls="tp-admins" onclick="showTpTab('admins',2)">
         <div class="tp-hero-role-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
         </div>
@@ -586,6 +592,11 @@
 
 <script>
 const TP_TABS = ['teachers','judges','admins'];
+document.querySelectorAll('.tp-hero-role[role="button"]').forEach(el => {
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});
 function showTpTab(tab, idx) {
   TP_TABS.forEach((t, i) => {
     const tabEl = document.getElementById('tab-' + t);
