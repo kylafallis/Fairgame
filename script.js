@@ -574,8 +574,9 @@ function disable(id) {
 }
 
 function qPick(el, val) {
-  el.closest('.quiz-opts').querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('sel'));
+  el.closest('.quiz-opts').querySelectorAll('.quiz-opt').forEach(o => { o.classList.remove('sel'); o.setAttribute('aria-pressed', 'false'); });
   el.classList.add('sel');
+  el.setAttribute('aria-pressed', 'true');
   if (el.closest('#qs1')) { qRole = val; enable('qNext1'); }
   else                    { qNeed = val; enable('qNext2'); }
 }
