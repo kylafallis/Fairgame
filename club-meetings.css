@@ -1,0 +1,53 @@
+/* FairGame ambassador Club Meetings (club-meetings.js). Uses the portal colors and type. */
+.cm-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 16px; }
+.cm-grid .card { margin: 0; }
+@media (max-width: 900px) { .cm-grid { grid-template-columns: 1fr; } }
+
+.cm-plan { border-top: 3px solid var(--g700); }
+.cm-plan-head { padding: 20px 24px 6px; }
+.cm-kicker { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--gray-500); }
+.cm-plan h3 { font-family: var(--ff-serif); font-size: 1.45rem; color: var(--g900); margin: 4px 0 6px; line-height: 1.25; }
+.cm-plan-head p { font-size: .9rem; color: var(--gray-700); margin: 0; line-height: 1.55; }
+.cm-agenda { list-style: none; margin: 10px 24px 0; padding: 0; }
+.cm-agenda li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: var(--border); font-size: .88rem; line-height: 1.5; color: var(--gray-700); }
+.cm-agenda time { font-family: var(--ff-serif); font-weight: 600; color: var(--g700); font-variant-numeric: tabular-nums; }
+.cm-bring { margin: 6px 24px 0; padding: 12px 0; border-top: var(--border); font-size: .84rem; color: var(--gray-700); }
+.cm-bring b { display: block; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 4px; }
+.cm-bring ul { margin: 0; padding-left: 18px; line-height: 1.6; }
+.cm-res { display: flex; flex-direction: column; gap: 2px; margin: 4px 24px 22px; padding: 12px 16px; background: var(--g50); border: 1px solid var(--g100); text-decoration: none; }
+.cm-res span { font-size: .72rem; color: var(--g700); font-weight: 500; }
+.cm-res b { font-size: .9rem; color: var(--g900); font-weight: 600; }
+.cm-res:hover { border-color: var(--g400); }
+
+.cm-count { font-size: .8rem; color: var(--g700); font-weight: 500; }
+.cm-att-body { padding: 14px 20px 18px; }
+.cm-date { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--gray-500); margin-bottom: 10px; }
+.cm-date { white-space: nowrap; }
+.cm-date input { max-width: 170px; font: inherit; font-size: .86rem; padding: 6px 8px; border: var(--border-med); border-radius: var(--radius); color: var(--g900); }
+.cm-people { list-style: none; margin: 0 0 14px; padding: 0; }
+.cm-people li + li { border-top: var(--border); }
+.cm-people label { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: .88rem; color: var(--gray-700); cursor: pointer; }
+.cm-people input { width: 17px; height: 17px; accent-color: var(--g600); }
+.cm-people input:checked + span { color: var(--g900); font-weight: 500; }
+.cm-small { font-size: .76rem; color: var(--gray-500); margin: 8px 0 0; line-height: 1.5; }
+.cm-empty { font-size: .86rem; color: var(--gray-500); }
+
+.cm-check { margin-bottom: 16px; }
+.cm-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.cm-group { padding: 16px 22px; position: relative; }
+.cm-group + .cm-group { border-left: var(--border); }
+@media (max-width: 700px) { .cm-group + .cm-group { border-left: 0; border-top: var(--border); } }
+.cm-group b { font-size: .86rem; color: var(--g900); font-weight: 600; }
+.cm-n { position: absolute; top: 14px; right: 20px; font-family: var(--ff-serif); font-size: 1.3rem; font-weight: 600; color: var(--amber); }
+.cm-names { font-size: .86rem; color: var(--gray-700); margin: 6px 0 0; line-height: 1.5; padding-right: 26px; }
+
+.cm-lib-list { list-style: none; margin: 0; padding: 4px 22px 10px; }
+.cm-lib-list li { display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: .86rem; }
+.cm-lib-list li + li { border-top: var(--border); }
+.cm-lib-n { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; font-size: .74rem; border: var(--border-med); color: var(--gray-500); flex-shrink: 0; }
+.cm-lib-t { flex: 1; color: var(--gray-700); }
+.cm-lib-s { font-size: .76rem; color: var(--gray-500); }
+.cm-lib-list li.is-now .cm-lib-n { background: var(--g800); border-color: var(--g800); color: var(--white); }
+.cm-lib-list li.is-now .cm-lib-t { color: var(--g900); font-weight: 600; }
+.cm-lib-list li.is-held .cm-lib-n { background: var(--g100); border-color: var(--g400); color: var(--g800); }
+.cm-lib-list li.is-held .cm-lib-t { color: var(--gray-500); }

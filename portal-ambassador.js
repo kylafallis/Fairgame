@@ -19,6 +19,8 @@ requireAuth('ambassador', async (user) => {
     section: document.getElementById('sec-plan'),
   });
   onSectionLoad('documents', populateDocSelect);
+  window.FGClubMeetings?.mount({ user, section: document.getElementById('sec-club'), getStudents: () => allStudents });
+  onSectionLoad('club', () => window.FGClubMeetings?.refresh());
 });
 
 async function loadStudents() {
