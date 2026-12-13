@@ -341,6 +341,9 @@ select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg widt
 }
 .kpi-card-n {
   font-family: var(--ff-serif);
+  /* Playfair's default old-style figures make 0 look like the letter o
+     ("0h" read as "oh"); lining figures keep every number full height. */
+  font-variant-numeric: lining-nums tabular-nums;
   font-size: 1.9rem;
   font-weight: 700;
   color: var(--g700);
