@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/portal.css" />
   <link rel="stylesheet" href="/my-plan.css" />
+  <link rel="stylesheet" href="/mentor-planner.css" />
 </head>
 <body>
 <button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
@@ -32,6 +33,7 @@
     <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"      onclick="showSection('home',this)">Dashboard</a>
     <a href="#plan" class="pnav-link"        data-section="plan"     data-label="My Plan"        onclick="showSection('plan',this)">My Plan</a>
     <a href="#students" class="pnav-link"        data-section="students" data-label="My Students"    onclick="showSection('students',this)">My Students</a>
+    <a href="#nextsession" class="pnav-link"     data-section="nextsession" data-label="Next Session" onclick="showSection('nextsession',this)">Next Session</a>
     <a href="#sessions" class="pnav-link"        data-section="sessions" data-label="Session Log"    onclick="showSection('sessions',this)">Session Log</a>
     <a href="#resources" class="pnav-link"   data-section="resources" data-label="Resources"     onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-section">Required</div>
@@ -116,6 +118,8 @@
     </div>
 
     <!-- SESSION LOG -->
+    <div class="portal-section" id="sec-nextsession"></div>
+
     <div class="portal-section" id="sec-sessions">
       <div class="section-heading">
         <h2>Session Log</h2>
@@ -206,6 +210,7 @@
 <script src="/resource-catalog.js"></script>
 <script src="/plan-engine.js"></script>
 <script src="/my-plan.js"></script>
+<script src="/mentor-planner.js"></script>
 <script src="/portal-mentor.js"></script>
 </body>
 </html>

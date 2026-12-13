@@ -15,6 +15,20 @@ let policySignedAt = null;
 
 const POLICY_VERSION = '2026-01';
 
+// Preview mode (no database): two made-up matches so every section has
+// something to show.
+const DEMO_PAIRS = [
+  { id: 'd1', student_name: 'Jordan Park', topic: 'Does mulch keep garden soil cooler?', status: 'active', total_hours: 4.5, session_count: 3,
+    milestones: { topic: true, proposal: true, design: true, data: false } },
+  { id: 'd2', student_name: 'Ava Mitchell', topic: 'Which paper towel absorbs the most water?', status: 'active', total_hours: 1, session_count: 1,
+    milestones: { topic: true } },
+];
+const DEMO_SESSIONS = [
+  { pair_id: 'd1', date: '2026-12-04', hours: 1.5, notes: 'Set up the three soil beds and the thermometers. Next step: take readings at 8 AM and 4 PM for a week.' },
+  { pair_id: 'd2', date: '2026-12-02', hours: 1, notes: 'Picked the paper towel question. Next step: write the research plan and show it to Ms. Ortiz.' },
+  { pair_id: 'd1', date: '2026-11-20', hours: 1.5, notes: 'Went through the design planner. Changed the control to bare soil.' },
+];
+
 requireAuth('mentor', async (user) => {
   document.getElementById('welcomeName').textContent =
     user.user_metadata?.name || user.email?.split('@')[0] || 'mentor';
@@ -36,6 +50,26 @@ requireAuth('mentor', async (user) => {
     section: document.getElementById('sec-plan'),
   });
   renderMentorResources();
+  window.FGMentorPlanner?.mount({
+    user,
+    section: document.getElementById('sec-nextsession'),
+    getPairs: () => mentorPairs,
+    getLast: async (pairId) => {
+      if (!sb) return DEMO_SESSIONS.find(r => r.pair_id === pairId) || null;
+      const { data } = await sb.from('mentorship_sessions').select('date,notes')
+        .eq('pair_id', pairId).order('date', { ascending: false }).limit(1);
+      return data?.[0] || null;
+    },
+    toLog: async (pairId, notes) => {
+      showSection('sessions');
+      history.replaceState(null, '', '#sessions');
+      await loadSessionSection();
+      document.getElementById('sessPair').value = pairId;
+      const box = document.getElementById('sessNotes');
+      box.value = notes;
+      document.getElementById('sessDate').focus();
+    },
+  });
 
   onSectionLoad('students', loadMentorStudents);
   onSectionLoad('sessions', loadSessionSection);
@@ -44,7 +78,15 @@ requireAuth('mentor', async (user) => {
 
 /* ── Home ──────────────────────────────────────────────────────── */
 async function loadMentorHome() {
-  if (!sb) { fgEmpty('homeMatchList', 'Connect Supabase to see your students.'); return; }
+  if (!sb) {
+    mentorPairs = DEMO_PAIRS;
+    document.getElementById('kStudents').textContent = mentorPairs.length;
+    document.getElementById('kHours').textContent    = mentorPairs.reduce((s, m) => s + Number(m.total_hours || 0), 0).toFixed(1);
+    document.getElementById('kSessions').textContent = mentorPairs.reduce((s, m) => s + Number(m.session_count || 0), 0);
+    document.getElementById('kPolicy').textContent = 'No';
+    mtRenderMentorships('homeMatchList', mentorPairs, 'mentor');
+    return;
+  }
 
   try {
     mentorPairs = fgRows(await sb.from('mentorships').select('*')
@@ -87,11 +129,12 @@ async function loadSessionSection() {
   const sel = document.getElementById('sessPair');
   sel.innerHTML = '<option value="">– Choose –</option>' +
     mentorPairs.filter(m => m.status === 'active')
-      .map(m => `<option value="${m.id}">${m.student_name}</option>`).join('');
+      .map(m => `<option value="${mtEsc(m.id)}">${mtEsc(m.student_name)}</option>`).join('');
   await loadSessionHistory();
 }
 
 async function loadSessionHistory() {
+  if (!sb && mentorPairs.length) { renderSessionHistory(DEMO_SESSIONS); return; }
   if (!sb || !mentorPairs.length) {
     fgEmpty('sessionHistory', 'No sessions logged yet. After you meet with your student, add the session above.');
     return;
@@ -109,8 +152,8 @@ function renderSessionHistory(rows) {
   document.getElementById('sessionHistory').innerHTML = rows.map(s => `
     <div class="flex items-center gap-12" style="padding:11px 16px;border-bottom:1px solid var(--gray-100,#eef1ee);">
       <div style="flex:1;">
-        <div class="fw-500 text-sm" style="color:var(--g900);">${nameFor(s.pair_id)}</div>
-        <div class="text-xs text-muted" style="line-height:1.5;margin-top:2px;">${s.notes || '–'}</div>
+        <div class="fw-500 text-sm" style="color:var(--g900);">${mtEsc(nameFor(s.pair_id))}</div>
+        <div class="text-xs text-muted" style="line-height:1.5;margin-top:2px;">${mtEsc(s.notes || "–")}</div>
       </div>
       <div class="text-xs text-muted" style="white-space:nowrap;text-align:right;">
         ${new Date(s.date + 'T00:00').toLocaleDateString()}<br/>
@@ -127,6 +170,7 @@ async function logMentorSession() {
 
   if (!pairId)         { showMsg('sessMsg', 'Choose a student.', 'err'); return; }
   if (!date || !hours) { showMsg('sessMsg', 'Date and hours are required.', 'err'); return; }
+  if (!sb)             { showMsg('sessMsg', 'This is a preview, so sessions are not saved.', 'info'); return; }
 
   showMsg('sessMsg', 'Saving…', 'info');
   const { error } = await sb.from('mentorship_sessions').insert([{
@@ -143,6 +187,7 @@ async function logMentorSession() {
   await loadMentorHome();
   await loadSessionHistory();
   window.FGMyPlan?.refresh();
+  window.FGMentorPlanner?.refresh();
 }
 window.logMentorSession = logMentorSession;
 
