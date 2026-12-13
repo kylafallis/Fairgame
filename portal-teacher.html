@@ -60,11 +60,28 @@
 
     <!-- DASHBOARD -->
     <div class="portal-section active" id="sec-home">
-      <div class="alert-banner" id="fairAlert" style="display:none;">
-        <span id="fairAlertText">Register your fair to unlock judge matching.</span>
-        <button class="btn-xs" onclick="showSection('fair',document.querySelector('[data-section=fair]'))">Register Fair →</button>
+      <div class="start-panel" id="fairAlert" style="display:none;">
+        <h3>Start here</h3>
+        <p>Three steps get your fair ready for judges. Steps 2 and 3 open once your fair is registered.</p>
+        <ol class="start-steps">
+          <li class="start-step">
+            <span class="start-step-n">1</span>
+            <div><div class="start-step-t">Register your fair</div><div class="start-step-d">School, fair date and county. You can change these later.</div></div>
+            <button class="btn-primary" onclick="showSection('fair',document.querySelector('[data-section=fair]'))">Register my fair →</button>
+          </li>
+          <li class="start-step later">
+            <span class="start-step-n">2</span>
+            <div><div class="start-step-t">Ask for judges near you</div><div class="start-step-d">We show volunteer judges who can travel to your county.</div></div>
+            <span class="start-step-wait">After step 1</span>
+          </li>
+          <li class="start-step later">
+            <span class="start-step-n">3</span>
+            <div><div class="start-step-t">Add your students</div><div class="start-step-d">Add each student from the Students page so you can follow their projects.</div></div>
+            <span class="start-step-wait">After step 1</span>
+          </li>
+        </ol>
       </div>
-      <div class="kpi-row">
+      <div class="kpi-row" id="teacherKpis" style="display:none;">
         <div class="kpi-card"><div class="kpi-card-n" id="kFairDate">–</div><div class="kpi-card-l">Days to Fair</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kStudents">–</div><div class="kpi-card-l">Students</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kConfirmed">–</div><div class="kpi-card-l">Judges Confirmed</div></div>
@@ -72,11 +89,11 @@
       </div>
             <div class="card">
         <div class="card-header"><h3>Fair Summary</h3><button class="btn-xs" onclick="showSection('fair',document.querySelector('[data-section=fair]'))">Edit →</button></div>
-        <div class="card-body" id="fairSummary"><p class="text-sm text-muted">No fair registered yet.</p></div>
+        <div class="card-body" id="fairSummary"><p class="text-sm text-muted">Your school, fair date and county show here once you register your fair.</p></div>
       </div>
       <div class="card">
         <div class="card-header"><h3>Judge Requests</h3></div>
-        <div class="card-body-flush" id="homeJudgeTable"><div class="empty-state"><p>Register your fair to see judge matching.</p></div></div>
+        <div class="card-body-flush" id="homeJudgeTable"><div class="empty-state"><p>Judges you ask from Judge Matching show here with their reply.</p></div></div>
       </div>
     </div>
 

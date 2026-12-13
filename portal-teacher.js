@@ -23,14 +23,21 @@ requireAuth('teacher', async (user) => {
   if (sb) {
     const { data: fair } = await sb.from('fairs').select('*').eq('teacher_user_id', teacherId).order('created_at',{ascending:false}).limit(1).single().catch(()=>({ data:null }));
     if (fair) prefillFair(fair);
-    else document.getElementById('fairAlert').style.display = 'flex';
-  } else { document.getElementById('fairAlert').style.display = 'flex'; }
+    else document.getElementById('fairAlert').style.display = 'block';
+  } else { document.getElementById('fairAlert').style.display = 'block'; }
   onSectionLoad('judges', loadJudgeSection);
   onSectionLoad('students', loadTeacherStudents);
   onSectionLoad('documents', loadSchoolDocs);
   window.fgTeacherReadyUser = user;
   window.dispatchEvent(new CustomEvent('fg:teacher-ready', { detail: { user } }));
 });
+
+// "2027-03-14" -> "Sun, Mar 14, 2027" (read as a local date, not UTC)
+function fgNiceDate(d) {
+  if (!d) return '';
+  const t = new Date(String(d).slice(0, 10) + 'T00:00:00');
+  return isNaN(t) ? String(d) : t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+}
 
 function prefillFair(fair) {
   currentFair = fair; savedCounty = fair.county || '';
@@ -43,12 +50,14 @@ function prefillFair(fair) {
   document.getElementById('kStudents').textContent  = fair.student_count || '–';
   document.getElementById('kStatus').textContent    = fair.status || 'Planning';
   document.getElementById('kConfirmed').textContent = '0';
+  document.getElementById('teacherKpis').style.display = '';
+  document.getElementById('fairAlert').style.display = 'none';
   const chip = document.getElementById('fairStatusChip');
   chip.textContent = fair.status || 'planning'; chip.className = 'chip chip-' + (fair.status || 'planning'); chip.style.display = 'inline-block';
   const summary = document.getElementById('fairSummary');
   summary.innerHTML = `<div class="detail-grid">
     <div><div class="detail-item-label">School</div><div class="detail-item-value">${fair.school_name}</div></div>
-    <div><div class="detail-item-label">Fair Date</div><div class="detail-item-value">${fair.fair_date || 'TBD'}</div></div>
+    <div><div class="detail-item-label">Fair Date</div><div class="detail-item-value">${fgNiceDate(fair.fair_date) || 'Not set yet'}</div></div>
     <div><div class="detail-item-label">County</div><div class="detail-item-value">${fair.county || '–'}</div></div>
     <div><div class="detail-item-label">Program Type</div><div class="detail-item-value">${fair.program_type || '–'}</div></div>
   </div>`;
