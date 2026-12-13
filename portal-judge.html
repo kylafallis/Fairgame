@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/my-plan.css"/>
   <link rel="stylesheet" href="/judge-hours.css"/>
   <link rel="stylesheet" href="/judge-calibrate.css"/>
+  <link rel="stylesheet" href="/judge-notes.css"/>
 </head>
 <body>
 <button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
@@ -38,6 +39,7 @@
     <a href="#requests" class="pnav-link"       data-section="requests"  data-label="Requests"     onclick="showSection('requests',this)">Match Requests <span class="pnav-badge" id="reqBadge" style="display:none;"></span></a>
     <a href="#confirmed" class="pnav-link"       data-section="confirmed" data-label="Confirmed"    onclick="showSection('confirmed',this)">Confirmed Fairs</a>
     <a href="#calibrate" class="pnav-link"       data-section="calibrate" data-label="Practice Scoring" onclick="showSection('calibrate',this)">Practice Scoring</a>
+    <a href="#notes" class="pnav-link"       data-section="notes"     data-label="Judging Notes" onclick="showSection('notes',this)">Judging Notes</a>
     <a href="#resources" class="pnav-link"       data-section="resources" data-label="Resources"    onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-divider"></div>
     <a class="pnav-link" href="/" style="font-size:.78rem;color:rgba(255,255,255,.3);">← Public site</a>
@@ -197,6 +199,9 @@
     <!-- PRACTICE SCORING: drawn by judge-calibrate.js -->
     <div class="portal-section" id="sec-calibrate"></div>
 
+    <!-- JUDGING NOTES: drawn by judge-notes.js -->
+    <div class="portal-section" id="sec-notes"></div>
+
     <!-- RESOURCES -->
     <div class="portal-section" id="sec-resources">
       <div class="section-heading"><h2>Judge Resources</h2><p>Everything you need to judge a FairGame science fair</p></div>
@@ -261,6 +266,7 @@
 <script src="/my-plan.js"></script>
 <script src="/judge-hours.js"></script>
 <script src="/judge-calibrate.js"></script>
+<script src="/judge-notes.js"></script>
 <script src="/portal-judge.js"></script>
 </body>
 </html>

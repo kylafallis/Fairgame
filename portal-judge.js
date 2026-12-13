@@ -49,6 +49,7 @@ requireAuth('judge', async (user) => {
   await loadRequests();
   loadConfirmed();
   window.FGCalibrate?.mount({ user, section: document.getElementById('sec-calibrate') });
+  window.FGJudgeNotes?.mount({ user, section: document.getElementById('sec-notes') });
   // My Plan: the next accepted fair fills in the date question.
   window.FGMyPlan?.mount({
     role: 'judge', user,
@@ -56,6 +57,9 @@ requireAuth('judge', async (user) => {
       const t = {};
       if ((judgeRecord?.expertise || []).length) t['j-prepare:2'] = 'On your profile';
       if (window.FGCalibrate?.stats().compared) t['j-calibrate:0'] = 'Scored in Practice Scoring';
+      const jn = window.FGJudgeNotes?.stats();
+      if (jn && jn.good) t['j-day:1'] = 'A strength noted for every project in Judging Notes';
+      if (jn && jn.next) t['j-day:2'] = 'A next step noted for every project in Judging Notes';
       return t;
     },
     extraAnswers: () => judgeNextFair ? { fairDate: judgeNextFair } : {},
