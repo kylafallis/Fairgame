@@ -48,10 +48,16 @@ requireAuth('judge', async (user) => {
   window.FGJudgeHours?.setJudge({ id: judgeRecord?.id || user.id, name: judgeRecord?.name, email: judgeRecord?.email || user.email });
   await loadRequests();
   loadConfirmed();
+  window.FGCalibrate?.mount({ user, section: document.getElementById('sec-calibrate') });
   // My Plan: the next accepted fair fills in the date question.
   window.FGMyPlan?.mount({
     role: 'judge', user,
-    autoTicks: () => (judgeRecord?.expertise || []).length ? { 'j-prepare:2': 'On your profile' } : {},
+    autoTicks: () => {
+      const t = {};
+      if ((judgeRecord?.expertise || []).length) t['j-prepare:2'] = 'On your profile';
+      if (window.FGCalibrate?.stats().compared) t['j-calibrate:0'] = 'Scored in Practice Scoring';
+      return t;
+    },
     extraAnswers: () => judgeNextFair ? { fairDate: judgeNextFair } : {},
     homeAnchor: document.querySelector('#sec-home .kpi-row'),
     section: document.getElementById('sec-plan'),
