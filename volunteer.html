@@ -24,7 +24,6 @@
     }
     @media (max-width: 820px) {
       .vol-hero-split { grid-template-columns: 1fr; min-height: auto; }
-      .vol-hero-right { display: none; }
     }
     .vol-hero-left {
       padding: 72px 56px 56px;
@@ -191,6 +190,20 @@
 /* Mentor matching paused: shown only while the #mrPaused notice is on the page. */
 .mr-paused-note { display: none; font-size: 0.84rem; color: #92400e; background: #fffbeb; border-left: 3px solid #d97706; padding: 10px 14px; margin: 0 0 14px; }
 body:has(#mrPaused) .mr-paused-note { display: block; }
+
+/* Phones and tablets: the hero facts sit in one short row under the heading
+   instead of a tall column. (The old rule meant to hide them here was
+   overridden by the later .vol-hero-right rule, so they showed full size.) */
+@media (max-width: 820px) {
+  .vol-hero-right {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    border-left: none; border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 24px 28px;
+  }
+  .vol-hero-divider { display: none; }
+  .vol-hero-stat-num { font-size: 1.25rem; }
+  .vol-hero-stat-label { font-size: 0.66rem; letter-spacing: 0.04em; line-height: 1.35; }
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

@@ -26,7 +26,6 @@
     }
     @media (max-width: 860px) {
       .sg-hero-split { grid-template-columns: 1fr; min-height: auto; }
-      .sg-hero-right { display: none; }
     }
     .sg-hero-left {
       padding: 72px 56px 56px;
@@ -370,7 +369,21 @@
       font-size: 0.82rem; font-weight: 600;
       color: var(--green-800);
     }
-  </style>
+  
+/* Phones and tablets: the hero facts sit in one short row under the heading
+   instead of a tall column. (The old rule meant to hide them here was
+   overridden by the later .sg-hero-right rule, so they showed full size.) */
+@media (max-width: 820px) {
+  .sg-hero-right {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 12px;
+    border-left: none; border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 24px 28px;
+  }
+  .sg-stat { padding-bottom: 0; border-bottom: none; }
+  .sg-stat-num { font-size: 1.25rem; }
+  .sg-stat-label { font-size: 0.66rem; letter-spacing: 0.04em; line-height: 1.35; }
+}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
