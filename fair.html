@@ -43,6 +43,8 @@
     .fp-list strong { color: var(--green-900); font-weight: 600; }
     .fp-list span { font-size: .85rem; color: #6b756b; }
     .fp-msg { padding: 60px 0; text-align: center; color: #6b756b; }
+    .fp-msg p { margin-bottom: 18px; }
+    .fp-retry:disabled { opacity: .6; cursor: default; }
     .fp-spin { width: 30px; height: 30px; border: 3px solid #e2e6e2; border-top-color: var(--green-600); border-radius: 50%; animation: fpspin .8s linear infinite; margin: 0 auto; }
     @keyframes fpspin { to { transform: rotate(360deg); } }
   </style>
@@ -178,13 +180,26 @@
   }
   function row(label, html) { return html ? '<dt>' + esc(label) + '</dt><dd>' + html + '</dd>' : ''; }
   function msg(text) { $('fpMain').innerHTML = '<div class="fp-msg">' + text + '</div>'; }
+  // A load failure gets a button, so nobody has to guess when "in a minute" is up.
+  function fail(retry) {
+    $('fpMain').innerHTML = '<div class="fp-msg" role="status"><p>This page could not load just now.</p>' +
+      '<button type="button" class="btn btn-outline fp-retry">Try again</button></div>';
+    var b = $('fpMain').querySelector('.fp-retry');
+    b.addEventListener('click', function () {
+      b.disabled = true; b.textContent = 'Loading…';
+      if (retry) retry(); else location.reload();
+    });
+  }
 
   var client = null;
   try { if (window.supabase) client = window.supabase.createClient(SB_URL, SB_KEY); } catch (_) {}
-  if (!client) { msg('This page could not load just now. Try again in a minute.'); return; }
-
   var slug = q.get('f');
   var state = (q.get('state') || '').toUpperCase().slice(0, 2);
+  if (!client) {
+    // Keep the state's name in the heading so people know which page failed.
+    if (!slug && NAMES[state]) $('fpTitle').textContent = NAMES[state] + ' science fairs';
+    fail(); return;
+  }
   if (slug) showFair(slug);
   else if (NAMES[state]) showState(state);
   else msg('Pick a state on the <a href="/stateresources.html">State Resources</a> page to see its fairs.');
@@ -192,7 +207,8 @@
   function showFair(slug) {
     client.rpc('fg_fair_page', { p_slug: slug }).then(function (res) {
       var f = res.data;
-      if (res.error || !f) {
+      if (res.error && !/not.?found|no rows/i.test(res.error.message || '')) { fail(function () { showFair(slug); }); return; }
+      if (!f) {
         document.title = 'Fair not found - FairGame Initiative';
         $('fpTitle').textContent = 'Fair not found';
         msg('We could not find that fair. It may not be verified yet, or the link may be out of date.<br><br><a href="/stateresources.html">Browse fairs by state →</a>');
@@ -258,7 +274,7 @@
         'Always confirm dates on the fair\'s own site. Spotted something wrong? <a href="mailto:fairgameinitiative@outlook.com?subject=' + encodeURIComponent('Correction: ' + f.name) + '">Tell us</a>.</p>';
 
       $('fpMain').innerHTML = '<div class="fp-grid"><div>' + main + '</div><aside class="fp-side">' + side + '</aside></div>';
-    }, function () { msg('This page could not load just now. Try again in a minute.'); });
+    }, function () { fail(function () { showFair(slug); }); });
   }
 
   function showState(code) {
@@ -269,14 +285,14 @@
     $('fpSub').textContent = 'Every ' + st + ' fair FairGame\'s state team has checked, soonest first.';
     client.rpc('fg_state_fairs_public', { p_state: code }).then(function (res) {
       var list = res.data || [];
-      if (res.error) { msg('This page could not load just now. Try again in a minute.'); return; }
+      if (res.error) { fail(function () { showState(code); }); return; }
       if (!list.length) { msg('No ' + esc(st) + ' fairs have been checked yet. Our state team is working on it.<br><br><a href="/stateresources.html">Back to State Resources</a>'); return; }
       $('fpMain').innerHTML = '<ul class="fp-list">' + list.map(function (f) {
         var bits = [LEVEL[f.level], f.city || (f.county ? f.county + ' County' : ''), grades(f)].filter(Boolean).join(' · ');
         return '<li><a href="/fair.html?f=' + esc(f.slug) + '"><strong>' + esc(f.name) + '</strong><span>' +
           esc(shortD(f.event_start_date || f.judging_date) || 'Date to be announced') + '</span><span style="flex-basis:100%;">' + esc(bits) + '</span></a></li>';
       }).join('') + '</ul>';
-    }, function () { msg('This page could not load just now. Try again in a minute.'); });
+    }, function () { fail(function () { showState(code); }); });
   }
 })();
 </script>

@@ -240,7 +240,14 @@
         stateEl.innerHTML = `<option value="">Select ${c === 'CA' ? 'a province' : 'a state'}…</option>` +
           rs.map(r => `<option value="${r.code}">${esc(r.name)}</option>`).join('');
       } catch (_) {
-        stateEl.innerHTML = '<option value="">Could not load the list - refresh the page</option>';
+        // Keep any state waiting to be picked, and offer a retry right here
+        // instead of asking for a full page refresh that clears the form.
+        stateEl.innerHTML = '<option value="">The list did not load</option>';
+        hint('', true);
+        hintEl.innerHTML = 'The list of ' + (c === 'CA' ? 'provinces' : 'states') + ' did not load. ' +
+          '<button type="button" style="background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;">Try again</button>';
+        hintEl.querySelector('button').addEventListener('click', () => { hint(''); fillStates(); });
+        return;
       }
       if (pendingState) { stateEl.value = pendingState; pendingState = null; }
       await fillCities();
