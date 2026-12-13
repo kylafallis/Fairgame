@@ -58,7 +58,11 @@ const Q = {
     { k: 'ownProject', q: 'Are you doing a project of your own too?', type: 'chips', opts: [['yes', 'Yes'], ['no', 'Not this year']] },
   ],
 };
-Q.mentor = Q.judge;
+Q.mentor = [
+  { k: 'fairDate', q: 'When is your student’s fair?', hint: 'If you do not know yet, we plan for ten weeks.', type: 'date' },
+  { k: 'stage', q: 'Where is the project now?', type: 'chips', opts: [['start', 'Choosing a question'], ['research', 'Research and design'], ['experiment', 'Running the experiment'], ['writeup', 'Analysis and the board']] },
+  { k: 'firstTime', q: 'Have you mentored a student before?', type: 'chips', opts: [['yes', 'This is my first time'], ['no', 'I have mentored before']] },
+];
 
 let S = null;   // state for the mounted plan
 
@@ -256,7 +260,7 @@ const INTRO = {
   student: 'Tell us your grade, your fair date and what kind of project you are doing. We lay out each step with dates and pick the worksheets that fit your project.',
   teacher: 'We use your school setup answers and your fair date to lay out the season, from approval to certificates, with the templates for each step.',
   judge: 'Tell us when you are judging and whether it is your first time. We lay out what to read and when.',
-  mentor: 'Tell us when your student’s fair is. We lay out what to read and when.',
+  mentor: 'Tell us when your student’s fair is and where their project stands. We lay out each check-in stage with what to ask.',
   ambassador: 'Tell us your school’s fair date and your goal. We lay out the recruiting weeks with the templates for each one.',
 };
 function drawHome(plan) {

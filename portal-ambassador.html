@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="/portal.css"/>
+  <link rel="stylesheet" href="/my-plan.css"/>
 </head>
 <body>
 <!-- Mobile nav toggle -->
@@ -33,6 +34,7 @@
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
     <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"   onclick="showSection('home',this)">Dashboard</a>
+    <a href="#plan" class="pnav-link"       data-section="plan"      data-label="My Plan"      onclick="showSection('plan',this)">My Plan</a>
     <a href="#students" class="pnav-link"       data-section="students"  data-label="My Students"  onclick="showSection('students',this)">My Students</a>
     <a href="#documents" class="pnav-link"       data-section="documents" data-label="Documents"    onclick="showSection('documents',this)">Documents</a>
     <div class="pnav-section">Support</div>
@@ -82,6 +84,9 @@
     </div>
 
     <!-- ── STUDENTS ── -->
+    <!-- ── MY PLAN: drawn by my-plan.js ── -->
+    <div class="portal-section" id="sec-plan"></div>
+
     <div class="portal-section" id="sec-students">
       <div class="section-heading flex justify-between items-center" style="flex-wrap:wrap;gap:12px;">
         <div>
@@ -305,6 +310,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="/portal-shared.js"></script>
+<script src="/resource-catalog.js"></script>
+<script src="/plan-engine.js"></script>
+<script src="/my-plan.js"></script>
 <script src="/portal-ambassador.js"></script>
 </body>
 </html>

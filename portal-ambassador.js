@@ -13,6 +13,11 @@ const DEMO_STUDENTS = [
 requireAuth('ambassador', async (user) => {
   ambassadorId = user.id;
   await loadStudents();
+  window.FGMyPlan?.mount({
+    role: 'ambassador', user,
+    homeAnchor: document.getElementById('homeKpis'),
+    section: document.getElementById('sec-plan'),
+  });
   onSectionLoad('documents', populateDocSelect);
 });
 

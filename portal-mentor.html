@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/portal.css" />
+  <link rel="stylesheet" href="/my-plan.css" />
 </head>
 <body>
 <button class="pnav-mobile-toggle" type="button" aria-label="Open menu" onclick="openMobileNav()">☰</button>
@@ -29,8 +30,10 @@
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
     <a href="#home" class="pnav-link active" data-section="home"     data-label="Dashboard"      onclick="showSection('home',this)">Dashboard</a>
+    <a href="#plan" class="pnav-link"        data-section="plan"     data-label="My Plan"        onclick="showSection('plan',this)">My Plan</a>
     <a href="#students" class="pnav-link"        data-section="students" data-label="My Students"    onclick="showSection('students',this)">My Students</a>
     <a href="#sessions" class="pnav-link"        data-section="sessions" data-label="Session Log"    onclick="showSection('sessions',this)">Session Log</a>
+    <a href="#resources" class="pnav-link"   data-section="resources" data-label="Resources"     onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-section">Required</div>
     <a href="#policy" class="pnav-link"        data-section="policy"   data-label="Conduct Policy" onclick="showSection('policy',this)">Conduct Policy</a>
     <div class="pnav-divider"></div>
@@ -97,6 +100,9 @@
     </div>
 
     <!-- MY STUDENTS -->
+    <!-- ── MY PLAN: drawn by my-plan.js ── -->
+    <div class="portal-section" id="sec-plan"></div>
+
     <div class="portal-section" id="sec-students">
       <div class="section-heading">
         <h2>My Students</h2>
@@ -140,6 +146,13 @@
     </div>
 
     <!-- CONDUCT POLICY -->
+    <div class="portal-section" id="sec-resources">
+      <div class="card">
+        <div class="card-header"><h3>Mentor Resources</h3></div>
+        <div class="card-body"><p class="text-sm text-muted" style="margin:0 0 14px;">Guides for running check-ins, and the student sheets that are most useful to look at together.</p><div class="mp-res-list" id="mentorResList"></div></div>
+      </div>
+    </div>
+
     <div class="portal-section" id="sec-policy">
       <div class="section-heading">
         <h2>Mentor Conduct Policy</h2>
@@ -190,6 +203,9 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="/portal-shared.js"></script>
 <script src="/mentor-thread.js"></script>
+<script src="/resource-catalog.js"></script>
+<script src="/plan-engine.js"></script>
+<script src="/my-plan.js"></script>
 <script src="/portal-mentor.js"></script>
 </body>
 </html>

@@ -6,11 +6,12 @@
    phase:  when in the season it is most useful (see plan-engine.js)
    grades: lowest and highest grade it suits
    tags:   extra matches: field names, project types, needs and goals
-   skip:   never suggest it to a plan with one of these tags */
+   skip:   never suggest it to a plan with one of these tags
+   by:     a different phase for one role, such as { mentor: 'm-final' } */
 (function (root) {
 'use strict';
 const S = '/files/students/', C = '/files/classroom/', T = '/files/teachers/', K = '/files/coordinators/',
-      J = '/files/judges/', A = '/files/ambassadors/', G = '/files/guides/', V = '/files/volunteers/', O = '/files/about/';
+      J = '/files/judges/', A = '/files/ambassadors/', G = '/files/guides/', V = '/files/volunteers/', O = '/files/about/', MN = '/files/mentors/';
 const ALL = [5, 12], MID = [5, 8], HS = [9, 12];
 
 const R = [
@@ -26,8 +27,9 @@ const R = [
   { id:'research-notes',   t:'Research Notes Template',           d:'Organize background notes by question.',                              h:S+'fairgame-research-notes-template.docx', roles:['student'], phase:'research', grades:ALL, tags:[] },
   { id:'citation-guide',   t:'Citation Quick Guide',              d:'How to cite websites, articles and books correctly.',                 h:S+'fairgame-citation-quick-guide.pdf', roles:['student'], phase:'research', grades:ALL, tags:[] },
   { id:'bibliography',     t:'Bibliography Template',             d:'A ready-made reference list to fill in.',                             h:S+'fairgame-bibliography-template.docx', roles:['student'], phase:'writeup', grades:ALL, tags:[] },
-  { id:'research-ref',     t:'Student Research Guide Reference',   d:'The short reference version of the Research Guide.',                  h:G+'fairgame-student-research-guide-reference.pdf', roles:['student','mentor'], phase:'research', grades:ALL, tags:[] },
+  { id:'research-ref',     t:'Student Research Guide Reference',   d:'The short reference version of the Research Guide.',                  h:G+'fairgame-student-research-guide-reference.pdf', roles:['student','mentor'], phase:'research', grades:ALL, tags:[], by:{mentor:'m-guide'} },
   // ── Students: approvals and safety ──
+  { id:'approvals-list',   t:'Approvals and Forms Checklist',      d:'Which approvals your project needs and who signs, before you start.',   h:S+'fairgame-approvals-and-forms-checklist.pdf', roles:['student','mentor'], phase:'approvals', grades:ALL, tags:['chemicals','microbes','humans','animals'], by:{mentor:'m-guide'}, skip:['m-late'] },
   { id:'safety-check',     t:'Safety Check and Risk Assessment',   d:'Spot hazards early and write down how you will stay safe.',           h:S+'fairgame-safety-check-and-risk-assessment.pdf', roles:['student','teacher'], phase:'approvals', grades:ALL, tags:['chemicals','microbes','humans','animals','engineering'] },
   // ── Students: design and planning ──
   { id:'design-planner',   t:'Experimental Design Planner',        d:'Variables, controls, trials and materials on one page.',              h:S+'fairgame-experimental-design-planner.pdf', roles:['student'], phase:'design', grades:ALL, tags:['experiment'] },
@@ -44,7 +46,7 @@ const R = [
   { id:'setbacks',         t:'Setback and Lessons Learned Sheet',  d:'When something fails, write it down. It becomes part of your story.', h:S+'fairgame-setback-and-lessons-learned.pdf', roles:['student'], phase:'experiment', grades:ALL, tags:['engineering','computational'] },
   // ── Students: analysis ──
   { id:'graph-templates',  t:'Graph and Chart Templates',         d:'Spreadsheets that turn your data into clear graphs.',                 h:S+'fairgame-graph-and-chart-templates.xlsx', roles:['student'], phase:'analysis', grades:ALL, tags:['experiment'] },
-  { id:'stats-tree',       t:'Statistics Decision Tree',          d:'Which test fits your data, in plain words.',                           h:S+'fairgame-statistics-decision-tree.pdf', roles:['student','mentor'], phase:'analysis', grades:[8,12], tags:['state','isef','experiment','computational'] },
+  { id:'stats-tree',       t:'Statistics Decision Tree',          d:'Which test fits your data, in plain words.',                           h:S+'fairgame-statistics-decision-tree.pdf', roles:['student','mentor'], phase:'analysis', grades:[8,12], tags:['state','isef','experiment','computational'], by:{mentor:'m-guide'}, skip:['m-early'] },
   { id:'formula-ref',      t:'Spreadsheet Formula Quick Reference',d:'Average, standard deviation and percent change, step by step.',      h:S+'fairgame-spreadsheet-formula-quick-reference.pdf', roles:['student'], phase:'analysis', grades:[6,12], tags:['experiment','computational'] },
   // ── Students: write-up ──
   { id:'abstract',         t:'Abstract Writing Template',         d:'The 250-word summary most fairs ask for.',                            h:S+'fairgame-abstract-writing-template.pdf', roles:['student'], phase:'writeup', grades:[7,12], tags:['state','isef'] },
@@ -59,7 +61,7 @@ const R = [
   { id:'practice-script',  t:'Presentation Practice Script',      d:'A two-minute walk-through you can make your own.',                    h:S+'fairgame-presentation-practice-script.pdf', roles:['student'], phase:'practice', grades:ALL, tags:[] },
   { id:'qa-flashcards',    t:'Anticipated Q&A Flashcards',        d:'The questions judges ask most, with space for your answers.',         h:S+'fairgame-anticipated-qa-flashcards.pdf', roles:['student'], phase:'practice', grades:ALL, tags:['state','isef'] },
   { id:'self-rubric',      t:'Self-Assessment Rubric',            d:'Score your own project the way judges will.',                         h:S+'fairgame-self-assessment-rubric.pdf', roles:['student'], phase:'practice', grades:ALL, tags:[] },
-  { id:'judge-rubric-s',   t:'Judging Rubric',                    d:'The exact criteria judges use at FairGame fairs.',                    h:J+'fairgame-judging-rubric.pdf', roles:['student','judge','mentor','teacher'], phase:'practice', grades:ALL, tags:['state','isef'] },
+  { id:'judge-rubric-s',   t:'Judging Rubric',                    d:'The exact criteria judges use at FairGame fairs.',                    h:J+'fairgame-judging-rubric.pdf', roles:['student','judge','mentor','teacher'], phase:'practice', grades:ALL, tags:['state','isef'], by:{mentor:'m-final'} },
   { id:'judge-questions-s',t:'Sample Judge Questions',            d:'Real questions judges have asked students.',                          h:J+'fairgame-judge-sample-questions.pdf', roles:['student','judge'], phase:'practice', grades:ALL, tags:[] },
 
   // ── Teachers ──
@@ -120,12 +122,13 @@ const R = [
   // ── Judges ──
   { id:'judge-welcome',    t:'Judge Welcome Guide',               d:'What judging at a FairGame fair looks like.',                         h:J+'fairgame-judge-welcome-guide.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:['first-time'] },
   { id:'judge-faq',        t:'Judge FAQ',                         d:'Answers to the questions new judges ask most.',                        h:J+'fairgame-judge-faq.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:['first-time'] },
-  { id:'judge-conduct',    t:'Judge Code of Conduct',             d:'How to give every student a fair, kind review.',                       h:J+'fairgame-judge-code-of-conduct.pdf', roles:['judge','mentor'], phase:'j-prepare', grades:ALL, tags:[] },
+  { id:'judge-conduct',    t:'Judge Code of Conduct',             d:'How to give every student a fair, kind review.',                       h:J+'fairgame-judge-code-of-conduct.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:[] },
   { id:'judge-rubric',     t:'Judging Rubric',                    d:'The criteria and point scale.',                                        h:J+'fairgame-judging-rubric.pdf', roles:['judge'], phase:'j-calibrate', grades:ALL, tags:[] },
   { id:'judge-cards',      t:'Judging Cards',                     d:'One card per project to score on the day.',                            h:J+'fairgame-judging-cards.pdf', roles:['judge'], phase:'j-day', grades:ALL, tags:['in-person'] },
   { id:'score-vert',       t:'2026 Score Cards, Vertical',         d:'The official 2026 score card, portrait layout.',                       h:J+'2026-Judging-Score-Cards-Vertical-layout.pdf', roles:['judge','student'], phase:'j-day', grades:ALL, tags:['in-person'] },
   { id:'score-horiz',      t:'2026 Score Cards, Horizontal',       d:'The same score card in landscape.',                                    h:J+'2026-Judging-Score-Cards-Horizontal-layout.pdf', roles:['judge'], phase:'j-day', grades:ALL, tags:['in-person'] },
-  { id:'judge-questions',  t:'Sample Judge Questions',            d:'Open questions that help nervous students show what they know.',       h:J+'fairgame-judge-sample-questions.pdf', roles:['judge','mentor'], phase:'j-calibrate', grades:ALL, tags:['first-time'] },
+  { id:'practice-score',   t:'Practice Scoring Sample',           d:'Score one sample grade 7 project, then compare with worked scores.',    h:J+'fairgame-practice-scoring-sample.pdf', roles:['judge'], phase:'j-calibrate', grades:ALL, tags:['first-time'] },
+  { id:'judge-questions',  t:'Sample Judge Questions',            d:'Open questions that help nervous students show what they know.',       h:J+'fairgame-judge-sample-questions.pdf', roles:['judge','mentor'], phase:'j-calibrate', grades:ALL, tags:['first-time'], by:{mentor:'m-final'} },
 
   // ── Ambassadors ──
   { id:'amb-one-pager',    t:'Student Ambassador Program One-Pager',d:'What ambassadors do, for you and your principal.',                     h:A+'fairgame-student-ambassador-program-one-pager.pptx', roles:['ambassador'], phase:'a-launch', grades:HS, tags:[] },
@@ -137,6 +140,9 @@ const R = [
   { id:'amb-linkedin',     t:'LinkedIn Starter Kit',              d:'Set up a profile that shows your research.',                          h:A+'fairgame-linkedin-starter-kit.docx', roles:['ambassador'], phase:'a-connect', grades:HS, tags:[] },
   { id:'amb-mentor-thanks',t:'Mentor Thank-You Templates',         d:'Thank mentors and judges after the fair.',                             h:A+'fairgame-mentor-thank-you-templates.docx', roles:['ambassador','student'], phase:'a-after', grades:HS, tags:['mentor'] },
   { id:'amb-college',      t:'College Admissions Story Guide',     d:'Turn your science fair work into an application story.',               h:A+'fairgame-college-admissions-story-guide.docx', roles:['ambassador','student'], phase:'a-after', grades:[10,12], tags:['state','isef'] },
+  // ── Mentors ──
+  { id:'mentor-guide',     t:'Mentor Guide',                      d:'What a mentor does, how to run a check-in, and what to ask at each stage.', h:MN+'fairgame-mentor-guide.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:['new-mentor'] },
+  { id:'mentor-planner',   t:'Mentor Session Planner',            d:'A first-session agenda, a check-in log and a before-the-fair list.',    h:MN+'fairgame-mentor-session-planner.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:[] },
 ];
 
 const api = { list: R, byId: Object.fromEntries(R.map(r => [r.id, r])) };

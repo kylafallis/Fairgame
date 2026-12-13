@@ -20,6 +20,9 @@ const EMPTY_JOKES = [
   "No requests yet. The control group has no data. Science is patient.",
 ];
 
+// Next accepted fair date, read by My Plan (declared before requireAuth for preview mode).
+let judgeNextFair = null;
+
 requireAuth('judge', async (user) => {
   const locEl = document.getElementById('pLocation');
   if (locEl && window.FG_GEO) profileLocation = FG_GEO.mountPicker(locEl, { prefix: 'p' });
@@ -34,6 +37,13 @@ requireAuth('judge', async (user) => {
   }
   await loadRequests();
   loadConfirmed();
+  // My Plan: the next accepted fair fills in the date question.
+  window.FGMyPlan?.mount({
+    role: 'judge', user,
+    extraAnswers: () => judgeNextFair ? { fairDate: judgeNextFair } : {},
+    homeAnchor: document.querySelector('#sec-home .kpi-row'),
+    section: document.getElementById('sec-plan'),
+  });
   onSectionLoad('confirmed', loadConfirmed);
 });
 
@@ -370,6 +380,8 @@ function isPast(d) {
 }
 
 function renderConfirmed(reqs) {
+  const next = (reqs || []).map(r => String(r.fair_date || '').slice(0, 10)).filter(d => d && !isPast(d)).sort()[0] || null;
+  if (next !== judgeNextFair) { judgeNextFair = next; window.FGMyPlan?.refresh(); }
   setConfirmedTotals(reqs.length);
   document.getElementById('confirmedTbody').innerHTML = reqs.map(r => `<tr>
     <td class="col-name">${_esc(r.school)}</td>

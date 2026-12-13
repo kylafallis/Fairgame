@@ -24,6 +24,12 @@ requireAuth('mentor', async (user) => {
   if (mount) mount.innerHTML = mtThreadPanelHTML();
 
   await loadMentorHome();
+  window.FGMyPlan?.mount({
+    role: 'mentor', user,
+    homeAnchor: document.querySelector('#sec-home .kpi-row'),
+    section: document.getElementById('sec-plan'),
+  });
+  renderMentorResources();
 
   onSectionLoad('students', loadMentorStudents);
   onSectionLoad('sessions', loadSessionSection);
@@ -165,3 +171,18 @@ async function signPolicy() {
   await loadPolicyState();
 }
 window.signPolicy = signPolicy;
+
+/* ── Resources ─────────────────────────────────────────────────
+   Drawn from the shared catalog so new mentor files show up here
+   without editing this page. */
+function renderMentorResources() {
+  const box = document.getElementById('mentorResList');
+  if (!box || !window.FG_RESOURCES) return;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mine = FG_RESOURCES.list.filter(r => r.roles.includes('mentor'));
+  // Mentor guides first, then the student sheets.
+  mine.sort((a, b) => (b.roles[0] === 'mentor') - (a.roles[0] === 'mentor'));
+  box.innerHTML = mine.map(r =>
+    '<a class="mp-res" href="' + esc(r.h) + '" target="_blank" rel="noopener"><span class="mp-res-kind">' + esc(r.h.split('.').pop().toUpperCase()) +
+    '</span><span class="mp-res-t">' + esc(r.t) + '</span><span class="mp-res-d">' + esc(r.d) + '</span></a>').join('');
+}

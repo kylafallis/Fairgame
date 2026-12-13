@@ -60,12 +60,12 @@ const REASONS = {
   isef: 'you are aiming for the top competitions', 'first-fair': 'this is your first fair', 'short-time': 'your timeline is short',
   mentor: 'you have or want a mentor', biology: 'your field is a life science', 'team-only': 'you are working as a team',
   'need-approval': 'you still need approval', 'need-funding': 'funding is still open', 'need-sponsors': 'you want local sponsors',
-  'need-judges': 'you still need judges', 'need-team': 'you are short on helpers', 'need-parents': 'you want more family support',
+  'need-judges': 'you still need judges', 'new-mentor': 'this is your first time mentoring', 'need-team': 'you are short on helpers', 'need-parents': 'you want more family support',
   'need-students': 'you are recruiting students', 'need-supplies': 'you need supplies', 'need-volunteers': 'you need volunteers',
   'start-fair': 'you are starting a fair from scratch', 'first-time': 'this is your first time judging', 'in-person': 'you are judging in person'
 };
 function pick(role, phase, grade, tags, n, used) {
-  const scored = CAT.list.filter(r => r.roles.includes(role) && r.phase === phase && !used.has(r.id)
+  const scored = CAT.list.filter(r => r.roles.includes(role) && ((r.by && r.by[role]) || r.phase) === phase && !used.has(r.id)
       && !(r.skip || []).some(t => tags.has(t)) && !(r.tags.includes('team-only') && !tags.has('team'))
       && (grade == null || (Array.isArray(grade) ? r.grades[0] <= grade[1] && r.grades[1] >= grade[0] : grade >= r.grades[0] && grade <= r.grades[1])))
     .map(r => {
@@ -296,11 +296,44 @@ function ambassador(a, today) {
     milestones: [{ date: fair, label: fairKnown ? 'Fair day' : 'Fair day (estimated, add your date)' }] }, today);
 }
 
+// ── Mentors ───────────────────────────────────────────────────
+// A mentor's season follows their student's: get started, guide the
+// project through the stages that are left, then get ready for judging.
+const MENTOR_STAGE = {
+  start: { label: 'Help them choose a question', tasks: ['Ask what they already wonder about and what they could measure', 'Help them narrow it to one question they can test', 'Ask whether the project needs approval before they start'] },
+  research: { label: 'Guide the research and design', tasks: ['Ask which source surprised them and how they know it is reliable', 'Check the design: one change, a control and enough trials', 'Make sure approvals are signed before any data is collected'] },
+  experiment: { label: 'Support the experiment', tasks: ['Ask what happened that they did not expect', 'Check that the notebook is written the day things happen', 'Help them plan the first graph'] },
+  writeup: { label: 'Help with analysis and the board', tasks: ['Ask what the graph shows in one sentence', 'Watch for claims that go further than the data', 'Check that the board shows the question, method, data and conclusion'] },
+};
+function mentor(a, today) {
+  const fairKnown = valid(a.fairDate) && a.fairDate > today;
+  const fair = fairKnown ? a.fairDate : add(today, 70);
+  const first = a.firstTime !== 'no';
+  const stage = MENTOR_STAGE[a.stage] ? a.stage : 'research';
+  const tags = new Set([first ? 'new-mentor' : 'returning', stage, stage === 'start' || stage === 'research' ? 'm-early' : 'm-late']);
+  const st = MENTOR_STAGE[stage];
+  const P = [
+    { key: 'm-start', label: 'Get started', effort: 1, min: 5, tasks: [first ? 'Read the Mentor Guide' : 'Skim the Mentor Guide for anything new', 'Sign the Conduct Policy in your portal', 'Hold a first check-in with the agenda in the Session Planner', 'Agree on how often you will check in'] },
+    { key: 'm-guide', label: st.label, effort: 6, min: 14, tasks: ['Check in every two weeks: what changed, what is stuck, one next step', ...st.tasks, 'Log each check-in in your Session Log'] },
+    { key: 'm-final', label: 'Get ready for judging', effort: 2, min: 7, tasks: ['Ask them to explain the project in two minutes', 'Ask three judge-style questions', 'Remind them to bring their notebook and signed forms'] },
+    { key: 'm-after', label: 'After the fair', effort: 1, min: 7, tasks: ['Ask what they learned and what they would do next', 'Send a short note of thanks', 'Log your final session'] },
+  ];
+  spread(P.slice(0, 3), today, fair > today ? fair : add(today, 21));
+  P[3].start = fair; P[3].end = add(fair, 14);
+  const used = new Set();
+  P.forEach(p => { p.resources = pick('mentor', p.key, null, tags, 3, used); });
+  const weeks = Math.max(0, Math.round(diff(today, fair) / 7));
+  return finish({ role: 'mentor', summary: [first ? 'First time mentoring' : 'Returning mentor', fairKnown ? weeks + ' weeks to the fair' : 'fair date not set'].join(' · '),
+    load: 'comfortable', loadNote: 'About 1 to 2 hours a month is enough. Short, regular check-ins help more than long ones.',
+    fairKnown, fair, phases: P, milestones: [{ date: fair, label: fairKnown ? 'Your student’s fair' : 'Fair day (estimated, add the date)' }] }, today);
+}
+
 function build(role, answers, today) {
   today = valid(today) ? today : todayStr();
   answers = answers || {};
   if (role === 'teacher') return teacher(answers, today);
-  if (role === 'judge' || role === 'mentor') return judge(answers, today);
+  if (role === 'judge') return judge(answers, today);
+  if (role === 'mentor') return mentor(answers, today);
   if (role === 'ambassador') return ambassador(answers, today);
   return student(answers, today);
 }
