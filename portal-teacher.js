@@ -33,6 +33,7 @@ requireAuth('teacher', async (user) => {
     role: 'teacher', user, sectionId: 'timeline',
     extraAnswers: () => Object.assign({}, window.fgTeacherAnswers || {}, currentFair?.fair_date ? { fair_date: currentFair.fair_date } : {}),
     homeAnchor: document.getElementById('teacherKpis'),
+    autoTicks: () => window.FGClass?.stats().flagged ? { 'checkins:2': 'Flagged in Class Progress' } : {},
     section: document.getElementById('sec-timeline'),
     notice: () => window.fgTeacherAnswers && Object.keys(window.fgTeacherAnswers).length > 3 ? null
       : { text: 'Finish your school setup and the plan adds approval, funding, recruiting and judge steps where you need them.', label: 'Finish school setup', act: () => window.openTeacherOnboarding?.() },
@@ -59,6 +60,14 @@ requireAuth('teacher', async (user) => {
     school: () => document.getElementById('fSchool')?.value.trim() || '',
     students: async () => { if (!teacherStudents.length && sb) await loadTeacherStudents(); return teacherStudents; },
   });
+  // Class Progress: the student list plus the fair date sets each checkpoint's due date.
+  window.FGClass?.mount({
+    user, section: document.getElementById('sec-progress'),
+    school: () => document.getElementById('fSchool')?.value.trim() || '',
+    fairDate: () => currentFair?.fair_date || '',
+    students: async () => { if (!teacherStudents.length && sb) await loadTeacherStudents(); return teacherStudents; },
+  });
+  onSectionLoad('progress', () => window.FGClass?.refresh());
   window.fgTeacherReadyUser = user;
   window.dispatchEvent(new CustomEvent('fg:teacher-ready', { detail: { user } }));
 });
