@@ -146,7 +146,7 @@
       </div>
       <div class="card">
         <div class="card-body sp-toolbar">
-          <input type="search" id="fairSearch" placeholder="Search fairs or counties…" oninput="renderFairs()"/>
+          <input type="search" id="fairSearch" aria-label="Search fairs" placeholder="Search fairs or counties…" oninput="renderFairs()"/>
           <select id="fairStatus" onchange="renderFairs()" aria-label="Status"><option value="">Any status</option><option value="todo">Needs checking</option><option value="verified">Verified</option></select>
           <select id="fairRegion" onchange="renderFairs()" aria-label="Region"><option value="">All regions</option></select>
         </div>
@@ -164,7 +164,7 @@
       <div class="section-heading"><h2>Judges</h2><p>Volunteer judges who live here. Contact details stay with the FairGame team; to reach a judge, ask us and we will pass your message on.</p></div>
       <div class="card">
         <div class="card-body sp-toolbar">
-          <input type="search" id="judgeSearch" placeholder="Search name, organization, city, county…" oninput="renderJudges()"/>
+          <input type="search" id="judgeSearch" aria-label="Search judges" placeholder="Search name, organization, city, county…" oninput="renderJudges()"/>
           <select id="judgeRegion" onchange="renderJudges()" aria-label="Region"><option value="">All regions</option></select>
           <select id="judgeStatus" onchange="renderJudges()" aria-label="Status">
             <option value="">Any status</option><option value="active">Active</option>
@@ -208,7 +208,7 @@
             <div class="sp-tags" id="regionChips"><span class="text-sm text-muted">None yet. Click counties on the map.</span></div>
             <details class="mt-8">
               <summary class="text-sm" style="cursor:pointer;color:var(--g700,#2d5f2f);">Pick from a list instead</summary>
-              <input type="search" id="countyFilter" placeholder="Filter counties…" oninput="filterCounties()" style="margin:8px 0 6px;"/>
+              <input type="search" id="countyFilter" aria-label="Filter counties" placeholder="Filter counties…" oninput="filterCounties()" style="margin:8px 0 6px;"/>
               <div class="sp-county-grid" id="countyGrid"></div>
             </details>
           </div>

@@ -91,7 +91,7 @@
       <div class="card">
         <div class="card-header">
           <h3 id="studentCountLabel">Students</h3>
-          <input type="text" id="studentSearch" placeholder="Search by name or project…" style="max-width:220px;padding:7px 11px;font-size:.82rem;" oninput="filterStudents(this.value)"/>
+          <input type="text" id="studentSearch" aria-label="Search students" placeholder="Search by name or project…" style="max-width:220px;padding:7px 11px;font-size:.82rem;" oninput="filterStudents(this.value)"/>
         </div>
         <div class="card-body-flush" style="overflow-x:auto;">
           <table class="data-table" id="studentTable">
@@ -114,7 +114,7 @@
       <div class="card" style="margin-bottom:16px;">
         <div class="card-header"><h3>Select Student</h3></div>
         <div class="card-body">
-          <select id="docStudentSelect" onchange="loadStudentDocs(this.value)" style="max-width:320px;">
+          <select id="docStudentSelect" aria-label="Student" onchange="loadStudentDocs(this.value)" style="max-width:320px;">
             <option value="">– Choose a student –</option>
           </select>
         </div>

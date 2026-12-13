@@ -172,7 +172,7 @@
         </div>
         <div class="card-body" style="display:flex;flex-direction:column;gap:10px;padding-bottom:12px;">
           <div class="jn-toolbar">
-            <input type="search" id="jnSearch" placeholder="Search name, email, organization, city, ZIP…" oninput="setJudgeFilter()"/>
+            <input type="search" id="jnSearch" aria-label="Search judges" placeholder="Search name, email, organization, city, ZIP…" oninput="setJudgeFilter()"/>
             <select id="jnState" onchange="setJudgeFilter()" aria-label="State"><option value="">All states</option></select>
             <select id="jnField" onchange="setJudgeFilter()" aria-label="Expertise">
               <option value="">All fields</option>
@@ -249,7 +249,7 @@
               <div id="jmLocation"></div>
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="text-sm">Within</span>
-                <select id="jmRadiusMi" style="width:auto;" onchange="jmLastSearch && searchNearPoint(jmLastSearch.pt, jmLastSearch.label)">
+                <select id="jmRadiusMi" aria-label="Distance in miles" style="width:auto;" onchange="jmLastSearch && searchNearPoint(jmLastSearch.pt, jmLastSearch.label)">
                   <option>25</option><option>50</option><option selected>100</option><option>150</option><option>250</option>
                 </select>
                 <span class="text-sm">miles</span>
@@ -283,9 +283,9 @@
 
       <div class="card">
         <div class="card-body" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <input type="text" id="convoSearch" placeholder="Search by student, mentor, or school…"
+          <input type="text" id="convoSearch" aria-label="Search pairs" placeholder="Search by student, mentor, or school…"
                  style="flex:1;min-width:200px;" oninput="renderConvos()"/>
-          <select id="convoFilter" onchange="renderConvos()" style="min-width:170px;">
+          <select id="convoFilter" aria-label="Show pairs" onchange="renderConvos()" style="min-width:170px;">
             <option value="all">All pairs</option>
             <option value="flagged">Flagged only</option>
             <option value="active">Open channels</option>

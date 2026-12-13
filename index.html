@@ -197,7 +197,7 @@
           <div style="margin-top:20px;">
             <p class="email-caption">Get monthly science fair tips and resources:</p>
             <div class="email-row">
-              <input type="email" id="subEmail" placeholder="your@email.com" />
+              <input type="email" id="subEmail" aria-label="Email address for monthly tips" placeholder="your@email.com" />
               <button onclick="doSubscribe()">Subscribe</button>
             </div>
             <div id="subMsg"></div>
@@ -334,9 +334,9 @@
         <h4 style="margin-bottom:4px;font-size:1rem;">Share your thoughts</h4>
         <p style="font-size:0.84rem;color:var(--gray-500);margin-bottom:16px;">Have a recommendation or feedback on the curriculum? We'd love to hear from educators, experts, and parents.</p>
         <div style="display:flex;flex-direction:column;gap:10px;">
-          <input type="text" id="currName" placeholder="Your name" style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;" />
-          <input type="email" id="currEmail" placeholder="your@email.com" style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;" />
-          <textarea id="currMsg" rows="3" placeholder="Your recommendation or thoughts on the curriculum..." style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;resize:vertical;"></textarea>
+          <input type="text" id="currName" aria-label="Your name" placeholder="Your name" style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;" />
+          <input type="email" id="currEmail" aria-label="Your email" placeholder="your@email.com" style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;" />
+          <textarea id="currMsg" aria-label="Your recommendation or thoughts" rows="3" placeholder="Your recommendation or thoughts on the curriculum..." style="padding:9px 12px;border:var(--border);font-family:var(--ff-sans);font-size:0.84rem;border-radius:3px;width:100%;resize:vertical;"></textarea>
           <button class="btn btn-primary" onclick="submitCurriculumFeedback()" style="align-self:flex-start;">Submit Feedback →</button>
           <div id="currMsg-status" style="font-size:0.8rem;"></div>
         </div>

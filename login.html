@@ -51,7 +51,7 @@
           <a href="#" class="forgot-link" onclick="showForgot(event)">Forgot password?</a>
         </label>
         <div class="pw-wrap">
-          <input type="password" id="loginPw" placeholder="••••••••" autocomplete="current-password"/>
+          <input type="password" id="loginPw" aria-label="Password" placeholder="••••••••" autocomplete="current-password"/>
           <button class="pw-toggle" onclick="togglePw('loginPw',this)" type="button">Show</button>
         </div>
       </div>
@@ -118,7 +118,7 @@
     <div class="auth-panel" id="panel-newpw">
       <p class="login-sub" style="margin-bottom:18px;">Choose a new password for <strong id="newPwEmail"></strong>.</p>
       <div class="form-group">
-        <label class="form-label">New password (min 8 characters)</label>
+        <label for="resetPw" class="form-label">New password (min 8 characters)</label>
         <div class="pw-wrap">
           <input type="password" id="resetPw" placeholder="Create a password" autocomplete="new-password"/>
           <button class="pw-toggle" onclick="togglePw('resetPw',this)" type="button">Show</button>
@@ -208,7 +208,7 @@
           <span class="form-hint">The district or school site that lists your school - we use it to confirm you teach there before approving the account.</span>
         </div>
         <div class="form-group">
-          <label class="form-label">Password (min 8 characters)</label>
+          <label for="signupPw" class="form-label">Password (min 8 characters)</label>
           <div class="pw-wrap">
             <input type="password" id="signupPw" placeholder="Create a password" autocomplete="new-password"/>
             <button class="pw-toggle" onclick="togglePw('signupPw',this)" type="button">Show</button>
@@ -227,7 +227,7 @@
             <p>
               <strong>Parental consent required.</strong> Because you are under 13, we need a parent or guardian to authorize your account. Please enter their email - your account will not be active until they approve.
             </p>
-            <input type="email" id="guardianEmail" placeholder="Parent / Guardian email address" autocomplete="off"/>
+            <input type="email" id="guardianEmail" aria-label="Parent or guardian email address" placeholder="Parent / Guardian email address" autocomplete="off"/>
           </div>
         </div>
 
