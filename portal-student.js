@@ -66,6 +66,10 @@ requireAuth('student', async (user) => {
     },
   });
   window.FGDataLog?.mount({ user, section: document.getElementById('sec-datalog') });
+  // Approvals: the questions start from the plan's answers.
+  const planAnswers = () => { try { return JSON.parse(localStorage.getItem('fg_plan_student_' + (user?.id || 'demo')) || '{}'); } catch (_) { return {}; } };
+  window.FGApprovals?.mount({ user, section: document.getElementById('sec-approvals'), plan: planAnswers,
+    name: () => projectData?.title && projectData.title !== 'Demo Project' ? projectData.title : '' });
   window.FGMyPlan?.mount({
     role: 'student', user,
     autoTicks: () => {
@@ -76,6 +80,12 @@ requireAuth('student', async (user) => {
       if (src && src.noted >= src.goal) t['research:0'] = src.noted + ' sources with notes in Sources';
       if (src && src.cited >= 1) t['research:2'] = 'Your reference list is started in Sources';
       if (window.FGDataLog?.stats().graphed) t['analysis:0'] = 'Averaged and graphed in the Data Log';
+      // Every approval step except the last ("keep a copy") is done once the before-you-start papers are signed.
+      const ap = window.FGApprovals?.stats();
+      if (ap && ap.ready && window.FGPlan) {
+        const ph = (FGPlan.build('student', planAnswers(), FGPlan.fmt(new Date())).phases || []).find(p => p.key === 'approvals');
+        if (ph) ph.tasks.slice(0, -1).forEach((_, i) => { t['approvals:' + i] = 'Signed, in Approvals'; });
+      }
       const b = window.FGBoard?.stats();
       if (b && b.filled >= 6) t['display:0'] = 'Laid out in the Board Planner';
       if (b && b.filled === b.of && !b.over) t['display:1'] = 'Every part fits the word limit in the Board Planner';

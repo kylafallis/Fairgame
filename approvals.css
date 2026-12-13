@@ -1,0 +1,83 @@
+/* FairGame student Approvals (approvals.js). Uses the portal colors and type. */
+.ap-lead { margin: 0 0 16px; }
+.ap-lead-in { padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.ap-lead-p { margin: 0; font-family: var(--ff-serif); font-size: 1.12rem; color: var(--g900); line-height: 1.45; max-width: 54ch; font-variant-numeric: lining-nums; }
+.ap-lead.is-ready { border-left: 4px solid var(--g600); }
+.ap-bar { display: flex; flex-wrap: wrap; gap: 6px; max-width: 300px; }
+.ap-bar i { width: 22px; height: 22px; border: 1.5px solid var(--g400); background: var(--white); }
+.ap-bar i.is-later { border-style: dashed; }
+.ap-bar i.is-asked { background: var(--g100); }
+.ap-bar i.is-signed { background: var(--g700); border-color: var(--g700); }
+
+.ap-stop { margin: 0 0 16px; padding: 14px 18px; background: #fff7e8; border-left: 4px solid var(--amber); color: #6d3c03; font-size: .9rem; line-height: 1.55; }
+.ap-stop strong { color: #6d3c03; }
+
+.ap-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+@media (max-width: 1050px) { .ap-grid { grid-template-columns: minmax(0, 1fr); } }
+.ap-grid > .card { margin: 0; }
+.ap-pad { padding: 4px 20px 18px; }
+
+.ap-q { list-style: none; margin: 4px 0 0; padding: 0; }
+.ap-q li { border-top: var(--border); }
+.ap-q li:first-child { border-top: 0; }
+.ap-q label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+.ap-q input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--g700); }
+.ap-q b { display: block; font-size: .9rem; color: var(--g900); font-weight: 600; }
+.ap-q small { display: block; font-size: .8rem; color: var(--gray-500); line-height: 1.45; margin-top: 2px; }
+
+.ap-isef { margin: 14px 0 0; padding: 14px 0 0; border-top: var(--border-med); font-size: .86rem; color: var(--g900); }
+.ap-isef > span { display: block; font-weight: 600; margin-bottom: 8px; }
+.ap-isef small { display: block; font-size: .78rem; color: var(--gray-500); line-height: 1.5; margin-top: 8px; }
+.ap-seg { display: inline-flex; border: var(--border-med); }
+.ap-seg button { font: inherit; font-size: .82rem; padding: 7px 12px; min-height: 36px; border: 0; border-left: var(--border); background: var(--white); color: var(--gray-700); cursor: pointer; white-space: nowrap; }
+.ap-seg button:first-child { border-left: 0; }
+.ap-seg button[aria-checked="true"] { background: var(--g700); color: var(--white); font-weight: 600; }
+.ap-seg button:focus-visible { outline: 2px solid var(--g500); outline-offset: 1px; position: relative; }
+.ap-started { display: flex; gap: 10px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: var(--border); font-size: .86rem; color: var(--gray-700); cursor: pointer; }
+.ap-started input { width: 18px; height: 18px; accent-color: var(--amber); }
+
+.ap-count { font-size: .8rem; color: var(--gray-500); font-variant-numeric: lining-nums; }
+.ap-items { list-style: none; margin: 0; padding: 0; counter-reset: ap; }
+.ap-item { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: var(--border); counter-increment: ap; }
+.ap-item:first-child { border-top: 0; }
+.ap-item-t { min-width: 0; position: relative; padding-left: 30px; }
+.ap-item-t::before { content: counter(ap); position: absolute; left: 0; top: 0; width: 20px; height: 20px; border: 1.5px solid var(--g400); font-size: .7rem; font-weight: 600; color: var(--g700); display: flex; align-items: center; justify-content: center; font-variant-numeric: lining-nums; }
+.ap-item.is-asked .ap-item-t::before { background: var(--g100); }
+.ap-item.is-signed .ap-item-t::before { background: var(--g700); border-color: var(--g700); color: var(--white); }
+.ap-name { font-size: .94rem; font-weight: 600; color: var(--g900); line-height: 1.35; }
+.ap-form { font-size: .7rem; font-weight: 600; letter-spacing: .04em; color: var(--g700); border: 1px solid var(--g400); padding: 1px 6px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; font-variant-numeric: lining-nums; }
+.ap-who { font-size: .82rem; color: var(--gray-500); line-height: 1.45; margin-top: 2px; }
+.ap-when { font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gray-500); margin-top: 4px; }
+.ap-when.is-first { color: #8a4b03; }
+.ap-item.is-signed .ap-when.is-first { color: var(--g700); }
+.ap-st { flex: none; }
+@media (max-width: 640px) {
+  .ap-item { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; }
+  .ap-st { display: flex; margin-left: 30px; }
+  .ap-st button { flex: 1; }
+}
+.ap-foot { padding-top: 14px; border-top: var(--border-med); }
+.ap-foot p { font-size: .82rem; color: var(--gray-500); line-height: 1.55; margin: 0; }
+.ap-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px !important; }
+.ap-links a { color: var(--g700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Printed list: the box sits on <body> while printing */
+#apPrintBox { display: none; }
+@media print {
+  body.ap-printing { background: #fff !important; }
+  body.ap-printing > *:not(#apPrintBox) { display: none !important; }
+  body.ap-printing #apPrintBox { display: block; font-family: var(--ff-sans); color: #1c3a1c; }
+  #apPrintBox h1 { font-family: var(--ff-serif); font-size: 22pt; margin: 0 0 4pt; }
+  #apPrintBox p { font-size: 9pt; color: #555; margin: 0 0 12pt; }
+  body.ap-printing #apPrintBox { max-width: 178mm; }
+  #apPrintBox table { width: 100%; border-collapse: collapse; font-size: 9.5pt; table-layout: fixed; }
+  #apPrintBox th:nth-child(1) { width: 27%; } #apPrintBox th:nth-child(2) { width: 35%; } #apPrintBox th:nth-child(3) { width: 14%; } #apPrintBox th:nth-child(4) { width: 10%; } #apPrintBox th:nth-child(5) { width: 14%; }
+  #apPrintBox th, #apPrintBox td { border: 1px solid #c9d6c9; padding: 6pt 7pt; text-align: left; vertical-align: top; }
+  #apPrintBox th { background: #f1faf2; font-size: 8pt; }
+  #apPrintBox .ap-pnote { margin-top: 12pt; }
+  @page { size: portrait; margin: 16mm; }
+}
+
+/* Paper status: To do stays quiet, Asked is light, Signed is solid */
+.ap-st button[data-s="todo"][aria-checked="true"] { background: var(--gray-100, #f3f4f2); color: var(--g900); }
+.ap-st button[data-s="asked"][aria-checked="true"] { background: var(--g100); color: var(--g900); }
