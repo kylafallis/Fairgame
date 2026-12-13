@@ -270,12 +270,13 @@
     .hero {
       padding-top: 0;           /* nav is now transparent so content goes full height */
       background: var(--green-900);
-      background-image: url('images/science-fair-hero.jpg');
+      background-image: url('images/science-fair-hero-2400.jpg');
       background-size: cover;
       background-position: center 30%;
       position: relative;
       overflow: visible;
     }
+    @media (max-width: 800px) { .hero { background-image: url('images/science-fair-hero-1200.jpg'); } }
     /* Dark green overlay so text stays readable */
     .hero::before {
       content: '';
