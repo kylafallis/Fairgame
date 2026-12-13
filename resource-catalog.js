@@ -126,6 +126,7 @@ const R = [
   { id:'judge-welcome',    t:'Judge Welcome Guide',               d:'What judging at a FairGame fair looks like.',                         h:J+'fairgame-judge-welcome-guide.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:['first-time'] },
   { id:'judge-faq',        t:'Judge FAQ',                         d:'Answers to the questions new judges ask most.',                        h:J+'fairgame-judge-faq.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:['first-time'] },
   { id:'judge-conduct',    t:'Judge Code of Conduct',             d:'How to give every student a fair, kind review.',                       h:J+'fairgame-judge-code-of-conduct.pdf', roles:['judge'], phase:'j-prepare', grades:ALL, tags:[] },
+  { id:'judge-online',     t:'Judging Online',                    d:'Set up, timing and what to do when a video call drops.',               h:J+'fairgame-judging-online.pdf', roles:['judge'], phase:'j-day', grades:ALL, tags:['virtual'], skip:['in-person'] },
   { id:'feedback-bank',    t:'Feedback Phrase Bank',              d:'One strength and one next step for each criterion, and words to leave out.', h:J+'fairgame-feedback-phrase-bank.pdf', roles:['judge','mentor'], phase:'j-day', grades:ALL, tags:['first-time','in-person'], by:{mentor:'m-final'} },
   { id:'judge-cards',      t:'Judging Cards',                     d:'One card per project to score on the day.',                            h:J+'fairgame-judging-cards.pdf', roles:['judge'], phase:'j-day', grades:ALL, tags:['in-person'] },
   { id:'score-vert',       t:'2026 Score Cards, Vertical',         d:'The official 2026 score card, portrait layout.',                       h:J+'2026-Judging-Score-Cards-Vertical-layout.pdf', roles:['judge','student'], phase:'j-day', grades:ALL, tags:['in-person'] },
@@ -148,6 +149,8 @@ const R = [
   { id:'mentor-guide',     t:'Mentor Guide',                      d:'What a mentor does, how to run a check-in, and what to ask at each stage.', h:MN+'fairgame-mentor-guide.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:['new-mentor'] },
   { id:'mentor-planner',   t:'Mentor Session Planner',            d:'A first-session agenda, a check-in log and a before-the-fair list.',    h:MN+'fairgame-mentor-session-planner.pdf', roles:['mentor'], phase:'m-start', grades:ALL, tags:[] },
   { id:'mentor-questions', t:'Questions That Keep the Project Theirs', d:'Questions to ask in place of answers, for each stage of a project.', h:MN+'fairgame-questions-that-keep-it-theirs.pdf', roles:['mentor'], phase:'m-guide', grades:ALL, tags:[] },
+  { id:'mentor-mock',      t:'Mock Judging Session',              d:'Play the judge two weeks out: a timer, three questions and one fix.',  h:MN+'fairgame-mock-judging-session.pdf', roles:['mentor'], phase:'m-final', grades:ALL, tags:[] },
+  { id:'mentor-after',     t:'After the Fair',                    d:'The debrief, a closing note and how to write a useful letter.',         h:MN+'fairgame-mentor-after-the-fair.pdf', roles:['mentor'], phase:'m-after', grades:ALL, tags:[] },
 ];
 
 const api = { list: R, byId: Object.fromEntries(R.map(r => [r.id, r])) };

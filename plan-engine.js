@@ -62,7 +62,7 @@ const REASONS = {
   'need-approval': 'you still need approval', 'need-funding': 'funding is still open', 'need-sponsors': 'you want local sponsors',
   'need-judges': 'you still need judges', 'new-mentor': 'this is your first time mentoring', 'need-team': 'you are short on helpers', 'need-parents': 'you want more family support',
   'need-students': 'you are recruiting students', 'need-supplies': 'you need supplies', 'need-volunteers': 'you need volunteers',
-  'start-fair': 'you are starting a fair from scratch', 'first-time': 'this is your first time judging', 'in-person': 'you are judging in person'
+  'start-fair': 'you are starting a fair from scratch', 'first-time': 'this is your first time judging', 'in-person': 'you are judging in person', virtual: 'you are judging online'
 };
 function pick(role, phase, grade, tags, n, used) {
   const scored = CAT.list.filter(r => r.roles.includes(role) && ((r.by && r.by[role]) || r.phase) === phase && !used.has(r.id)
