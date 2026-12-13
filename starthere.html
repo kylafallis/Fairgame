@@ -309,6 +309,21 @@
     .sh-dates-table tbody tr[hidden] { display: none; }
     .sh-dates-none { padding: 18px 16px; color: var(--gray-500); font-size: 0.88rem; }
     @media (max-width: 768px) { .sh-dates-find { padding: 0 24px 16px; } .sh-dates-find input { width: 100%; } }
+    /* Phones: show the first eight states and a button for the rest, so the list
+       doesn't run for fifty cards. Typing in Find your state searches all of them. */
+    .sh-dates-more { display: none; }
+    @media (max-width: 640px) {
+      .sh-dates-table-wrap.is-collapsed .sh-dates-table tbody tr:nth-child(n+9) { display: none; }
+      .sh-dates-more {
+        display: block; width: 100%; margin: 16px 0 0; padding: 12px 16px;
+        background: var(--white); color: var(--green-700);
+        border: 1.5px solid var(--gray-200); border-radius: 0;
+        font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      }
+      .sh-dates-more:hover { border-color: var(--green-500); background: var(--green-50); }
+      .sh-dates-more:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; }
+      .sh-dates-table-wrap.is-searching .sh-dates-more { display: none; }
+    }
 
     /* Phones: each state becomes a small card, date first, instead of a
        table that scrolls sideways with the date off screen. */
@@ -717,7 +732,7 @@
     <input type="search" id="stateFind" placeholder="Type a state name or code" autocomplete="off" />
     <span class="sh-dates-count" id="stateFindCount" role="status"></span>
   </div>
-  <div class="sh-dates-table-wrap">
+  <div class="sh-dates-table-wrap is-collapsed" id="stateWrap">
     <table class="sh-dates-table">
       <thead>
         <tr>
@@ -781,6 +796,7 @@
         <tr><td class="td-state"><span class="state-badge">WY</span>Wyoming</td><td class="td-org">Wyoming Science Fair</td><td class="td-date">March</td><td>Yes</td><td class="td-link"><a href="https://wyomingacademyofscience.org" target="_blank" rel="noopener">wyomingacademyofscience.org</a></td></tr>
       </tbody>
     </table>
+    <button type="button" class="sh-dates-more" id="stateMore" aria-controls="stateWrap" aria-expanded="false">Show all 50 states</button>
     <p class="sh-dates-none" id="stateFindNone" hidden>No state matches that. Try the two-letter code, such as OH.</p>
   </div>
   <script>
@@ -790,8 +806,20 @@
     var rows = Array.prototype.slice.call(document.querySelectorAll('.sh-dates-table tbody tr'));
     var count = document.getElementById('stateFindCount');
     var none = document.getElementById('stateFindNone');
+    var wrap = document.getElementById('stateWrap');
+    var more = document.getElementById('stateMore');
+    var expanded = false;
+    if (more) more.addEventListener('click', function () {
+      expanded = !expanded;
+      wrap.classList.toggle('is-collapsed', !expanded);
+      more.setAttribute('aria-expanded', expanded);
+      more.textContent = expanded ? 'Show fewer states' : 'Show all 50 states';
+      if (!expanded) wrap.closest('.sh-dates').scrollIntoView({ block: 'start' });
+    });
     input.addEventListener('input', function () {
       var q = input.value.trim().toLowerCase();
+      wrap.classList.toggle('is-searching', !!q);
+      wrap.classList.toggle('is-collapsed', !q && !expanded);
       var shown = 0;
       rows.forEach(function (tr) {
         var cell = tr.querySelector('.td-state');
