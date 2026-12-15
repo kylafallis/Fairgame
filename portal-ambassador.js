@@ -13,11 +13,22 @@ const DEMO_STUDENTS = [
 requireAuth('ambassador', async (user) => {
   ambassadorId = user.id;
   await loadStudents();
+  // Outreach loads first so My Plan can tick the recruiting steps it already shows.
+  const planAnswers = () => { try { return JSON.parse(localStorage.getItem('fg_plan_ambassador_' + (user?.id || 'demo')) || '{}'); } catch (_) { return {}; } };
+  window.FGOutreach?.mount({ user, section: document.getElementById('sec-outreach'), plan: planAnswers });
   window.FGMyPlan?.mount({
     role: 'ambassador', user,
     homeAnchor: document.getElementById('homeKpis'),
     section: document.getElementById('sec-plan'),
+    autoTicks: () => {
+      const o = window.FGOutreach?.stats(), t = {};
+      if (o && o.classes >= 2) t['a-recruit:0'] = o.classes + ' class visits in Outreach';
+      if (o && o.emails >= 1) t['a-recruit:1'] = 'Logged in Outreach';
+      if (o && o.friends >= 1) t['a-recruit:2'] = 'Started, in Outreach';
+      return t;
+    },
   });
+  onSectionLoad('outreach', () => window.FGOutreach?.refresh());
   onSectionLoad('documents', populateDocSelect);
   window.FGClubMeetings?.mount({ user, section: document.getElementById('sec-club'), getStudents: () => allStudents });
   onSectionLoad('club', () => window.FGClubMeetings?.refresh());
