@@ -33,7 +33,7 @@
 
   let o = {}, uid = 'demo', st = { a: null, isef: '', s: {}, started: false };
 
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_approvals_' + uid) || '{}')); } catch (e) {} };
   let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem('fg_approvals_' + uid, JSON.stringify(st)); } catch (e) {} window.FGMyPlan?.refresh(); }, 200); };
 

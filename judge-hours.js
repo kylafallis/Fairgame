@@ -6,7 +6,7 @@
   const DEFAULT_HOURS = 4;
   let key = 'fg_judge_hours_guest', saved = {}, rows = [], who = { name: '', email: '' };
 
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const day = d => String(d || '').slice(0, 10);
   const isPast = d => { const t = new Date(day(d) + 'T00:00:00'); const n = new Date(); n.setHours(0, 0, 0, 0); return !isNaN(t) && t < n; };
   const nice = d => { const t = new Date(day(d) + 'T00:00:00'); return isNaN(t) ? 'Date not set' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); };

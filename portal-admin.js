@@ -188,12 +188,7 @@ function approvalMsg(html, type) {
   fgToast(html, type || 'ok');
 }
 
-/* Escapes user-submitted text before it goes into the admin tables. */
-function esc(v) {
-  return String(v == null ? '' : v)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
+// esc() comes from portal-shared.js
 
 requireAuth('admin', () => {
   window.FGAdminQueue?.mount({

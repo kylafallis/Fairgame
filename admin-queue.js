@@ -20,7 +20,7 @@
 
   const DAY = 86400000, SLOW = 7, SOON = 60, THIN = 45;
   let o = {}, busy = false;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const ageDays = ts => ts ? Math.max(0, Math.floor((Date.now() - new Date(ts)) / DAY)) : null;
   const ago = n => n == null ? '' : n === 0 ? 'today' : n === 1 ? '1 day' : n + ' days';
   const localDate = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };

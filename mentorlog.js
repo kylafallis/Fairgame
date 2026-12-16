@@ -216,11 +216,7 @@ let selectedRequest = null;
 let createdMentorshipId = null;
 let lastCandidates = [];
 
-function esc(v) {
-  return String(v == null ? '' : v)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
+// esc() comes from portal-shared.js
 
 function openMatchFinder() {
   document.getElementById('matchModal').classList.add('open');

@@ -30,7 +30,7 @@
   let root, key, state, timer = null;
   const run = { on: false, part: 0, used: [], started: 0, banked: 0, done: false };
 
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const target = i => PARTS[i].s * LENGTHS[state.len].k * 1000;
   const total = () => PARTS.reduce((a, _, i) => a + target(i), 0);

@@ -9,9 +9,7 @@ let dirFairs = [];
 let dirFair = null;      // the fair being set up
 let dirEntries = [];
 
-function esc(v) {
-  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+// esc() comes from portal-shared.js
 function fmtDate(d) {
   if (!d) return '–';
   const [y, m, day] = String(d).slice(0, 10).split('-').map(Number);

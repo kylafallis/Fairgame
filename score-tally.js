@@ -26,7 +26,7 @@
 
   const DISAGREE = 15, CLOSE = 0.5;
   let o = {}, uid = 'demo', st = { judges: [], projects: [], s: {}, places: 3, adjust: true, view: 'enter' };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_tally_' + uid) || '{}')); } catch (e) {} };
   let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem('fg_tally_' + uid, JSON.stringify(st)); } catch (e) {} }, 300); };
   const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;

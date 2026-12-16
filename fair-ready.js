@@ -17,7 +17,7 @@
   'use strict';
 
   let o = {}, card = null;
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
   /* Each step: state is 'done', 'part' or 'none'. */

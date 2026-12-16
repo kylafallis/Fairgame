@@ -15,9 +15,7 @@ let jsFilter = 'todo';
 let jsDraft = null;          // { scores: {}, strength, next_step, conflict }
 let jsSaveTimer = null;
 
-function esc(v) {
-  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+// esc() comes from portal-shared.js
 const $ = id => document.getElementById(id);
 const STATUS = { not_started: 'Not started', draft: 'Draft', submitted: 'Submitted' };
 const CHIP = { not_started: 'chip-declined', draft: 'chip-pending', submitted: 'chip-verified' };
