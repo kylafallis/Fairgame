@@ -66,7 +66,7 @@ const STEPS=[
 ];
 let userId=null,answers={},step=0,ready=false,busy=false;
 const $=id=>document.getElementById(id);
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// esc() comes from portal-shared.js
 function ensureUi(){
  if($('fgTeacherOnboarding'))return;
  const b=document.createElement('div');b.id='fgTeacherOnboarding';b.className='fg-onboarding-backdrop';b.hidden=true;

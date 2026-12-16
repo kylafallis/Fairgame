@@ -24,7 +24,7 @@
   ];
   let o = {}, uid = 'demo', st = { list: [] }, form = null, sure = '';
 
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const id = () => Math.random().toString(36).slice(2, 8);
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_sources_' + uid) || '{}')); } catch (e) {} };
   let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem('fg_sources_' + uid, JSON.stringify(st)); } catch (e) {} window.FGMyPlan?.refresh(); }, 250); };

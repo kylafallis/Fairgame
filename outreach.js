@@ -33,7 +33,7 @@
   const label = k => (KINDS.find(x => x[0] === k) || KINDS[0])[1];
 
   let o = {}, uid = 'demo', st = { goal: null, list: [] }, form = null, sure = '';
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const id = () => Math.random().toString(36).slice(2, 8);
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_outreach_' + uid) || '{}')); } catch (e) {} };
   let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem('fg_outreach_' + uid, JSON.stringify(st)); } catch (e) {} window.FGMyPlan?.refresh(); }, 250); };

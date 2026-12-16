@@ -30,7 +30,7 @@
   const REF_TOTAL = CRIT.reduce((a, c) => a + c.ref * c.w, 0);
 
   let o = {}, uid = 'demo', st = { s: {}, shown: false, fb: { good: '', next: '' }, tab: 'read' };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_calib_' + uid) || '{}')); } catch (e) {} };
   let t; const save = () => { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem('fg_calib_' + uid, JSON.stringify(st)); } catch (e) {} window.FGMyPlan?.refresh(); }, 300); };
   const scored = () => CRIT.every(c => Number.isInteger(st.s[c.k]));

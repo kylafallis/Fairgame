@@ -18,6 +18,9 @@ function fgEsc(v) {
 function fgJsArg(v) { return fgEsc(JSON.stringify(String(v == null ? '' : v))); }
 window.fgEsc = fgEsc;
 window.fgJsArg = fgJsArg;
+/* Short name used by every portal script. Do not redefine it elsewhere:
+   page scripts call this one. */
+function esc(v) { return fgEsc(v); }
 
 const SB_URL = 'https://buzcxrbjutexiofetgvn.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';

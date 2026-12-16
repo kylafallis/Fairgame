@@ -16,7 +16,7 @@
 (function () {
 'use strict';
 const $ = id => document.getElementById(id);
-function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+// esc() comes from portal-shared.js
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 function nice(s) { const d = FGPlan.parse(s); return MONTHS[d.getMonth()] + ' ' + d.getDate(); }
 function range(a, b) { return a === b ? nice(a) : nice(a) + ' to ' + nice(b); }

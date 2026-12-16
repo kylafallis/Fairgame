@@ -15,9 +15,7 @@ let fjFair = null;
 let fjData = null;
 let fjResults = [];
 
-function esc(v) {
-  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
+// esc() comes from portal-shared.js
 function csvCell(v) {
   let s = String(v == null ? '' : v);
   if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;

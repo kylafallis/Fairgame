@@ -231,7 +231,7 @@ window.signPolicy = signPolicy;
 function renderMentorResources() {
   const box = document.getElementById('mentorResList');
   if (!box || !window.FG_RESOURCES) return;
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const mine = FG_RESOURCES.list.filter(r => r.roles.includes('mentor'));
   // Mentor guides first, then the student sheets.
   mine.sort((a, b) => (b.roles[0] === 'mentor') - (a.roles[0] === 'mentor'));

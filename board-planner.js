@@ -33,7 +33,7 @@
   const TEXT = PARTS.map(p => p.k);
 
   let o = {}, uid = 'demo', st = { v: {}, graphs: 2 };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const words = s => (String(s || '').trim().match(/\S+/g) || []).length;
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_board_' + uid) || '{}')); } catch (e) {} };
   let saveT;

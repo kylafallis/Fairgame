@@ -86,7 +86,7 @@
   const LENGTHS = [30, 45, 60];
 
   let o = {}, uid = 'demo', st = { pair: null, stage: {}, len: 30, next: {} };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const load = () => { try { Object.assign(st, JSON.parse(localStorage.getItem('fg_mplan_' + uid) || '{}')); } catch (e) {} };
   const save = () => { try { localStorage.setItem('fg_mplan_' + uid, JSON.stringify(st)); } catch (e) {} };
 

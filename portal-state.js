@@ -25,9 +25,7 @@ const SP = {
   stateNames: {},
 };
 
-function esc(v) {
-  return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-}
+// esc() comes from portal-shared.js
 const lc = s => String(s || '').trim().toLowerCase();
 /* County names compared the way the database does (fg_county_key):
    no case, accents, punctuation or "County"/"Parish" suffix, so

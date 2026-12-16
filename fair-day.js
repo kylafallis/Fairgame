@@ -6,7 +6,7 @@
   const BLOCK = 90, BREAK = 10;           // judging runs in blocks of up to 90 minutes, with a short break
   let root, key, get = () => ({}), s;
 
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = fgEsc;   // from portal-shared.js
   const clock = m => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
   const dur = m => { const h = Math.floor(m / 60), mm = Math.round(m % 60); return h ? h + ' hr' + (h > 1 ? 's' : '') + (mm ? ' ' + mm + ' min' : '') : mm + ' min'; };
   const toMin = t => { const [h, m] = String(t || '8:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };

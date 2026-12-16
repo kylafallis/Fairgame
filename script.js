@@ -248,10 +248,8 @@ function initCountUp() {
   // Fetch live values from Supabase stats table, then attach the observer.
   // Fall back immediately if Supabase isn't available or takes too long.
   try {
-    const _sbUrl = 'https://buzcxrbjutexiofetgvn.supabase.co';
-    const _sbKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';
-    if (window.supabase) {
-      const _sb = window.supabase.createClient(_sbUrl, _sbKey);
+    if (sb) {
+      const _sb = sb;   // the one client made at the top of this file
       const timeout = setTimeout(attachObserver, 1500); // fallback if fetch is slow
       _sb.from('stats').select('key,value').then(({ data }) => {
         clearTimeout(timeout);
@@ -817,12 +815,7 @@ Object.assign(window, { regTeacher, regAmbassador });
 
 /* ─────────────────────────────────────────────────────────────
    VOLUNTEER PAGE - judge & mentor application forms
-   Fill in these three values after setting up EmailJS
-   (see instructions at bottom of this file / README)
    ───────────────────────────────────────────────────────────── */
-const VOL_EJS_SERVICE  = 'YOUR_SERVICE_ID';   // e.g. 'service_abc123'
-const VOL_EJS_TEMPLATE = 'YOUR_TEMPLATE_ID';  // e.g. 'template_xyz456'
-const VOL_EJS_KEY      = 'YOUR_PUBLIC_KEY';   // Account > API Keys on emailjs.com
 
 function getExpertise() {
   const map = {
@@ -1079,15 +1072,6 @@ async function submitJudge() {
     }
   }
 
-  // Notify admin via EmailJS (fire-and-forget)
-  if (VOL_EJS_SERVICE !== 'YOUR_SERVICE_ID' && typeof emailjs !== 'undefined') {
-    emailjs.send(VOL_EJS_SERVICE, VOL_EJS_TEMPLATE, {
-      form_type:  'Judge Application',
-      from_name:  name,
-      from_email: email,
-      details:    `Org: ${org || 'N/A'} | Location: ${FG_GEO.label(loc.value)}${loc.value.postal_code ? ' ' + loc.value.postal_code : ''} | Travel: ${travel_range} | Level: ${level || 'Any'} | Grades: ${grades.join(', ')} | Virtual: ${virtual ? 'yes' : 'no'} | Months: ${months.join(', ') || 'not given'} | Expertise: ${expertise.join(', ') || 'None selected'} | Heard: ${heard || 'N/A'} | Ref: ${tags.ref || '-'} | Src: ${tags.src || '-'} | Notes: ${notes || 'N/A'} | Code: ${code}`
-    }, VOL_EJS_KEY).catch(() => {});
-  }
 
   ['jName','jEmail','jOrg','jNotes','jTravelOther','jPw','jPwConfirm','jLinkedIn','jWorkEmail','jHeard','jLevel','jTravel'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   ['je1','je2','je3','je4','je5','je6','jg1','jg2','jg3','jVirtual','jConduct'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; });
@@ -1170,15 +1154,6 @@ async function submitMentor() {
     }
   }
 
-  // Notify admin via EmailJS (fire-and-forget)
-  if (VOL_EJS_SERVICE !== 'YOUR_SERVICE_ID' && typeof emailjs !== 'undefined') {
-    emailjs.send(VOL_EJS_SERVICE, VOL_EJS_TEMPLATE, {
-      form_type:  'Mentor / FairGame Family Application',
-      from_name:  name,
-      from_email: email,
-      details:    `Role/Title: ${role || 'N/A'} | STEM Field: ${field} | LinkedIn: ${linkedin} | Hours/month: ${hours || 'N/A'} | Format: ${format || 'N/A'} | Bio: ${bio}`
-    }, VOL_EJS_KEY).catch(() => {});
-  }
 
   ['mName','mEmail','mRole','mField','mLinkedIn','mBio'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   const mh = document.getElementById('mHours'); if (mh) mh.value = '';
@@ -1247,15 +1222,6 @@ async function submitStudentMentorRequest() {
     }
   }
 
-  // Notify admin via EmailJS (fire-and-forget)
-  if (VOL_EJS_SERVICE !== 'YOUR_SERVICE_ID' && typeof emailjs !== 'undefined') {
-    emailjs.send(VOL_EJS_SERVICE, VOL_EJS_TEMPLATE, {
-      form_type:  'Student Mentor Request',
-      from_name:  name,
-      from_email: email,
-      details:    `School: ${school} | Grade: ${grade} | Location: ${state} | Format: ${format || 'N/A'} | Topics: ${topics.join(', ')} | Project: ${title || '(not set)'} | Help needed: ${help || 'N/A'} | Description: ${desc}`
-    }, VOL_EJS_KEY).catch(() => {});
-  }
 
   ['srName','srEmail','srSchool','srState','srTitle','srDesc'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
   ['st1','st2','st3','st4','st5','st6'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; });
@@ -1578,21 +1544,6 @@ async function submitContactForm(type) {
     if (error) { msgEl.textContent = 'Something went wrong - email us at fairgameinitiative@outlook.com'; msgEl.style.color = '#c0392b'; return; }
   }
 
-  // Send email notification via EmailJS
-  // To activate: sign up at emailjs.com, create a service + template, paste IDs below.
-  // Template variables available: {{from_name}}, {{from_email}}, {{school}}, {{contact_type}}, {{message}}
-  const EMAILJS_SERVICE  = 'YOUR_SERVICE_ID';   // e.g. 'service_abc123'
-  const EMAILJS_TEMPLATE = 'YOUR_TEMPLATE_ID';  // e.g. 'template_xyz456'
-  const EMAILJS_KEY      = 'YOUR_PUBLIC_KEY';   // found under Account > API Keys
-  if (EMAILJS_SERVICE !== 'YOUR_SERVICE_ID' && typeof emailjs !== 'undefined') {
-    emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
-      from_name:    name,
-      from_email:   email,
-      school:       school || '(not provided)',
-      contact_type: type === 'school' ? 'School / Teacher' : 'Student',
-      message:      message || '(no message)'
-    }, EMAILJS_KEY).catch(() => {}); // fire-and-forget; don't block on email failure
-  }
 
   msgEl.textContent = "Got it! We'll be in touch within 48 hours.";
   msgEl.style.color = 'var(--green-600)';
@@ -1602,12 +1553,8 @@ window.submitContactForm = submitContactForm;
 
 /* === / === */
 (function() {
-  const SB_URL = 'https://buzcxrbjutexiofetgvn.supabase.co';
-  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';
   try {
-    const sb = window.supabase
-      ? window.supabase.createClient(SB_URL, SB_KEY)
-      : null;
+    // Uses the one client made at the top of this file.
     if (sb) {
       sb.auth.getSession().then(({ data: { session } }) => {
         const btn = document.getElementById('navUserBtn');
