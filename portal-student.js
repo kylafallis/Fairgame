@@ -242,10 +242,13 @@ async function sendHelpMessage() {
   if (!topic || !message) { showMsg('helpMsg', 'Please select a topic and write your message.', 'err'); return; }
   showMsg('helpMsg', 'Sending…', 'info');
   if (sb) {
-    await sb.from('messages').insert([{
-      from_user_id: studentId, from_role: 'student', to_role: 'admin',
-      subject: topic, body: message
-    }]).catch(() => {});
+    // Query builders have no .catch(); the email below goes either way.
+    try {
+      await sb.from('messages').insert([{
+        from_user_id: studentId, from_role: 'student', to_role: 'admin',
+        subject: topic, body: message
+      }]);
+    } catch { /* offline */ }
   }
   const sub  = encodeURIComponent(`FairGame Student Question - ${topic}`);
   const body = encodeURIComponent(`Topic: ${topic}\n\n${message}`);
@@ -264,11 +267,13 @@ async function scheduleCall() {
   if (!date) { showMsg('callMsg', 'Please select a date.', 'err'); return; }
   showMsg('callMsg', 'Sending…', 'info');
   if (sb) {
-    await sb.from('messages').insert([{
-      from_user_id: studentId, from_role: 'student', to_role: 'admin',
-      subject: `Call Request - ${date} ${time}`,
-      body: notes || '(No additional notes)'
-    }]).catch(() => {});
+    try {
+      await sb.from('messages').insert([{
+        from_user_id: studentId, from_role: 'student', to_role: 'admin',
+        subject: `Call Request - ${date} ${time}`,
+        body: notes || '(No additional notes)'
+      }]);
+    } catch { /* offline */ }
   }
   const sub  = encodeURIComponent(`FairGame Call Request - ${date}`);
   const bod  = encodeURIComponent(`Hi FairGame Team,\n\nI'd like to schedule a 30-minute call on ${date} (${time}).\n\n${notes}`);

@@ -37,7 +37,9 @@ requireAuth('judge', async (user) => {
   const locEl = document.getElementById('pLocation');
   if (locEl && window.FG_GEO) profileLocation = FG_GEO.mountPicker(locEl, { prefix: 'p' });
   if (sb) {
-    const { data } = await sb.from('judges').select('*').eq('email', user.email).maybeSingle().catch(()=>({ data: null }));
+    // Query builders have no .catch(); a network failure is caught here.
+    let data = null;
+    try { ({ data } = await sb.from('judges').select('*').eq('email', user.email).maybeSingle()); } catch { data = null; }
     judgeRecord = data;
     if (data) prefillProfile(data);
     else {

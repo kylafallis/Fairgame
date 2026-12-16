@@ -21,7 +21,9 @@ requireAuth('teacher', async (user) => {
   teacherId = user.id;
   renderTimeline();
   if (sb) {
-    const { data: fair } = await sb.from('fairs').select('*').eq('teacher_user_id', teacherId).order('created_at',{ascending:false}).limit(1).single().catch(()=>({ data:null }));
+    // Query builders have no .catch(); a network failure is caught here.
+    let fair = null;
+    try { ({ data: fair } = await sb.from('fairs').select('*').eq('teacher_user_id', teacherId).order('created_at',{ascending:false}).limit(1).maybeSingle()); } catch { fair = null; }
     if (fair) prefillFair(fair);
     else document.getElementById('fairAlert').style.display = 'block';
   } else { document.getElementById('fairAlert').style.display = 'block'; }

@@ -250,7 +250,7 @@ async function requestMeeting() {
   const notes = document.getElementById('schedNotes').value.trim();
   if (!date || !notes) { showMsg('schedMsg','Please set a date and describe what you need help with.','err'); return; }
   showMsg('schedMsg','Sending…','info');
-  if (sb) await sb.from('messages').insert([{ from_user_id: ambassadorId, from_role:'ambassador', to_role:'admin', subject:`Meeting Request - ${date} ${time}`, body: notes }]).catch(()=>{});
+  if (sb) { try { await sb.from('messages').insert([{ from_user_id: ambassadorId, from_role:'ambassador', to_role:'admin', subject:`Meeting Request - ${date} ${time}`, body: notes }]); } catch { /* the email below still goes */ } }
   const sub  = encodeURIComponent(`FairGame Meeting Request - ${date}`);
   const body = encodeURIComponent(`Hi FairGame Team,\n\nI'd like to schedule a meeting on ${date} (${time}).\n\n${notes}`);
   window.open(`mailto:fairgameinitiative@outlook.com?subject=${sub}&body=${body}`);
