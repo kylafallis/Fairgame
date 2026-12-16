@@ -83,6 +83,7 @@ async function loadFairs() {
         <td style="white-space:nowrap;">
           <button class="btn-xs" type="button" data-fair="${esc(f.id)}" data-go="setup">Set up</button>
           <button class="btn-xs approve" type="button" data-fair="${esc(f.id)}" data-go="entries">Entries</button>
+          <a class="btn-xs" href="/fair-judging?fair=${encodeURIComponent(f.id)}">Judging</a>
         </td></tr>`).join('')}</tbody></table>`;
   }, { empty: "You aren't running a fair yet. Start one below." });
   const saved = localStorage.getItem(DIR_KEY);
