@@ -317,8 +317,14 @@ function reqCard(r) {
         <button class="btn-xs" onclick="cancelDecline('${id}')">Keep it</button></div>`;
   } else if (r._justDone) {
     const accepted = r.status === 'accepted';
+    const teacher = _esc(r.teacher_name || 'the teacher');
+    const said = r._emailed
+      ? (accepted ? `Accepted. It is now in Confirmed Fairs, and we emailed ${teacher} your address so they can send the details.`
+                  : `Declined. We let ${teacher} know.`)
+      : (accepted ? `Accepted. It is now in Confirmed Fairs. We could not email ${teacher}, so please let them know.`
+                  : `Declined. We could not email ${teacher}, so please let them know.`);
     actions = `<div class="req-done" role="status">
-        <span>${accepted ? 'Accepted. It is now in Confirmed Fairs.' : 'Declined.'}</span>
+        <span>${said}</span>
         ${accepted && r.teacher_email ? `<a class="btn-xs" href="mailto:${_esc(r.teacher_email)}?subject=${encodeURIComponent('Science Fair Judge Confirmation')}&body=${encodeURIComponent(`Hi,\n\nI'm happy to confirm - I'll be there to judge. Please send any materials I'll need.\n\nBest,\n${document.getElementById('pName')?.value || ''}`)}">Email ${_esc(r.teacher_name || 'the teacher')}</a>` : ''}
         <button class="btn-xs" onclick="respond('${id}','pending')">Undo</button></div>`;
   } else if (r.status === 'pending') {
@@ -360,15 +366,45 @@ function cancelDecline(reqId) {
 window.askDecline = askDecline;
 window.cancelDecline = cancelDecline;
 
+/* Accept and Decline go through supabase/functions/judge-request-reply,
+   which saves the answer and emails the teacher (with the judge as
+   Reply-To on an accept). If the function cannot be reached, the answer
+   is saved here and the card asks the judge to tell the teacher. Undo
+   puts the request back to pending directly; the teacher's email cannot
+   be taken back, so the judge is told if one went. */
 async function respond(reqId, status) {
   const r = _lastReqs.find(x => x.id === reqId);
+  let emailed = false;
   if (sb) {
-    const { error } = await sb.from('judge_requests')
-      .update({ status, responded_at: status === 'pending' ? null : new Date().toISOString() })
-      .eq('id', reqId);
-    if (error) { fgToast('That did not save. Please try again.', 'err'); return; }
+    if (status === 'pending') {
+      const { error } = await sb.from('judge_requests')
+        .update({ status, responded_at: null })
+        .eq('id', reqId);
+      if (error) { fgToast('That did not save. Please try again.', 'err'); return; }
+    } else {
+      let saved = false;
+      try {
+        const { data, error } = await sb.functions.invoke('judge-request-reply', { body: { id: reqId, status } });
+        if (error) throw error;
+        if (data?.ok) { saved = true; emailed = !!data.emailed; }
+        else if (data?.reason === 'already answered') { saved = true; if (data.status) status = data.status; }
+      } catch (e) {
+        console.warn('[Judge] reply function failed, saving directly:', e?.message || e);
+        const { error } = await sb.from('judge_requests')
+          .update({ status, responded_at: new Date().toISOString() })
+          .eq('id', reqId);
+        saved = !error;
+      }
+      if (!saved) { fgToast('That did not save. Please try again.', 'err'); return; }
+    }
   }
-  if (r) { r.status = status; r._confirmDecline = false; r._justDone = status !== 'pending'; }
+  if (r) {
+    if (status === 'pending' && r._emailed) {
+      fgToast(`We already emailed ${_esc(r.teacher_name || 'the teacher')} your answer. If it has changed, please let them know.`, 'info', 9000);
+    }
+    r.status = status; r._confirmDecline = false; r._justDone = status !== 'pending';
+    r._emailed = status === 'pending' ? false : emailed;
+  }
   redrawReqs();
   if (status === 'accepted' || status === 'pending') loadConfirmed();
 }

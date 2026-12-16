@@ -196,48 +196,47 @@ async function loadJudgeSection() {
         <div class="text-sm text-muted mb-4">${fgEsc((j.expertise||[]).join(', '))}</div>
         <div class="text-xs text-muted mb-4">${fgEsc(j.city || '–')}</div>
         <div class="text-xs text-muted mb-16" style="color:var(--g600);">Travels: ${travelLabel(j.travel_miles)} · ${j.available_level || 'Any level'}</div>
-        <button class="btn-primary w-full" onclick="requestJudge(${fgJsArg(j.id)},${fgJsArg(j.name)},${fgJsArg(j.email)})" style="justify-content:center;font-size:.78rem;padding:8px;">Request →</button>
+        <button class="btn-primary w-full" onclick="requestJudge(${fgJsArg(j.id)},${fgJsArg(j.name)})" style="justify-content:center;font-size:.78rem;padding:8px;">Request →</button>
       </div>
     </div>`).join('');
 }
 
-async function requestJudge(judgeId, judgeName, judgeEmail) {
+async function requestJudge(judgeId, judgeName) {
   const school  = document.getElementById('fSchool').value.trim() || 'our school';
-  const date    = document.getElementById('fDate').value || 'TBD';
+  const date    = document.getElementById('fDate').value || null;
   const teacher = document.getElementById('fTeacher').value.trim();
   const tEmail  = document.getElementById('fEmail').value.trim();
 
-  // Save to Supabase
-  if (sb) await sb.from('judge_requests').insert([{
-    judge_id:      judgeId,
-    judge_email:   judgeEmail,
-    judge_name:    judgeName,
-    teacher_name:  teacher,
-    teacher_email: tEmail,
-    school,
-    fair_date:     date,
-    status:        'pending',
-    fair_id:       currentFair?.id || null
-  }]).catch(()=>{});
+  if (!tEmail) { showMsg('customInviteMsg', 'Add your email above so the judge can reply to you.', 'err'); return; }
 
-  // Open pre-filled email to judge
-  if (judgeEmail) {
-    const sub  = encodeURIComponent(`Science Fair Judge Request - ${school}`);
-    const body = encodeURIComponent(
-`Hi ${judgeName},
+  if (sb) {
+    // The id is made here so the notify function can be handed it.
+    const id = crypto.randomUUID();
+    const { error } = await sb.from('judge_requests').insert([{
+      id,
+      judge_id:      judgeId,
+      judge_name:    judgeName,
+      teacher_name:  teacher,
+      teacher_email: tEmail,
+      school,
+      fair_date:     date,
+      status:        'pending',
+      fair_id:       currentFair?.id || null
+    }]);
+    if (error) { showMsg('customInviteMsg', 'That request did not save. Please try again.', 'err'); return; }
 
-I'm coordinating the science fair at ${school}${date !== 'TBD' ? ' on ' + date : ''} and would love to have you as a judge.
-
-Please sign in to your FairGame judge portal to accept or decline this request, or simply reply to this email.
-
-Thank you,
-${teacher}
-${tEmail}`);
-    window.open(`mailto:${judgeEmail}?subject=${sub}&body=${body}`);
+    /* supabase/functions/judge-request-notify emails the judge, with you
+       as Reply-To, and sends you a copy saying it went out. */
+    let sent = false;
+    try { sent = !!(await sb.functions.invoke('judge-request-notify', { body: { id } })).data?.sent; } catch { /* below */ }
+    portalLog('judge_request', { judgeId, school, emailed: sent });
+    if (!sent) {
+      showMsg('customInviteMsg', `Your request is saved, but the email to ${judgeName} did not go out. Please write to fairgameinitiative@outlook.com and we will pass it on.`, 'err');
+      return;
+    }
   }
 
-  portalLog('judge_request', { judgeId, school });
-  showMsg('customInviteMsg', `Request sent to ${judgeName}! They'll receive a notification in their judge portal.`, 'ok');
+  showMsg('customInviteMsg', `Request sent to ${judgeName}. We emailed them, and they will reply to you at ${tEmail}.`, 'ok');
 }
 window.requestJudge = requestJudge;
 

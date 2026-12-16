@@ -237,13 +237,18 @@ async function sendMatchRequest() {
 
     /* Judges' addresses are no longer handed to the public page, so the
        judge is emailed by supabase/functions/judge-request-notify, with
-       the teacher as Reply-To. Until that is deployed the request still
-       waits in the judge's portal. */
-    sb.functions.invoke('judge-request-notify', { body: { id } }).catch(() => {});
+       the teacher as Reply-To and a copy to the teacher. */
+    let sent = false;
+    try { sent = !!(await sb.functions.invoke('judge-request-notify', { body: { id } })).data?.sent; } catch { /* below */ }
+    logEvent('judge_request_sent', { judge_id: judgeId, school, emailed: sent });
+    if (!sent) {
+      msgEl.textContent = `Your request is saved, but the email to ${judgeName} did not go out. Please write to fairgameinitiative@outlook.com and we will pass it on.`;
+      msgEl.style.color = '#c0392b';
+      return;
+    }
   }
 
-  msgEl.textContent = `Request sent to ${judgeName}! They will reply to you at ${teacherEmail}.`; msgEl.style.color = 'var(--green-600)';
-  logEvent('judge_request_sent', { judge_id: judgeId, school });
+  msgEl.textContent = `Request sent to ${judgeName}. We emailed them, and they will reply to you at ${teacherEmail}.`; msgEl.style.color = 'var(--green-600)';
 
   setTimeout(() => { closeModal(); document.getElementById('reqMsg').textContent = ''; }, 2000);
 }
