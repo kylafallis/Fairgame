@@ -1,0 +1,53 @@
+# Every 30 minutes: is the website up, can the email functions send, and
+# does the database answer a public read? If any check fails the run
+# fails, and GitHub emails whoever last changed this file's schedule
+# (Settings > Notifications > Actions: "Notify me for failed workflows
+# only" keeps it to failures).
+#
+# Scheduled runs only happen from main, and GitHub pauses them after 60
+# days with no commits; re-enable from the Actions tab if that happens.
+name: Health check
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE: https://fairgameinitiative.org
+  SB_URL: https://buzcxrbjutexiofetgvn.supabase.co
+  # The public site key (already in every page), allowed only public reads.
+  SB_ANON: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Homepage loads
+        run: |
+          set -euo pipefail
+          body=$(curl -fsS --retry 2 --retry-delay 10 -m 30 "$SITE/")
+          echo "$body" | grep -q "FairGame" || { echo "::error::Homepage loaded but does not look like FairGame"; exit 1; }
+
+      - name: Email sending is ready (judge-confirmation health check)
+        run: |
+          set -euo pipefail
+          out=$(curl -fsS --retry 2 --retry-delay 10 -m 30 "$SB_URL/functions/v1/judge-confirmation")
+          echo "$out"
+          echo "$out" | grep -q '"ready":true' || { echo "::error::Email is not ready: $out"; exit 1; }
+
+      - name: Database answers a public read (judges_public)
+        run: |
+          set -euo pipefail
+          hdrs=$(curl -fsS --retry 2 --retry-delay 10 -m 30 -o /dev/null -D - \
+            -H "apikey: $SB_ANON" -H "Authorization: Bearer $SB_ANON" \
+            -H "Prefer: count=exact" -H "Range: 0-0" \
+            "$SB_URL/rest/v1/judges_public?select=id")
+          range=$(echo "$hdrs" | tr -d '\r' | grep -i '^content-range:' || true)
+          echo "$range"
+          total=${range##*/}
+          [[ "$total" =~ ^[0-9]+$ ]] && [ "$total" -gt 0 ] || { echo "::error::judges_public returned no rows ($range)"; exit 1; }

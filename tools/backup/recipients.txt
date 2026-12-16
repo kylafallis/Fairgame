@@ -1,0 +1,3 @@
+# Public key(s) the nightly backup is encrypted to, one per line, starting
+# with age1. A public key cannot open a backup, so it is safe here.
+# See docs/BACKUP_RESTORE.md, step 1, to make one.

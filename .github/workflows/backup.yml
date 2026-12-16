@@ -1,0 +1,106 @@
+# Nightly database backup. The Supabase free plan keeps no backups, so a
+# bad migration or an accidental delete cannot otherwise be undone.
+#
+# Each night: dump the schema, the data and the roles with the Supabase
+# CLI, add a list of the files in Storage, pack them, encrypt the pack
+# with the public key in tools/backup/recipients.txt (only the private
+# key, kept off GitHub, can open it), upload it to a private Cloudflare R2
+# bucket, and delete copies older than 30 days.
+#
+# The repository is public, so the backup is never kept as a workflow
+# artifact and nothing unencrypted leaves the runner.
+#
+# Setup, and how to restore: docs/BACKUP_RESTORE.md.
+name: Nightly backup
+
+on:
+  schedule:
+    - cron: '17 7 * * *'   # 07:17 UTC, about 2 AM Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      KEEP_DAYS: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check setup
+        id: setup
+        run: |
+          missing=""
+          for v in SUPABASE_DB_URL R2_ACCOUNT_ID R2_BUCKET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            [ -n "${!v}" ] || missing="$missing $v"
+          done
+          if ! grep -q '^age1' tools/backup/recipients.txt 2>/dev/null; then missing="$missing recipients.txt"; fi
+          if [ "$missing" = " SUPABASE_DB_URL R2_ACCOUNT_ID R2_BUCKET AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY recipients.txt" ]; then
+            echo "::warning::Backups are not set up yet; see docs/BACKUP_RESTORE.md. Skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$missing" ]; then
+            echo "::error::Backup setup is incomplete. Missing:$missing"; exit 1
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@v1
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          version: latest
+
+      - name: Dump the database
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f out/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f out/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f out/data.sql --data-only --use-copy
+          # Storage files themselves are not in the database; keep the list
+          # so lost files can at least be identified.
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c "\copy (select bucket_id, name, metadata->>'size' as bytes, metadata->>'mimetype' as type, created_at, updated_at from storage.objects order by bucket_id, name) to 'out/storage-files.csv' csv header"
+          date -u +%Y-%m-%dT%H:%M:%SZ > out/taken-at.txt
+          ls -la out
+          # A dump this small means something went wrong.
+          [ "$(stat -c %s out/schema.sql)" -gt 10000 ] || { echo "::error::schema.sql is suspiciously small"; exit 1; }
+
+      - name: Encrypt
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq age >/dev/null
+          name="fairgame-$(date -u +%Y-%m-%d).tar.gz.age"
+          tar -C out -czf - . | age -R tools/backup/recipients.txt -o "$name"
+          rm -rf out
+          echo "FILE=$name" >> "$GITHUB_ENV"
+          ls -la "$name"
+
+      - name: Upload to R2 and drop old copies
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 cp "$FILE" "s3://${R2_BUCKET}/db/$FILE" --endpoint-url "$ep" --only-show-errors
+          rm -f "$FILE"
+          cutoff=$(date -u -d "-${KEEP_DAYS} days" +%Y-%m-%d)
+          aws s3 ls "s3://${R2_BUCKET}/db/" --endpoint-url "$ep" | awk '{print $4}' | while read -r f; do
+            d=$(echo "$f" | sed -n 's/^fairgame-\([0-9-]\{10\}\)\.tar\.gz\.age$/\1/p')
+            if [ -n "$d" ] && [[ "$d" < "$cutoff" ]]; then
+              aws s3 rm "s3://${R2_BUCKET}/db/$f" --endpoint-url "$ep" --only-show-errors && echo "removed $f"
+            fi
+          done
+          echo "Kept: $(aws s3 ls "s3://${R2_BUCKET}/db/" --endpoint-url "$ep" | wc -l) backup(s)"
