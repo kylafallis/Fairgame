@@ -94,7 +94,9 @@ async function health(key: string | undefined) {
   const domains = ((await res.json()).data ?? []).map((d: { name: string; status: string }) => ({ name: d.name, status: d.status }));
   const fromDomain = FROM.replace(/.*@/, '').replace(/>.*/, '');
   const d = domains.find((x: { name: string }) => x.name === fromDomain);
-  return json({ ready: d?.status === 'verified', from: FROM, domains });
+  // Anyone can call this, so it answers yes or no and does not list the
+  // other domains on the Resend account.
+  return json({ ready: d?.status === 'verified', from: FROM });
 }
 
 Deno.serve(async (req) => {
