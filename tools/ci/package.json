@@ -1,0 +1,17 @@
+{
+  "name": "fairgame-site-checks",
+  "private": true,
+  "description": "Checks run on every pull request. Not part of the published site.",
+  "type": "module",
+  "scripts": {
+    "build": "bash build-site.sh",
+    "static": "node check-static.mjs ../../_site",
+    "html": "html-validate --config .htmlvalidate.json \"../../_site/*.html\"",
+    "smoke": "node smoke.mjs ../../_site"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "html-validate": "^9.0.0",
+    "playwright": "^1.50.0"
+  }
+}

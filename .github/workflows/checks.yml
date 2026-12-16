@@ -1,0 +1,52 @@
+# Runs on every pull request and every push to main. With branch
+# protection on main ("Require status checks to pass": site-checks), a
+# pull request that breaks a link, a page's security tag or a page load
+# cannot be merged.
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/ci/package-lock.json
+
+      - name: Install check tools
+        run: npm ci
+
+      - name: Build the public site (only what gets published)
+        run: bash build-site.sh ../../_site
+
+      - name: Security tags, integrity hashes and internal links
+        run: node check-static.mjs ../../_site
+
+      - name: HTML structure
+        run: npx html-validate --config .htmlvalidate.json "../../_site/*.html"
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Open every page (console errors, failed loads, accessibility)
+        run: node smoke.mjs ../../_site

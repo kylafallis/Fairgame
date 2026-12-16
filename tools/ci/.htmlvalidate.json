@@ -1,0 +1,23 @@
+{
+  "root": true,
+  "rules": {
+    "close-attr": "error",
+    "close-order": "error",
+    "deprecated": "error",
+    "doctype-html": "error",
+    "missing-doctype": "error",
+    "element-name": "error",
+    "element-permitted-occurrences": "error",
+    "element-permitted-order": "error",
+    "element-permitted-parent": "error",
+    "element-required-ancestor": "error",
+    "map-dup-name": "error",
+    "no-dup-attr": "error",
+    "no-dup-id": "error",
+    "no-missing-references": "error",
+    "no-unknown-elements": "error",
+    "unrecognized-char-ref": "error",
+    "void-content": "error",
+    "wcag/h37": "error"
+  }
+}

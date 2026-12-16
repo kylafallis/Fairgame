@@ -1,2 +1,6 @@
 # Claude Code worktrees (temporary agent sandboxes — never commit these)
 .claude/worktrees/
+
+# Site check tooling
+tools/ci/node_modules/
+_site/

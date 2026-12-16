@@ -1,0 +1,73 @@
+{
+  "console_reasons": {
+    "impactreport.html": "Migration 25 (least privilege) stopped anonymous visitors counting resource_downloads, mentorships, portal_requests and email_subscribers, so these reads get 401 and the figures fall back to 0. Fix: a security-definer fg_public_stats() function the page calls instead.",
+    "templates.html": "Same cause as impactreport.html: the hero download counter counts resource_downloads, which anonymous visitors can no longer read, so it keeps its default. The same fg_public_stats() function would fix it."
+  },
+  "console": {
+    "impactreport.html": [
+      "status of 401"
+    ],
+    "templates.html": [
+      "status of 401"
+    ]
+  },
+  "a11y": {
+    "consent.html": [
+      "color-contrast"
+    ],
+    "donate.html": [
+      "color-contrast"
+    ],
+    "fair.html": [
+      "color-contrast"
+    ],
+    "impactreport.html": [
+      "color-contrast"
+    ],
+    "index.html": [
+      "color-contrast"
+    ],
+    "judgemap.html": [
+      "aria-command-name",
+      "link-in-text-block"
+    ],
+    "mentor-request.html": [
+      "color-contrast",
+      "link-in-text-block",
+      "select-name"
+    ],
+    "privacy.html": [
+      "color-contrast"
+    ],
+    "researchguide.html": [
+      "color-contrast"
+    ],
+    "setupguide.html": [
+      "color-contrast"
+    ],
+    "starthere.html": [
+      "color-contrast",
+      "link-in-text-block"
+    ],
+    "stateresources.html": [
+      "color-contrast"
+    ],
+    "successstories.html": [
+      "color-contrast"
+    ],
+    "teachers-professionals.html": [
+      "color-contrast"
+    ],
+    "templates.html": [
+      "color-contrast"
+    ],
+    "terms.html": [
+      "color-contrast"
+    ],
+    "volunteer.html": [
+      "color-contrast",
+      "link-in-text-block",
+      "select-name"
+    ]
+  }
+}
