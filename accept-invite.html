@@ -39,7 +39,20 @@
     .hidden { display: none; }
     .spinner { width: 28px; height: 28px; border: 3px solid #e2e6e2; border-top-color: var(--g); border-radius: 50%; animation: spin .8s linear infinite; margin: 10px auto; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @media (max-width: 480px) { .box { padding: 26px 20px; } }
+    .notice { background: #fff8e1; border: 1.5px solid #f59e0b; color: #78350f; padding: 11px 14px; font-size: .84rem; line-height: 1.55; margin-bottom: 18px; }
+    .notice strong { display: block; margin-bottom: 3px; }
+    .chk { display: flex; gap: 9px; align-items: flex-start; font-size: .84rem; line-height: 1.5; color: var(--ink); margin-bottom: 11px; text-transform: none; letter-spacing: 0; font-weight: 400; cursor: pointer; }
+    .chk input { width: auto; margin: 3px 0 0; flex-shrink: 0; }
+    .chk a { color: var(--g); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 3px; font: inherit; font-size: .9rem; margin-bottom: 10px; background: #fff; }
+    .stop { background: #fef2f2; border: 1.5px solid #dc2626; color: #7f1d1d; padding: 11px 14px; font-size: .84rem; line-height: 1.55; margin-bottom: 14px; }
+    .gbox { background: #f5f3ff; border-left: 3px solid #7c3aed; padding: 12px 14px; margin-bottom: 14px; font-size: .84rem; line-height: 1.55; }
+    details.coc { font-size: .8rem; color: var(--muted); margin: -4px 0 12px 26px; }
+    details.coc summary { cursor: pointer; color: var(--g); }
+    details.coc ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.55; }
+    .box.wide { max-width: 520px; }
+    @media (max-width: 480px) { .box { padding: 26px 20px; } .row2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -49,6 +62,7 @@
   <div id="main" class="hidden">
     <h1 id="title">You have been invited</h1>
     <div class="what" id="what"></div>
+    <div id="notices"></div>
 
     <!-- Not signed in -->
     <div id="signin" class="hidden">
@@ -69,8 +83,74 @@
     <div id="ready" class="hidden">
       <p>Signed in as <strong id="who"></strong>.</p>
       <p id="replaceNote" class="hidden"></p>
+
+      <!-- School fair contact -->
+      <div id="teacherDetails" class="hidden">
+        <label class="chk"><input type="checkbox" id="tAdult"/> <span>I am 18 or older and I teach at, work at, or volunteer with this school.</span></label>
+        <label class="chk"><input type="checkbox" id="tTerms"/> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+      </div>
+
+      <!-- Student club leader: 13+ and legal first -->
+      <div id="clubDetails" class="hidden">
+        <label for="cName">Your full name</label>
+        <input id="cName" autocomplete="name" maxlength="120" />
+        <div class="row2">
+          <div>
+            <label for="cBirth">Date of birth</label>
+            <input id="cBirth" type="date" autocomplete="bday" oninput="checkAge()" />
+          </div>
+          <div>
+            <label for="cGrade">Grade</label>
+            <select id="cGrade"><option value="">Select…</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Homeschool</option></select>
+          </div>
+        </div>
+        <p class="small" style="margin:-4px 0 12px;">We check your age and then forget your birthday: only whether you are 13-17 or 18+ is kept.</p>
+        <div id="ageStop" class="stop hidden">
+          <strong>Student club leaders must be 13 or older.</strong> Because you are under 13, you cannot accept this invitation. You can still be part of the science fair: ask your teacher to add you as a student, or have a parent email <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a>.
+        </div>
+        <div id="guardianFields" class="gbox hidden">
+          <strong>You are under 18, so a parent or guardian gives permission first.</strong>
+          We will send them a short form. Your club leader account opens as soon as they approve.
+          <div style="margin-top:10px;">
+            <label for="gName">Parent or guardian's name</label>
+            <input id="gName" autocomplete="off" maxlength="120" />
+            <label for="gEmail">Parent or guardian's email</label>
+            <input id="gEmail" type="email" autocomplete="off" maxlength="200" />
+          </div>
+        </div>
+        <div id="clubAgree">
+          <label class="chk"><input type="checkbox" id="cTerms"/> <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a> and the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <label class="chk"><input type="checkbox" id="cConduct"/> <span>I agree to the club leader code of conduct.</span></label>
+          <details class="coc"><summary>Read the code of conduct</summary>
+            <ul>
+              <li>Be kind and include everyone who wants to take part.</li>
+              <li>Keep club talk on FairGame and at school. Never share your own or another student's phone number, address or social media.</li>
+              <li>Never meet an adult from FairGame alone or outside school, and never accept a ride.</li>
+              <li>Follow your school's rules and safety rules for every experiment.</li>
+              <li>Tell a teacher, a parent, or FairGame right away if anything makes you uncomfortable.</li>
+            </ul>
+          </details>
+          <label class="chk"><input type="checkbox" id="cSchool"/> <span>My school knows about this club, or I will ask a teacher to sponsor it before our first meeting.</span></label>
+        </div>
+      </div>
+
       <button class="btn" type="button" id="acceptBtn" onclick="accept()">Accept invitation</button>
       <button class="btn ghost" type="button" onclick="switchAccount()">Use a different account</button>
+    </div>
+
+    <!-- Under 18: waiting on a parent -->
+    <div id="guardianWait" class="hidden">
+      <div class="gbox">
+        <strong>Almost there - your parent or guardian needs to approve.</strong>
+        <span id="gwText">We need permission from your parent or guardian before your club leader account opens.</span>
+      </div>
+      <button class="btn" type="button" id="gwEmailBtn" onclick="emailGuardian()">Email the permission form to my parent</button>
+      <label for="gwLink" style="margin-top:16px;">Or send them this link yourself</label>
+      <div style="display:flex;gap:8px;">
+        <input id="gwLink" readonly onclick="this.select()" style="font-family:monospace;font-size:.74rem;margin:0;" />
+        <button class="btn ghost" type="button" style="width:auto;padding:0 14px;" onclick="copyGuardianLink(this)">Copy</button>
+      </div>
+      <p class="small">Once they approve, open your invitation link again (or sign in at fairgameinitiative.org) and your portal will be ready.</p>
     </div>
 
     <div class="msg" id="msg"></div>
@@ -128,7 +208,9 @@ setTimeout(function () {
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const ROLE = { state_director: 'state director', regional_coordinator: 'regional coordinator' };
+const ROLE = { state_director: 'state director', regional_coordinator: 'regional fair director', teacher: 'school fair contact', ambassador: 'student club leader' };
+const SCHOOL_ROLES = ['teacher', 'ambassador'];
+const isSchoolInvite = () => SCHOOL_ROLES.includes(invite?.role);
 let STATE_NAMES = {};
 const INVITE_KEY = 'fg_pending_invite';
 function storedToken() {
@@ -173,13 +255,29 @@ async function init() {
 
   const state = STATE_NAMES[data.state_code] || data.state_code;
   const greet = data.full_name ? data.full_name.split(/\s+/)[0] + ', you' : 'You';
+  const where = data.region_name ? `${esc(data.region_name)}, ${esc(state)}` : esc(state);
   $('what').innerHTML = data.role === 'state_director'
     ? `${esc(greet)} have been invited to be the <strong>FairGame state director for ${esc(state)}</strong>.`
-    : `${esc(greet)} have been invited to be the <strong>FairGame regional coordinator for ${esc(data.region_name || 'a region')}</strong>, ${esc(state)}.`;
+    : data.role === 'teacher'
+    ? `${esc(greet)} have been invited to bring <strong>${esc(data.school_name || 'your school')}</strong> onto FairGame as its <strong>science fair contact</strong> (${where}).`
+    : data.role === 'ambassador'
+    ? `${esc(greet)} have been invited to be the <strong>student science fair club leader at ${esc(data.school_name || 'your school')}</strong> (${where}).`
+    : `${esc(greet)} have been invited to be the <strong>FairGame regional fair director for ${esc(data.region_name || 'a region')}</strong>, ${esc(state)}.`;
+  // Grade rules for the school's area (NEOSEF: 7th grade and up).
+  $('notices').innerHTML = (data.notices || []).map(n =>
+    `<div class="notice"><strong>${esc(n.short_name || 'Grade rule')}: grade ${n.grade_min === 0 ? 'K' : esc(n.grade_min)} and above only</strong>${esc(n.message || '')}${n.url ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener" style="color:#78350f;">More</a>` : ''}</div>`).join('');
   $('hint1').textContent = data.email_hint || 'the invited address';
 
   const { data: { session } } = await sb.auth.getSession();
   signedIn = session?.user || null;
+
+  if (data.status === 'awaiting_guardian') {
+    if (signedIn) { show('main'); await accept(true); return; }
+    show('main');
+    $('signin').classList.remove('hidden');
+    msg('You have already started this. Sign in with the invited address to see whether your parent has approved yet.', 'info');
+    return;
+  }
 
   if (data.status === 'accepted') {
     if (signedIn) { await accept(true); return; }
@@ -204,27 +302,125 @@ async function showReady() {
     $('replaceNote').textContent = 'You are an admin, which already covers every state. There is nothing to accept with this account.';
     $('replaceNote').classList.remove('hidden');
     $('acceptBtn').disabled = true;
-  } else if (role && !ROLE[role]) {
-    $('replaceNote').innerHTML = `This account is currently set up as a <strong>${esc(role)}</strong>. Accepting replaces that with ${esc(ROLE[invite.role])} access. If you want to keep both, use a different email for this.`;
+  } else if (role && role !== invite.role) {
+    const label = ROLE[role] || role;
+    $('replaceNote').innerHTML = `This account is currently set up as a <strong>${esc(label)}</strong>. Accepting replaces that with ${esc(ROLE[invite.role])} access. If you want to keep both, use a different email for this.`;
     $('replaceNote').classList.remove('hidden');
+  }
+  $('teacherDetails').classList.toggle('hidden', invite.role !== 'teacher');
+  $('clubDetails').classList.toggle('hidden', invite.role !== 'ambassador');
+  if (invite.role === 'ambassador') {
+    $('cName').value = $('cName').value || invite.full_name || signedIn.user_metadata?.name || '';
+    checkAge();
   }
 }
 
+/* Whole years between a date of birth and today. The database repeats
+   this check; this copy is only so nobody under 13 fills in the form for
+   nothing. */
+function ageFrom(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
+  const b = new Date(iso + 'T12:00:00'), t = new Date();
+  if (isNaN(b) || b > t) return null;
+  let a = t.getFullYear() - b.getFullYear();
+  if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) a--;
+  return a;
+}
+function checkAge() {
+  const a = ageFrom($('cBirth').value);
+  const under13 = a !== null && a < 13;
+  $('ageStop').classList.toggle('hidden', !under13);
+  $('guardianFields').classList.toggle('hidden', !(a !== null && a >= 13 && a < 18));
+  $('clubAgree').classList.toggle('hidden', under13);
+  $('acceptBtn').disabled = under13;
+}
+window.checkAge = checkAge;
+
+/* What the person confirmed on the form. Null when something is missing
+   (and msg() has said what). */
+function readDetails() {
+  if (!isSchoolInvite()) return {};
+  if (invite.role === 'teacher') {
+    if (!$('tAdult').checked) { msg('Please confirm you are 18 or older and connected to this school.'); return null; }
+    if (!$('tTerms').checked) { msg('Please agree to the Terms of Service and Privacy Policy.'); return null; }
+    return { adult_staff: 'true', terms: 'true', privacy: 'true' };
+  }
+  const a = ageFrom($('cBirth').value);
+  if (!$('cName').value.trim()) { msg('Enter your full name.'); return null; }
+  if (a === null) { msg('Enter your date of birth.'); return null; }
+  if (a < 13) { msg('Student club leaders must be 13 or older.'); return null; }
+  if (!$('cTerms').checked || !$('cConduct').checked || !$('cSchool').checked) { msg('Please tick all three boxes to continue.'); return null; }
+  const d = { birthdate: $('cBirth').value, grade: $('cGrade').value, student_name: $('cName').value.trim(),
+              terms: 'true', privacy: 'true', conduct: 'true', school_ok: 'true' };
+  if (a < 18) {
+    d.guardian_name = $('gName').value.trim();
+    d.guardian_email = $('gEmail').value.trim();
+    if (!d.guardian_name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.guardian_email)) { msg('Enter your parent or guardian\'s name and email address.'); return null; }
+    if (d.guardian_email.toLowerCase() === (signedIn?.email || '').toLowerCase()) { msg('That is your own email. Enter your parent or guardian\'s address.'); return null; }
+  }
+  return d;
+}
+
+let guardianToken = null;
+function showGuardianWait(data) {
+  guardianToken = data.consent_token;
+  $('signin').classList.add('hidden'); $('ready').classList.add('hidden');
+  $('notices').classList.add('hidden');
+  $('guardianWait').classList.remove('hidden');
+  $('gwLink').value = location.origin + '/guardian-permission?token=' + encodeURIComponent(guardianToken);
+  $('gwText').textContent = `We need permission from your parent or guardian${data.guardian_email_hint ? ' (' + data.guardian_email_hint + ')' : ''} before your club leader account opens. It takes them about two minutes.`;
+  $('msg').className = 'msg';
+}
+
+async function emailGuardian() {
+  const b = $('gwEmailBtn');
+  b.disabled = true; b.textContent = 'Sending…';
+  try {
+    const { data, error } = await sb.functions.invoke('create-invite', { body: { action: 'guardian_permission' } });
+    if (error || !data) throw new Error('not sent');
+    if (data.already_signed) { msg('Your parent has already approved. Taking you to your portal…', 'ok'); setTimeout(() => accept(), 800); return; }
+    if (!data.emailed) throw new Error(data.email_error || 'not sent');
+    msg('Sent. Ask your parent or guardian to check their inbox (and spam folder).', 'ok');
+  } catch (_) {
+    msg('We could not send the email from here. Copy the link below and send it to your parent or guardian yourself.', 'info');
+  } finally {
+    b.disabled = false; b.textContent = 'Email the permission form to my parent';
+  }
+}
+window.emailGuardian = emailGuardian;
+
+async function copyGuardianLink(btn) {
+  try { await navigator.clipboard.writeText($('gwLink').value); } catch (_) { $('gwLink').select(); document.execCommand('copy'); }
+  btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+}
+window.copyGuardianLink = copyGuardianLink;
+
 async function accept(quiet) {
   const btn = $('acceptBtn');
+  const resuming = quiet && invite?.status === 'awaiting_guardian';
+  const details = resuming ? {} : quiet ? {} : readDetails();
+  if (details === null) return;
   if (btn) { btn.disabled = true; btn.textContent = 'Accepting…'; }
-  const { data, error } = await sb.rpc('fg_accept_invite', { p_token: token });
+  const { data, error } = await sb.rpc('fg_accept_invite', { p_token: token, p_details: details });
   if (error) {
     if (btn) { btn.disabled = false; btn.textContent = 'Accept invitation'; }
     if (quiet) { show('main'); await showReady(); }
-    msg(error.message, 'err');
+    // Waiting on a parent and asked again without details: show the form.
+    if (!(resuming && /date of birth|Terms of Service/i.test(error.message))) msg(error.message, 'err');
     return;
   }
+  if (data.pending_guardian) { show('main'); showGuardianWait(data); return; }
   clearPending();
   show('main');
-  $('signin').classList.add('hidden'); $('ready').classList.add('hidden');
-  msg(data.already ? 'You have already accepted this. Taking you to your state page…' : 'Done. Taking you to your state page…', 'ok');
+  $('signin').classList.add('hidden'); $('ready').classList.add('hidden'); $('guardianWait').classList.add('hidden');
   window.fgTrack?.('invite-accepted', { role: data.role });
+  if (SCHOOL_ROLES.includes(data.role)) {
+    // New school contacts and club leaders start with the onboarding quiz.
+    msg(data.already ? 'You have already accepted this. Taking you to your portal…' : 'Welcome to FairGame! A few questions to build your plan…', 'ok');
+    setTimeout(() => location.replace('/onboarding'), 1200);
+    return;
+  }
+  msg(data.already ? 'You have already accepted this. Taking you to your state page…' : 'Done. Taking you to your state page…', 'ok');
   setTimeout(() => location.replace('/portal-state'), 1200);
 }
 
@@ -264,7 +460,10 @@ async function verifyCode() {
   signedIn = data.user;
   $('msg').className = 'msg';
   await showReady();
-  await accept();
+  // A school contact or club leader still has boxes to tick (and a club
+  // leader under 18 may already be waiting on a parent).
+  if (invite?.status === 'awaiting_guardian') { await accept(true); return; }
+  if (!isSchoolInvite()) await accept();
 }
 
 async function switchAccount() {

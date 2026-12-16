@@ -389,6 +389,15 @@ async function go(user) {
       return;
     }
 
+    // New teachers, students and club leaders build their plan first -
+    // including a teacher whose account is still under review, so the
+    // wait is not wasted. Once only; "Skip for now" counts.
+    if (await needsOnboarding(user, role)) {
+      await trackLogin('onboarding', role, user);
+      window.location.replace('/onboarding');
+      return;
+    }
+
     // A deactivated judge keeps the judge role; the judges row decides.
     if (role === 'judge') {
       const jStatus = await pendingJudgeStatus();
@@ -426,6 +435,25 @@ async function go(user) {
   } finally {
     routingGuard = false;
   }
+}
+
+/* ── Onboarding quiz (onboarding.html, migration 21) ───────────────
+   Only accounts made in the last 30 days are sent there automatically;
+   older ones find it on their portal's My Plan tab. Any failure to
+   check lets the person through rather than trapping them. */
+const ONBOARDING_ROLES = ['teacher', 'student', 'ambassador'];
+async function needsOnboarding(user, role) {
+  if (!ONBOARDING_ROLES.includes(role) || !user?.id) return false;
+  const doneKey = 'fg_onboarding_done_' + user.id;
+  try { if (localStorage.getItem(doneKey)) return false; } catch (_) {}
+  const created = Date.parse(user.created_at || '');
+  if (!created || Date.now() - created > 30 * 864e5) return false;
+  try {
+    const { data, error } = await sb.from('user_onboarding').select('completed_at').eq('user_id', user.id).maybeSingle();
+    if (error) return false;
+    if (data?.completed_at) { try { localStorage.setItem(doneKey, '1'); } catch (_) {} return false; }
+    return true;
+  } catch (_) { return false; }
 }
 
 /* ── Attach a role to an account that has none (Google path) ──── */
@@ -677,6 +705,7 @@ function showPendingScreen(email, role, status) {
         : `<strong style="display:block;margin-bottom:4px;">Your ${role} account is pending approval.</strong>
       We review all ${role} accounts personally to ensure a safe environment for students. You'll receive an email at <strong>${email}</strong> once your account is approved - typically within 1–3 business days.`}
     </div>
+    ${!paused && ONBOARDING_ROLES.includes(role) ? `<a href="/onboarding" class="btn-main" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px;">Build your personal plan while you wait &rarr;</a>` : ''}
     <p style="font-size:.78rem;color:var(--gray-500);line-height:1.6;margin:0 0 16px;">Your sign-in worked - nothing is wrong with your password or link, and you do not need to sign up again.</p>
     <button onclick="doSignOut()" style="width:100%;padding:10px;background:none;border:1.5px solid var(--gray-200);border-radius:3px;font-size:.82rem;color:var(--gray-500);cursor:pointer;">
       Sign out and switch accounts

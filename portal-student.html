@@ -28,6 +28,7 @@
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
     <a class="pnav-link active" data-section="home"      data-label="Dashboard"      onclick="showSection('home',this)">Dashboard</a>
+    <a class="pnav-link"       data-section="plan"      data-label="My Plan"        onclick="showSection('plan',this)">My Plan</a>
     <a class="pnav-link"       data-section="project"   data-label="My Project"     onclick="showSection('project',this)">My Project</a>
     <a class="pnav-link"       data-section="resources" data-label="Resources"      onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-section">Connect</div>
@@ -62,6 +63,10 @@
         <div class="kpi-card"><div class="kpi-card-n" id="kField">–</div><div class="kpi-card-l">Project Field</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kMessages">–</div><div class="kpi-card-l">Messages</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kResources">6</div><div class="kpi-card-l">Resources Available</div></div>
+      </div>
+      <div class="card" id="planNextCard">
+        <div class="card-header"><h3>Your plan: next steps</h3><a class="btn-xs" href="/onboarding">Retake quiz</a></div>
+        <div class="card-body" id="planNext"><div class="spinner-wrap"><div class="spinner"></div></div></div>
       </div>
 
       <!-- Welcome card -->
@@ -124,6 +129,15 @@
         </div>
       </div>
     </div>
+    <!-- MY PLAN (onboarding-data.js + plan-view.js) -->
+    <div class="portal-section" id="sec-plan">
+      <div class="section-heading" style="display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;">
+        <div><h2>My Plan</h2><p>Built from your answers. Tick steps off as you go - each one links to the worksheet or guide that helps.</p></div>
+        <a class="btn-outline" href="/onboarding">Change my answers</a>
+      </div>
+      <div class="card"><div class="card-body" id="planBody"><div class="spinner-wrap"><div class="spinner"></div></div></div></div>
+    </div>
+
 
     <!-- ── MY PROJECT ── -->
     <div class="portal-section" id="sec-project">
@@ -553,6 +567,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/portal-shared.js"></script>
 <script src="/mentor-thread.js"></script>
+<script src="/onboarding-data.js"></script>
+<script src="/plan-view.js"></script>
 <script src="/portal-student.js"></script>
 </body>
 </html>

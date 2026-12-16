@@ -40,7 +40,7 @@ function fmtDate(d) {
   const t = new Date(String(d).length === 10 ? d + 'T12:00:00' : d);
   return isNaN(t) ? '' : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
-const ROLE_LABEL = { state_director: 'State director', regional_coordinator: 'Regional coordinator', admin: 'Admin' };
+const ROLE_LABEL = { state_director: 'State director', regional_coordinator: 'Regional fair director', teacher: 'School contact', ambassador: 'Student club leader', admin: 'Admin' };
 const stateName = c => SP.stateNames[c] || c || '';
 const countyOf = j => Array.isArray(j.county) ? j.county[0] : j.county;
 
@@ -79,7 +79,7 @@ const DEMO_OVERVIEW = {
 requireAuth(['state_director', 'regional_coordinator'], async () => {
   try {
     const regions = await FG_GEO.regions('US');
-    regions.forEach(r => { SP.stateNames[r.code] = r.name; });
+    regions.forEach(r => { SP.stateNames[r.code] = r.name; (SP.stateCenters ||= {})[r.code] = [r.lat, r.lng]; });
   } catch (_) { /* names are cosmetic; codes still work */ }
 
   const q = new URLSearchParams(location.search);
@@ -106,6 +106,21 @@ requireAuth(['state_director', 'regional_coordinator'], async () => {
   setupChrome();
   onSectionLoad('home', loadOverview);
   ['fairs', 'judges', 'regions', 'team'].forEach(s => onSectionLoad(s, () => { if (!SP.data) return loadOverview(); }));
+  // portal-state-schools.js
+  onSectionLoad('schools', async () => {
+    if (!SP.data) await loadOverview();
+    if (typeof window.loadSchools === 'function') await window.loadSchools();
+  });
+  // portal-state-outreach.js
+  onSectionLoad('judges', async () => {
+    if (!SP.data) await loadOverview();
+    window.loadJudgeLink?.();
+  });
+  onSectionLoad('outreach', async () => {
+    if (!SP.data) await loadOverview();
+    await window.loadOutreach?.();
+  });
+  onSectionLoad('previews', () => window.loadPreviews?.());
 });
 
 /* Labels, the admin preview bar, and what this person can change. */
@@ -124,7 +139,7 @@ function setupChrome() {
   document.body.classList.toggle('sp-readonly', asCoordinator);
   if (asCoordinator) {
     document.querySelectorAll('.sp-team-link').forEach(a => a.style.display = 'none');
-    document.getElementById('regionsSub').textContent = 'Your region and the counties in it. Your state director draws the regions.';
+    document.getElementById('regionsSub').textContent = 'Your region and the counties in it. Your state director draws the regions; you add the schools and clubs in it on the Schools & Clubs tab.';
   }
   document.getElementById('directorInviteCard').style.display = isAdmin && !viewingRegion ? '' : 'none';
 
@@ -229,7 +244,7 @@ function fillRegionSelects() {
   if (SP.role === 'admin') {
     const pr = document.getElementById('previewRegion');
     pr.innerHTML = '<option value="">As state director</option>' +
-      regions.map(r => `<option value="${esc(r.id)}"${r.id === SP.region ? ' selected' : ''}>As coordinator: ${esc(r.name)}</option>`).join('');
+      regions.map(r => `<option value="${esc(r.id)}"${r.id === SP.region ? ' selected' : ''}>As fair director: ${esc(r.name)}</option>`).join('');
   }
 }
 
@@ -262,7 +277,9 @@ function renderHome() {
     const go = { fair: 'Open fair', judge: 'Show judge', region: 'Open region' };
     list.innerHTML = '<ul class="sp-issues">' + sorted.map(i => {
       const live = i.id && go[i.kind];
-      return `<li${live ? ` class="sp-go" tabindex="0" role="button" data-kind="${esc(i.kind)}" data-id="${esc(i.id)}"` : ''}><span class="sp-dot ${i.severity === 'warn' ? 'warn' : ''}" title="${i.severity === 'warn' ? 'Needs fixing' : 'Worth a look'}"></span><span class="sp-kind">${esc(i.kind)}</span><span>${esc(i.message)}</span>${live ? `<span class="sp-arrow">${go[i.kind]} →</span>` : ''}</li>`;
+      // Migration 18 still words this one with the old role name.
+      const text = String(i.message || '').replace('has no coordinator yet', 'has no regional fair director yet');
+      return `<li${live ? ` class="sp-go" tabindex="0" role="button" data-kind="${esc(i.kind)}" data-id="${esc(i.id)}"` : ''}><span class="sp-dot ${i.severity === 'warn' ? 'warn' : ''}" title="${i.severity === 'warn' ? 'Needs fixing' : 'Worth a look'}"></span><span class="sp-kind">${esc(i.kind)}</span><span>${esc(text)}</span>${live ? `<span class="sp-arrow">${go[i.kind]} →</span>` : ''}</li>`;
     }).join('') + '</ul>';
     list.querySelectorAll('li.sp-go').forEach(li => {
       const open = () => openIssue(li.dataset.kind, li.dataset.id);
@@ -601,7 +618,7 @@ async function deleteRegion() {
   const id = document.getElementById('regionId').value;
   const r = (SP.data.regions || []).find(x => x.id === id);
   if (!r) return;
-  if (!confirm(`Delete the region "${r.name}"?\n\nIts coordinator keeps their account but will see nothing until given another region, and any open invitations for it are withdrawn.`)) return;
+  if (!confirm(`Delete the region "${r.name}"?\n\nIts regional fair director keeps their account but will see nothing until given another region, and any open invitations for it are withdrawn.`)) return;
   if (!sb) { showMsg('regionMsg', 'Preview mode - nothing was deleted.', 'info'); return; }
   const { error } = await sb.rpc('fg_delete_region', { p_id: id });
   if (error) { showMsg('regionMsg', error.message, 'err'); return; }

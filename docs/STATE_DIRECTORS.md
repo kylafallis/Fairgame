@@ -35,6 +35,19 @@ look wrong.
    and presses "Save and mark verified". The old status is kept, and the
    undo is at the bottom of the file.
 
+6. **Run migration 21** (`supabase/migrations/21_schools_clubs_onboarding.sql`)
+   and **redeploy the invite function** (`supabase functions deploy
+   create-invite`). It adds schools and student clubs, grade rules
+   (NEOSEF), the club leader age and parent-permission checks, and the
+   onboarding quiz. Nothing existing is changed or removed.
+
+7. **Run migration 22** (`supabase/migrations/22_judge_links_and_outreach.sql`)
+   and **deploy the outreach function** (`supabase functions deploy
+   send-outreach`). It adds each director's judge sign-up link and the
+   Email & Outreach tab. Optionally add FairGame's mailing address so it
+   is printed at the bottom of every outreach email:
+   `insert into fg_settings (key, value) values ('org_postal_address', '...')`.
+
 Migration `17_homepage_stats.sql` is on the `claude/charming-gates-c3tnmq`
 branch and does not interact with 18 or 19, so the order between them does
 not matter.
@@ -79,6 +92,98 @@ down without deleting its record. Coordinators can open fairs but not edit.
 
 Every item in **Things to check** is clickable: fair items open that fair's
 editor, judge items jump to the judge, region items open the region.
+
+## Regional fair directors
+
+The database role is still called `regional_coordinator`; everywhere people
+see it, it is now **regional fair director**. Invite one from the state
+page (Team & Invitations) or from the admin portal (States & Directors →
+Invite a regional fair director: pick the state, then the region).
+
+## Schools and student clubs
+
+**Schools & Clubs** in the state portal is a map (OpenStreetMap) plus a
+list. Regional fair directors can add and invite schools in their own
+region only; state directors anywhere in their state; admins anywhere.
+
+1. **+ Add a school** or **+ Add a student club**.
+2. Type the address and press **Find**, or click the map to drop the pin
+   (drag it to fine-tune). The address, city, ZIP and county fill in.
+3. Enter the name, grades, fair status and contact email (for a club, the
+   student leader's email), then **Save and send invitation**.
+
+The link goes to the contact email, works once, only for that address, and
+lasts 30 days.
+
+- **A school contact** confirms they are 18+ and connected to the school,
+  agrees to the terms, and gets a teacher account straight away (no
+  approval queue; the invitation is the approval).
+- **A student club leader** enters their date of birth. Under 13 cannot
+  accept. The database checks the age and keeps only "13-17" or "18+", not
+  the birthday. They agree to the terms, privacy policy and club leader
+  code of conduct, and confirm the school knows about the club. If they
+  are under 18, their parent or guardian gets a permission form
+  (`/guardian-permission`); the account opens only when the parent signs,
+  and closes if the parent withdraws. Every agreement is recorded in
+  `invite_attestations`.
+
+### Grade rules (NEOSEF)
+
+`fair_grade_rules` holds fairs that only take certain grades. NEOSEF
+(grades 7-12; Cuyahoga, Geauga, Lake, Lorain, Medina, Portage and Summit
+counties) is seeded. A school pinned in one of those counties shows the
+warning in the editor, gets it in the invitation email and on the accept
+page ("notified" appears next to it in the list), and students and
+teachers there see it in their plan. To add another fair's rule, insert
+a row in `fair_grade_rules`. Check the NEOSEF counties against neosef.org
+each season.
+
+## Onboarding quiz
+
+New teachers, students and club leaders go to `/onboarding` once after
+signing in (accounts under 30 days old; there is a "Skip for now"). They
+pick everything they are struggling with, and get a dated plan where each
+step links to the matching FairGame templates. The plan lives on a new
+**My Plan** tab in their portal. Admin → States & Directors → *Onboarding:
+what people are struggling with* counts the answers.
+
+## Judge sign-up links
+
+Every state director and regional fair director has their own link, shown
+on the Judges tab and the Email & Outreach tab:
+`/volunteer?src=dir-xxxxxxxx#judge`. It is the normal volunteer form; the
+code is saved in `judges.signup_source`, so the page can count how many
+judges signed up through each person's link. The form greets those judges
+with the director's region.
+
+## Email & Outreach
+
+Two rows of tabs: **who** (judges, teachers & schools, student club
+leaders, regional fair directors (state directors only), everyone) and
+**what** (recruiting, fair date & registration, update, reminder, thank
+you, other). Each combination drafts a full email from
+`outreach-templates.js`, filled with the director's name, area, chosen
+fair and judge link. Every word can be edited. Then:
+
+- **Copy** (email, subject or body) or **Open in my email app**, or
+- **Send me a test**, then **Send to N people**. Each person gets their
+  own copy with their first name, and replies go to the director.
+
+Sending rules (in `send-outreach`): judges' addresses are looked up on the
+server and never reach the director's browser; at most 500 people per send
+and 10 sends per director per day; anyone who unsubscribed is skipped;
+every email ends with a one-click unsubscribe link (`/unsubscribe`); every
+send is logged with its full text in `outreach_sends` (admins can read all
+of them, and directors see their own under "Sent from here"). The page
+will not send while anything in [square brackets] is unfilled. No em dashes
+or en dashes ever go out: the templates have none, and anything typed is
+cleaned on copy and on send.
+
+## Preview accounts
+
+Shows the teacher, student, student club leader and judge portals, and the
+teacher and student onboarding quizzes, in demo mode inside the page, so
+directors can see exactly what the people they invite will see.
 
 ## Regions map
 

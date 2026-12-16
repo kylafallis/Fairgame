@@ -5,6 +5,7 @@ let projectData = {};
 
 /* ── Init ── */
 requireAuth('student', async (user) => {
+  window.FG_PLAN_VIEW?.mount({ section: 'planBody', next: 'planNext', role: 'student' }).catch(() => {});
   studentId = user.id;
   const name = user.user_metadata?.name || user.email?.split('@')[0] || 'there';
   document.getElementById('welcomeName').textContent = name;

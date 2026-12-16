@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Parent Permission - FairGame Initiative</title>
+  <link rel="icon" href="/images/Logo_transparent.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-900:#1c3a1c; --green-600:#357a38; --green-50:#f1faf2;
+      --gray-700:#3d453d; --gray-500:#6b756b; --gray-300:#a3ada3; --gray-200:#e2e6e2; --gray-100:#eef1ee;
+      --amber-bg:#fff8e1; --amber-ink:#78350f; --red-bg:#fef2f2; --red-ink:#7f1d1d;
+      --ff-serif:'Playfair Display',Georgia,serif; --ff-sans:'DM Sans',system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--green-50); color:var(--gray-700); font-family:var(--ff-sans); font-size:16px; line-height:1.65; }
+    .shell { max-width:660px; margin:0 auto; padding:0 16px 80px; }
+    header { padding:30px 0 0; text-align:center; }
+    header img { height:42px; }
+    .org { font-family:var(--ff-serif); color:var(--green-900); font-size:1.05rem; margin-top:4px; }
+    .sheet { background:#fff; border-top:3px solid var(--green-600); box-shadow:0 4px 20px rgba(0,0,0,.08); padding:32px 34px; margin-top:20px; }
+    h1 { font-family:var(--ff-serif); font-weight:600; color:var(--green-900); font-size:1.5rem; line-height:1.3; margin:0 0 8px; }
+    h2 { font-family:var(--ff-serif); font-weight:600; color:var(--green-900); font-size:1.08rem; margin:26px 0 8px; }
+    p { margin:0 0 12px; }
+    .sub { color:var(--gray-500); font-size:.92rem; }
+    .who { background:var(--green-50); padding:12px 16px; margin:16px 0; }
+    .who div { display:flex; gap:12px; font-size:.92rem; }
+    .who .k { color:var(--gray-500); width:90px; flex-shrink:0; }
+    .promise p { border-left:3px solid var(--green-600); padding-left:12px; font-size:.93rem; }
+    .notice { background:var(--amber-bg); border:1.5px solid #f59e0b; color:var(--amber-ink); padding:12px 14px; font-size:.9rem; margin:14px 0; }
+    label.lbl { display:block; font-size:.76rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--gray-500); margin-bottom:5px; }
+    input[type=text], input[type=tel], select { width:100%; padding:11px 12px; border:1.5px solid #c8cec8; border-radius:3px; font:inherit; font-size:.95rem; margin-bottom:14px; background:#fff; }
+    input:focus, select:focus { outline:none; border-color:var(--green-600); }
+    .agree { display:flex; gap:10px; align-items:flex-start; font-size:.9rem; margin:6px 0 16px; cursor:pointer; }
+    .agree input { margin-top:4px; flex-shrink:0; }
+    button.primary { width:100%; padding:13px; background:var(--green-600); color:#fff; border:none; border-radius:3px; font:inherit; font-weight:600; cursor:pointer; }
+    button.primary:disabled { opacity:.6; cursor:wait; }
+    button.link { background:none; border:none; color:var(--green-600); text-decoration:underline; font:inherit; cursor:pointer; padding:0; }
+    .msg { display:none; padding:11px 14px; font-size:.88rem; margin-top:14px; border-radius:3px; }
+    .msg.show { display:block; }
+    .msg.err { background:var(--red-bg); color:var(--red-ink); border:1.5px solid #dc2626; }
+    .msg.info { background:var(--amber-bg); color:var(--amber-ink); border:1.5px solid #f59e0b; }
+    .state { text-align:center; padding:12px 0; }
+    .big { font-family:var(--ff-serif); font-size:1.35rem; color:var(--green-900); margin-bottom:8px; }
+    .spin { width:30px; height:30px; border:3px solid var(--gray-200); border-top-color:var(--green-600); border-radius:50%; animation:sp .8s linear infinite; margin:10px auto; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+    footer { text-align:center; font-size:.8rem; color:var(--gray-300); margin-top:24px; }
+    footer a { color:var(--gray-500); }
+    .hide { display:none !important; }
+    @media (max-width:520px) { .sheet { padding:24px 18px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <img src="/files/brand/fairgame-logo-forestgreen.svg" alt="FairGame Initiative" onerror="this.style.display='none'" />
+    <div class="org">FairGame Initiative</div>
+  </header>
+  <div class="sheet">
+    <div id="stLoading" class="state"><div class="spin"></div><p>Opening your permission form…</p></div>
+
+    <div id="stInvalid" class="state hide">
+      <div class="big">This link is not valid</div>
+      <p id="invalidWhy">It may have expired, or the address may have been copied incompletely.</p>
+      <p>Email <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a> and we will send a new one.</p>
+    </div>
+
+    <div id="stForm" class="hide">
+      <h1>Permission for your child to lead a science fair club</h1>
+      <p class="sub">Your child was invited by their regional science fair director to lead a student science fair club. Because they are under 18, their account stays closed until you say yes.</p>
+      <div class="who">
+        <div><span class="k">Student</span><span id="fStudent">–</span></div>
+        <div id="rowGrade" class="hide"><span class="k">Grade</span><span id="fGrade">–</span></div>
+        <div id="rowSchool" class="hide"><span class="k">School</span><span id="fSchool">–</span></div>
+      </div>
+      <div id="fNotices"></div>
+
+      <h2>What a club leader does</h2>
+      <p>FairGame is a free nonprofit that helps students take part in science fairs. A club leader gathers classmates who want to do science fair projects, shares FairGame's free guides and templates, and works with a teacher to run club meetings or a school fair.</p>
+
+      <h2>How we keep your child safe</h2>
+      <div class="promise">
+        <p><strong>Their account is limited.</strong> Club leaders see guides, a planning checklist, and the students they add. The only people they can contact through FairGame are the FairGame team.</p>
+        <p><strong>We collect as little as possible.</strong> Name, school, grade and email. We checked their age and kept only that they are 13-17, not their birthday.</p>
+        <p><strong>We never sell or share their information</strong>, and never show their contact details publicly. See our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+        <p><strong>They agreed to a code of conduct:</strong> no sharing phone numbers, addresses or social media, never meeting an adult from FairGame alone, and telling a teacher, parent or FairGame if anything feels wrong.</p>
+      </div>
+
+      <h2>You can change your mind</h2>
+      <p>This permission lasts one school year. You can withdraw it at any time from this same link, without giving a reason. Their club leader account closes straight away when you do.</p>
+
+      <h2>Your agreement</h2>
+      <label class="lbl" for="gName">Your full name</label>
+      <input type="text" id="gName" autocomplete="name" />
+      <label class="lbl" for="gRel">Your relationship to the student</label>
+      <select id="gRel"><option value="">Select…</option><option>Parent</option><option>Legal guardian</option><option>Grandparent</option><option>Foster carer</option><option>Other</option></select>
+      <label class="lbl" for="gPhone">Phone number (optional, only if we need to reach you)</label>
+      <input type="tel" id="gPhone" autocomplete="tel" />
+      <label class="agree" for="gAgree"><input type="checkbox" id="gAgree" /><span>I am the parent or legal guardian of the student named above. I have read this page and the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="/terms" target="_blank" rel="noopener">Terms</a>, and I give permission for them to have a FairGame student club leader account. I understand I can withdraw this at any time.</span></label>
+      <button class="primary" id="signBtn" onclick="submitConsent()">Give permission</button>
+      <div class="msg" id="formMsg"></div>
+    </div>
+
+    <div id="stSigned" class="hide">
+      <div class="state">
+        <div class="big">Permission is on file</div>
+        <p id="signedWhen">Thank you.</p>
+        <p>Your child's club leader account is now open. They can sign in at fairgameinitiative.org.</p>
+      </div>
+      <p class="sub" style="text-align:center;margin-top:18px;">Changed your mind? <button class="link" onclick="revokeConsent()">Withdraw permission</button></p>
+      <div class="msg" id="signedMsg"></div>
+    </div>
+
+    <div id="stRevoked" class="hide">
+      <div class="state">
+        <div class="big">Permission withdrawn</div>
+        <p>Your child's club leader account is closed. Nothing further will happen.</p>
+        <p>If you change your mind, email <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a>.</p>
+      </div>
+    </div>
+  </div>
+  <footer>FairGame Initiative &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a><br/>Questions? <a href="mailto:fairgameinitiative@outlook.com">fairgameinitiative@outlook.com</a></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+/* For a parent or guardian with no FairGame account. Runs anonymously
+   against narrow functions scoped to the one permission row named by the
+   token in the link (migration 21 for the lookup; the sign and withdraw
+   functions are the mentoring ones from migration 08). Signing opens the
+   club leader account; withdrawing closes it - both by database trigger. */
+const SB_URL = 'https://buzcxrbjutexiofetgvn.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1emN4cmJqdXRleGlvZmV0Z3ZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM3Nzc1NTEsImV4cCI6MjA4OTM1MzU1MX0.ifMup4fCcfHaf7Q4TYfi1X1V-J8tQpu2JwaqvjBcsBQ';
+const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+const TOKEN = new URLSearchParams(location.search).get('token');
+try { history.replaceState(null, '', location.pathname + '?token=' + encodeURIComponent(TOKEN || '')); } catch (_) {}
+
+const $ = id => document.getElementById(id);
+function show(id) { ['stLoading', 'stInvalid', 'stForm', 'stSigned', 'stRevoked'].forEach(s => $(s).classList.toggle('hide', s !== id)); }
+function say(id, text, kind) { const el = $(id); el.textContent = text; el.className = 'msg show ' + (kind || 'info'); }
+function invalid(why) { if (why) $('invalidWhy').textContent = why; show('stInvalid'); }
+function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c])); }
+const longDate = d => new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+async function boot() {
+  if (!TOKEN || !/^[0-9a-f-]{36}$/i.test(TOKEN)) { invalid('This address is missing its permission code, or the code was copied incompletely.'); return; }
+  let row;
+  try {
+    const { data, error } = await sb.rpc('fg_club_consent_lookup', { p_token: TOKEN });
+    if (error) throw error;
+    row = data;
+  } catch (_) { invalid('We could not open this form just now. Please try again in a few minutes.'); return; }
+  if (!row) { invalid('We could not find a permission form for this link.'); return; }
+  if (row.revoked_at) { show('stRevoked'); return; }
+  if (row.signed_at) { $('signedWhen').textContent = 'Signed on ' + longDate(row.signed_at) + '. Thank you.'; show('stSigned'); return; }
+  if (row.expired) { invalid('This permission link has expired. Links are valid for 30 days. Your child can request a new one by opening their invitation again.'); return; }
+
+  $('fStudent').textContent = row.student_name || '–';
+  if (row.student_grade) { $('fGrade').textContent = row.student_grade; $('rowGrade').classList.remove('hide'); }
+  if (row.school_name) { $('fSchool').textContent = row.school_name; $('rowSchool').classList.remove('hide'); }
+  if (row.guardian_name) $('gName').value = row.guardian_name;
+  $('fNotices').innerHTML = (row.notices || []).map(n => `<div class="notice"><strong>${esc(n.short_name)}:</strong> ${esc(n.message)}</div>`).join('');
+  show('stForm');
+}
+
+async function submitConsent() {
+  const name = $('gName').value.trim(), rel = $('gRel').value, phone = $('gPhone').value.trim();
+  if (!name) { say('formMsg', 'Please enter your full name.', 'err'); return; }
+  if (!rel) { say('formMsg', 'Please tell us your relationship to the student.', 'err'); return; }
+  if (!$('gAgree').checked) { say('formMsg', 'Please tick the box to confirm you agree.', 'err'); return; }
+  const btn = $('signBtn'); btn.disabled = true;
+  say('formMsg', 'Recording your permission…', 'info');
+  let result;
+  try {
+    const { data, error } = await sb.rpc('fg_consent_sign', { p_token: TOKEN, p_guardian_name: name, p_relationship: rel, p_guardian_phone: phone || null });
+    if (error) throw error;
+    result = data;
+  } catch (_) { btn.disabled = false; say('formMsg', 'We could not save that just now. Please try again in a moment.', 'err'); return; }
+  btn.disabled = false;
+  const problems = { INVALID: 'This link is no longer valid.', REVOKED: 'This permission was already withdrawn.', ALREADY_SIGNED: 'Permission has already been given. Thank you.', EXPIRED: 'This link has expired.', NAME_REQUIRED: 'Please enter your full name.' };
+  if (result !== 'OK') { say('formMsg', problems[result] || 'Something went wrong.', 'err'); return; }
+  $('signedWhen').textContent = 'Signed on ' + longDate(new Date()) + '. Thank you.';
+  show('stSigned'); window.scrollTo(0, 0);
+}
+window.submitConsent = submitConsent;
+
+async function revokeConsent() {
+  if (!confirm('Withdraw permission? Your child\'s club leader account closes straight away.')) return;
+  try {
+    const { data, error } = await sb.rpc('fg_consent_revoke', { p_token: TOKEN, p_reason: null });
+    if (error || data !== 'OK') throw new Error();
+  } catch (_) { say('signedMsg', 'We could not withdraw it just now. Please email fairgameinitiative@outlook.com and we will do it straight away.', 'err'); return; }
+  show('stRevoked'); window.scrollTo(0, 0);
+}
+window.revokeConsent = revokeConsent;
+
+boot();
+</script>
+</body>
+</html>

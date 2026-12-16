@@ -174,9 +174,13 @@ window.fgResumeInvite = fgResumeInvite;
    the database decides whether this person may invite that one. */
 async function fgCreateInvite(p) {
   if (!sb) throw new Error('Not connected.');
-  const body = { role: p.role, email: p.email, full_name: p.full_name || '',
-                 state: p.state || null, region_id: p.region_id || null,
-                 send_email: p.send_email !== false };
+  // A school or student club pinned on the map: the database reads the
+  // contact, role and grade notices off the school itself.
+  const body = p.school_id
+    ? { school_id: p.school_id, send_email: p.send_email !== false }
+    : { role: p.role, email: p.email, full_name: p.full_name || '',
+        state: p.state || null, region_id: p.region_id || null,
+        send_email: p.send_email !== false };
   let notDeployed = false;
   try {
     const { data, error } = await sb.functions.invoke('create-invite', { body });
@@ -195,10 +199,12 @@ async function fgCreateInvite(p) {
     notDeployed = true;
   }
   if (!notDeployed) throw new Error('Could not create the invitation.');
-  const { data: inv, error } = await sb.rpc('fg_create_invite', {
-    p_role: body.role, p_email: body.email, p_full_name: body.full_name,
-    p_state: body.state, p_region_id: body.region_id,
-  });
+  const { data: inv, error } = body.school_id
+    ? await sb.rpc('fg_invite_school', { p_school_id: body.school_id })
+    : await sb.rpc('fg_create_invite', {
+        p_role: body.role, p_email: body.email, p_full_name: body.full_name,
+        p_state: body.state, p_region_id: body.region_id,
+      });
   if (error) throw new Error(error.message);
   return {
     ...inv,

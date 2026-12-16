@@ -11,6 +11,7 @@ const DEMO_STUDENTS = [
 
 /* ── Init ── */
 requireAuth('ambassador', async (user) => {
+  window.FG_PLAN_VIEW?.mount({ section: 'planBody', next: 'planNext', role: 'ambassador' }).catch(() => {});
   ambassadorId = user.id;
   await loadStudents();
   onSectionLoad('documents', populateDocSelect);

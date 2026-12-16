@@ -779,7 +779,19 @@ function readSignupTags() {
 function initJudgeReferral() {
   const note = document.getElementById('jRefNote');
   if (!note) return;
-  const { ref } = readSignupTags();
+  const { ref, src } = readSignupTags();
+  // A state or regional fair director's link (migration 22).
+  if (!ref && /^dir-[a-z0-9]{8}$/i.test(src || '') && sb) {
+    sb.rpc('fg_judge_link_info', { p_code: src }).then(async ({ data }) => {
+      if (!data) return;
+      let where = data.region_name;
+      if (!where) { try { where = (await window.FG_GEO?.region('US', data.state_code))?.name; } catch (_) {} }
+      where = where || data.state_code;
+      note.textContent = `You were invited by the FairGame ${data.region_name ? 'regional fair director' : 'state director'} for ${where}. Thank you for volunteering.`;
+      note.style.display = 'block';
+    }).catch(() => {});
+    return;
+  }
   if (!ref) return;
   note.textContent = 'You were invited by a FairGame judge - thank you for joining them.';
   note.style.display = 'block';

@@ -1747,7 +1747,7 @@ async function fillStateSelects() {
   const names = await stateNames();
   const opts = Object.keys(names).sort((a, b) => names[a].localeCompare(names[b]))
     .map(c => `<option value="${esc(c)}">${esc(names[c])}</option>`).join('');
-  ['stPreviewState', 'stState'].forEach(id => {
+  ['stPreviewState', 'stState', 'rdState'].forEach(id => {
     const el = document.getElementById(id);
     if (el && !el.options.length) { el.innerHTML = '<option value="">Pick a state…</option>' + opts; }
   });
@@ -1851,6 +1851,83 @@ async function copyInviteLink(btn) {
   setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
 }
 window.copyInviteLink = copyInviteLink;
+
+/* ── Regional fair directors (role regional_coordinator) ───────── */
+async function loadRegionChoices() {
+  const st = document.getElementById('rdState').value;
+  const sel = document.getElementById('rdRegion');
+  if (!st) { sel.innerHTML = '<option value="">Pick a state first</option>'; return; }
+  sel.innerHTML = '<option value="">Loading…</option>';
+  let rows = [];
+  if (sb) {
+    const { data, error } = await sb.from('state_regions').select('id, name').eq('state_code', st).order('name');
+    if (error) { sel.innerHTML = '<option value="">Could not load regions</option>'; return; }
+    rows = data || [];
+  } else rows = [{ id: 'r1', name: 'Northeast' }];
+  sel.innerHTML = rows.length
+    ? '<option value="">Pick a region…</option>' + rows.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('')
+    : '<option value="">No regions yet - open the state view and draw one</option>';
+}
+window.loadRegionChoices = loadRegionChoices;
+
+async function inviteRegionalDirector() {
+  const email = document.getElementById('rdEmail').value.trim();
+  const region = document.getElementById('rdRegion').value;
+  const send = document.getElementById('rdSend').checked;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMsg('rdMsg', 'Enter their email address.', 'err'); return; }
+  if (!region) { showMsg('rdMsg', 'Pick a region. If the state has none yet, open its state view and draw one on the Regions tab.', 'err'); return; }
+  if (!sb) { showMsg('rdMsg', 'Preview mode - no invitation was created.', 'info'); return; }
+  if (typeof fgCreateInvite !== 'function') { showMsg('rdMsg', 'This page was updated while you had it open. Reload the page, then try again.', 'err'); return; }
+  const btn = document.getElementById('rdBtn');
+  btn.disabled = true; btn.textContent = 'Creating…';
+  document.getElementById('rdLink').innerHTML = '';
+  try {
+    const res = await fgCreateInvite({ role: 'regional_coordinator', region_id: region, email,
+      full_name: document.getElementById('rdName').value.trim(), send_email: send });
+    document.getElementById('rdLink').innerHTML = `
+      <div class="text-sm mt-16"><strong>Invitation link for ${esc(res.email)}</strong> - copy it now. It will not be shown again.</div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input id="rdLinkInput" readonly value="${esc(res.link)}" onclick="this.select()" style="font-family:monospace;font-size:.76rem;"/>
+        <button class="btn-primary" type="button" onclick="copyAnyLink('rdLinkInput', this)">Copy</button>
+      </div>
+      <div class="form-hint">Works once, only for ${esc(res.email)}, until ${esc(fmtDate(res.expires_at))}. It is listed on that state's Team page, where it can be withdrawn.</div>`;
+    showMsg('rdMsg', res.emailed ? `Invitation emailed to ${res.email}.`
+      : send ? `${res.email_error || 'Not emailed.'} Copy the link below and send it yourself.`
+      : 'Invitation created. Copy the link below and send it yourself.', res.emailed ? 'ok' : 'info');
+    document.getElementById('rdEmail').value = '';
+    document.getElementById('rdName').value = '';
+    loadStates();
+  } catch (e) {
+    showMsg('rdMsg', e.message || 'Could not create the invitation.', 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Create invitation';
+  }
+}
+window.inviteRegionalDirector = inviteRegionalDirector;
+
+async function copyAnyLink(inputId, btn) {
+  const el = document.getElementById(inputId);
+  try { await navigator.clipboard.writeText(el.value); } catch (_) { el.select(); document.execCommand('copy'); }
+  btn.textContent = 'Copied';
+  setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+}
+window.copyAnyLink = copyAnyLink;
+
+/* What people said they struggle with in the onboarding quiz. */
+async function loadOnboardingSummary() {
+  await fgLoad('onboardTbody', async () => {
+    if (!sb) return [{ role: 'student', struggle: 's_no_idea', people: 12 }, { role: 'teacher', struggle: 't_funding', people: 7 }];
+    const { data, error } = await sb.rpc('fg_onboarding_summary');
+    if (error) throw new Error(/does not exist|schema cache/i.test(error.message) ? 'Run migration 21 first.' : error.message);
+    return data || [];
+  }, rows => {
+    const who = { teacher: 'Teachers', student: 'Students', ambassador: 'Club leaders' };
+    const label = (r, s) => (window.FG_PLAN ? FG_PLAN.labelFor(r, s) : s);
+    document.getElementById('onboardTbody').innerHTML = rows.map(r =>
+      `<tr><td class="col-sm">${esc(who[r.role] || r.role || '–')}</td><td>${esc(label(r.role, r.struggle))}</td><td>${esc(r.people)}</td></tr>`).join('');
+  }, { empty: 'Nobody has finished the quiz yet.' });
+}
+window.loadOnboardingSummary = loadOnboardingSummary;
 
 async function revokeDirectorInvite(id) {
   if (!confirm('Withdraw this invitation? The link stops working straight away.')) return;

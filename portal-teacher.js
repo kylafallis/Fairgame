@@ -18,6 +18,7 @@ const TIMELINE = [
 ];
 
 requireAuth('teacher', async (user) => {
+  window.FG_PLAN_VIEW?.mount({ section: 'planBody', next: 'planNext', role: 'teacher' }).catch(() => {});
   teacherId = user.id;
   renderTimeline();
   if (sb) {

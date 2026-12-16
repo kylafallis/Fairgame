@@ -1,2 +1,5 @@
 # Claude Code worktrees (temporary agent sandboxes — never commit these)
 .claude/worktrees/
+
+# Supabase CLI link state (local only)
+supabase/.temp/

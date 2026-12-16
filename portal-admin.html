@@ -836,17 +836,44 @@
       </div>
 
       <div class="card mt-16">
+        <div class="card-header"><h3>Invite a regional fair director</h3></div>
+        <div class="card-body">
+          <p class="text-sm text-muted" style="margin:0 0 12px;">A regional fair director looks after one region of a state: its fairs and judges, and they pin the schools and student clubs in it on a map and send each one an invitation. Draw the region first (open the state view → Regions).</p>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="rdName">Name</label><input id="rdName" maxlength="120" placeholder="Their full name"/></div>
+            <div class="form-group"><label class="form-label" for="rdEmail">Email <span class="req">*</span></label><input id="rdEmail" type="email" maxlength="200" placeholder="The address they will sign in with"/></div>
+            <div class="form-group"><label class="form-label" for="rdState">State <span class="req">*</span></label><select id="rdState" onchange="loadRegionChoices()"></select></div>
+            <div class="form-group"><label class="form-label" for="rdRegion">Region <span class="req">*</span></label><select id="rdRegion"><option value="">Pick a state first</option></select></div>
+          </div>
+          <label class="text-sm" style="display:flex;gap:8px;align-items:center;margin-bottom:12px;"><input type="checkbox" id="rdSend" checked style="width:auto;"/> Email them the link</label>
+          <button class="btn-primary" type="button" id="rdBtn" onclick="inviteRegionalDirector()">Create invitation</button>
+          <div class="msg-strip" id="rdMsg" style="margin-top:12px;"></div>
+          <div id="rdLink"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header"><h3>Onboarding: what people are struggling with</h3><button class="btn-xs" type="button" onclick="loadOnboardingSummary()">Refresh</button></div>
+        <div class="card-body-flush" style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Who</th><th>Struggle</th><th>People</th></tr></thead>
+            <tbody id="onboardTbody"><tr><td colspan="3"><div class="empty-state"><p>Press Refresh to load.</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-16">
         <div class="card-header"><h3>States</h3><button class="btn-xs" type="button" onclick="loadStates()">Refresh</button></div>
         <div class="card-body-flush" style="overflow-x:auto;">
           <table class="data-table">
-            <thead><tr><th>State</th><th>Judges</th><th>Fairs</th><th>Regions</th><th>Director</th><th>Coordinators</th><th>Open invites</th><th></th></tr></thead>
+            <thead><tr><th>State</th><th>Judges</th><th>Fairs</th><th>Regions</th><th>Director</th><th>Regional fair directors</th><th>Open invites</th><th></th></tr></thead>
             <tbody id="statesTbody"><tr><td colspan="8"><div class="spinner-wrap"><div class="spinner"></div></div></td></tr></tbody>
           </table>
         </div>
       </div>
 
       <div class="card mt-16">
-        <div class="card-header"><h3>Director invitations</h3><span class="text-xs text-muted">Coordinator invitations are on each state's page</span></div>
+        <div class="card-header"><h3>Director invitations</h3><span class="text-xs text-muted">Regional fair director and school invitations are on each state's page</span></div>
         <div class="card-body-flush" style="overflow-x:auto;">
           <table class="data-table">
             <thead><tr><th>Invited</th><th>State</th><th>Created</th><th>Status</th><th></th></tr></thead>
@@ -883,6 +910,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script src="/portal-shared.js"></script>
 <script src="/geo.js"></script>
+<script src="/onboarding-data.js"></script>
 <script src="/portal-admin.js"></script>
 </body>
 </html>

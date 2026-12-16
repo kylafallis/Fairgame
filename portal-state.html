@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/portal.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <style>
     .sp-preview { background:#1a3a1a; color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; font-size:.82rem; margin-bottom:18px; }
     .sp-preview strong { font-weight:600; }
@@ -58,6 +59,46 @@
     #fairFields:disabled input, #fairFields:disabled select, #fairFields:disabled textarea { background:var(--gray-50,#f7f9f7); color:var(--gray-700,#3d453d); }
     tr.sp-row { cursor:pointer; }
     tr.sp-flash td { background:#fff8e1 !important; transition:background 1.5s; }
+    /* Schools & clubs */
+    .sc-map { height:480px; border:1.5px solid var(--gray-200,#e2e6e2); background:#eef1ee; }
+    .sc-map-sm { height:300px; border:1.5px solid var(--gray-200,#e2e6e2); background:#eef1ee; margin-bottom:8px; }
+    .sc-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.74rem; color:var(--gray-500,#6b756b); }
+    .sc-legend i { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1.5px solid #fff; box-shadow:0 0 0 1px #8f9a8f; }
+    .sc-kind { display:inline-block; font-size:.64rem; text-transform:uppercase; letter-spacing:.06em; padding:1px 6px; border-radius:8px; background:#e7f0fb; color:#1e4a7a; margin-left:6px; vertical-align:1px; }
+    .sc-kind.club { background:#f3e8fb; color:#5b2a7a; }
+    .sc-rule { background:#fff8e1; border:1.5px solid #f59e0b; color:#78350f; padding:10px 12px; font-size:.82rem; line-height:1.55; margin:0 0 14px; }
+    .sc-rule strong { display:block; margin-bottom:2px; }
+    .sc-rule-chip { display:inline-block; font-size:.66rem; font-weight:600; background:#fff3cd; color:#7a4b00; border:1px solid #f0c36d; padding:1px 6px; border-radius:8px; margin-top:3px; }
+    .sc-results { list-style:none; margin:6px 0 10px; padding:0; border:1.5px solid var(--gray-200,#e2e6e2); max-height:180px; overflow:auto; }
+    .sc-results li { padding:8px 10px; font-size:.8rem; cursor:pointer; border-bottom:1px solid var(--gray-100,#eef1ee); line-height:1.4; }
+    .sc-results li:hover, .sc-results li:focus { background:var(--g50,#f1faf2); outline:none; }
+    .sc-results li:last-child { border-bottom:none; }
+    .sc-seg { display:inline-flex; border:1.5px solid var(--g600,#357a38); border-radius:3px; overflow:hidden; margin:12px 0 14px; }
+    .sc-seg button { background:#fff; border:none; padding:8px 16px; font:inherit; font-size:.82rem; cursor:pointer; color:var(--g700,#2d5f2f); }
+    .sc-seg button.on { background:var(--g600,#357a38); color:#fff; }
+    .sc-club-note { background:#f3e8fb; border-left:3px solid #7c3aed; padding:10px 12px; font-size:.8rem; line-height:1.55; color:#3b1a5a; margin-bottom:14px; }
+    /* Outreach and previews */
+    .ot-label { font-size:.72rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-500,#6b756b); margin-bottom:6px; }
+    .ot-tabs { display:flex; flex-wrap:wrap; gap:0; border-bottom:2px solid var(--gray-200,#e2e6e2); }
+    .ot-tabs button { background:none; border:none; border-bottom:3px solid transparent; margin-bottom:-2px; padding:10px 16px; font:inherit; font-size:.88rem; color:var(--gray-500,#6b756b); cursor:pointer; white-space:nowrap; }
+    .ot-tabs button:hover { color:var(--g700,#2d5f2f); }
+    .ot-tabs button.on { color:var(--g800,#1f4a22); border-bottom-color:var(--g600,#357a38); font-weight:600; }
+    .ot-tabs button .n { display:inline-block; font-size:.68rem; background:var(--gray-100,#eef1ee); color:var(--gray-600,#4b544b); border-radius:9px; padding:1px 7px; margin-left:6px; font-weight:500; }
+    .ot-tabs button.on .n { background:var(--g50,#f1faf2); color:var(--g700,#2d5f2f); }
+    .ot-tabs-sm button { padding:8px 13px; font-size:.82rem; }
+    .ot-draft { background:var(--gray-50,#f7f9f7); border:1.5px solid var(--gray-200,#e2e6e2); padding:14px 16px; margin-top:6px; }
+    .ot-draft textarea#otBody { font-family:inherit; font-size:.88rem; line-height:1.6; background:#fff; min-height:340px; }
+    .ot-edited { font-size:.78rem; color:var(--gray-500,#6b756b); margin-top:8px; }
+    .ot-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .ot-send { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; border-top:1px solid var(--gray-100,#eef1ee); margin-top:16px; padding-top:14px; }
+    .jl-row { display:flex; gap:8px; }
+    .jl-row input { font-family:monospace; font-size:.8rem; }
+    .jl-stats { display:flex; gap:18px; flex-wrap:wrap; font-size:.82rem; color:var(--gray-500,#6b756b); margin-top:10px; }
+    .jl-stats strong { color:var(--g800,#1f4a22); font-size:1rem; }
+    .pv-bar { display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:10px 0 12px; }
+    .pv-frame-wrap { border-top:1.5px solid var(--gray-200,#e2e6e2); background:#e9ece9; }
+    .pv-frame-wrap iframe { display:block; width:100%; height:760px; border:0; background:#fff; }
+    @media (max-width:640px) { .sc-map { height:340px; } .pv-frame-wrap iframe { height:600px; } .ot-tabs { flex-wrap:nowrap; overflow-x:auto; } }
     @media (max-width:640px) { .form-grid { grid-template-columns:1fr; } .sp-kind { display:none; } }
   </style>
 </head>
@@ -77,7 +118,10 @@
     <a class="pnav-link"        data-section="fairs"   data-label="Fairs"    onclick="showSection('fairs',this)">Fairs</a>
     <a class="pnav-link"        data-section="judges"  data-label="Judges"   onclick="showSection('judges',this)">Judges</a>
     <a class="pnav-link"        data-section="regions" data-label="Regions"  onclick="showSection('regions',this)">Regions</a>
+    <a class="pnav-link"        data-section="schools" data-label="Schools &amp; Clubs" onclick="showSection('schools',this)">Schools &amp; Clubs</a>
+    <a class="pnav-link"        data-section="outreach" data-label="Email &amp; Outreach" onclick="showSection('outreach',this)">Email &amp; Outreach</a>
     <a class="pnav-link sp-team-link" data-section="team" data-label="Team" onclick="showSection('team',this)">Team &amp; Invitations</a>
+    <a class="pnav-link"        data-section="previews" data-label="Preview accounts" onclick="showSection('previews',this)">Preview accounts</a>
     <a class="pnav-link"        data-section="resources" data-label="Resources" onclick="showSection('resources',this)">Resources</a>
     <div class="pnav-divider"></div>
     <a class="pnav-link" id="navAdminBack" href="/portal-admin" style="display:none;">← Admin portal</a>
@@ -129,7 +173,7 @@
         <div class="card-header"><h3>Regions at a glance</h3></div>
         <div class="card-body-flush" style="overflow-x:auto;">
           <table class="data-table">
-            <thead><tr><th>Region</th><th>Counties</th><th>Fairs</th><th>Active judges</th><th>Coordinator</th></tr></thead>
+            <thead><tr><th>Region</th><th>Counties</th><th>Fairs</th><th>Active judges</th><th>Fair director</th></tr></thead>
             <tbody id="regionSummary"></tbody>
           </table>
         </div>
@@ -159,7 +203,8 @@
 
     <!-- JUDGES -->
     <div class="portal-section" id="sec-judges">
-      <div class="section-heading"><h2>Judges</h2><p>Volunteer judges who live here. Contact details stay with the FairGame team; to reach a judge, ask us and we will pass your message on.</p></div>
+      <div class="section-heading"><h2>Judges</h2><p>Volunteer judges who live here. Their email addresses stay private, but you can email all of them at once from <a href="#" onclick="showSection('outreach');return false;">Email &amp; Outreach</a>.</p></div>
+      <div class="card ot-link-card"><div class="card-header"><h3>Your judge sign-up link</h3></div><div class="card-body jl-box"></div></div>
       <div class="card">
         <div class="card-body sp-toolbar">
           <input type="search" id="judgeSearch" placeholder="Search name, organization, city, county…" oninput="renderJudges()"/>
@@ -180,7 +225,7 @@
 
     <!-- REGIONS -->
     <div class="portal-section" id="sec-regions">
-      <div class="section-heading"><h2>Regions</h2><p id="regionsSub">Group your counties into regions. Each region can have its own coordinator, who sees only that region's fairs and judges. A county can be in one region at a time.</p></div>
+      <div class="section-heading"><h2>Regions</h2><p id="regionsSub">Group your counties into regions. Each region can have its own regional fair director, who sees only that region's fairs, judges and schools. A county can be in one region at a time.</p></div>
       <div class="card">
         <div class="card-header" style="flex-wrap:wrap;gap:8px;">
           <h3 id="mapTitle">County map</h3>
@@ -227,9 +272,113 @@
       </div>
     </div>
 
+    <!-- SCHOOLS & CLUBS
+         Writable by regional fair directors too (sp-readonly does not
+         hide these controls); the database limits each one to their region. -->
+    <div class="portal-section" id="sec-schools">
+      <div class="section-heading" style="display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;">
+        <div><h2>Schools &amp; Clubs</h2><p id="schoolsSub">Pin every school and student science club in your region. Each one gets a one-time invitation link sent to its contact email.</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" type="button" onclick="openSchool(null,'school')">+ Add a school</button>
+          <button class="btn-outline" type="button" onclick="openSchool(null,'student_club')">+ Add a student club</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header" style="flex-wrap:wrap;gap:8px;"><h3>Map</h3><div class="sc-legend" id="schoolLegend"></div></div>
+        <div class="card-body">
+          <div id="schoolMap" class="sc-map"></div>
+          <div class="form-hint">Click a pin to open that school. To add one, use the buttons above, then look up its address or click the map to drop the pin.</div>
+        </div>
+      </div>
+      <div class="card mt-16">
+        <div class="card-body sp-toolbar">
+          <input type="search" id="schoolSearch" placeholder="Search school, county, contact…" oninput="renderSchools()"/>
+          <select id="schoolKindF" onchange="renderSchools()" aria-label="Kind"><option value="">Schools and clubs</option><option value="school">Schools</option><option value="student_club">Student clubs</option></select>
+          <select id="schoolStatusF" onchange="renderSchools()" aria-label="Fair status"><option value="">Any fair status</option></select>
+          <select id="schoolInviteF" onchange="renderSchools()" aria-label="Invitation"><option value="">Any invitation</option><option value="none">Not invited yet</option><option value="open">Invited, waiting</option><option value="awaiting_guardian">Waiting on a parent</option><option value="accepted">Joined</option><option value="expired">Expired or withdrawn</option></select>
+        </div>
+        <div class="card-body-flush" style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>School or club</th><th>County</th><th>Grades</th><th>Fair status</th><th>Contact</th><th>Invitation</th></tr></thead>
+            <tbody id="schoolsTbody"><tr><td colspan="6"><div class="spinner-wrap"><div class="spinner"></div></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMAIL & OUTREACH (portal-state-outreach.js, outreach-templates.js) -->
+    <div class="portal-section" id="sec-outreach">
+      <div class="section-heading"><h2>Email &amp; Outreach</h2><p>Pick who the email is for and what it's about, and a full email is drafted for you. Edit anything, then copy it into your own email or send it from here to the people FairGame already has for your area.</p></div>
+
+      <div class="card ot-link-card"><div class="card-header"><h3>Your judge sign-up link</h3></div><div class="card-body jl-box"></div></div>
+
+      <div class="card mt-16">
+        <div class="card-body">
+          <div class="ot-label">Who is it for?</div>
+          <div class="ot-tabs" id="otAudience" role="tablist" aria-label="Who is it for"></div>
+          <div class="ot-label" style="margin-top:14px;">What is it about?</div>
+          <div class="ot-tabs ot-tabs-sm" id="otTopic" role="tablist" aria-label="What is it about"></div>
+          <div class="form-hint" id="otHint" style="margin-top:8px;"></div>
+
+          <div class="form-grid" style="margin-top:18px;">
+            <div class="form-group"><label class="form-label" for="otFair">Fair</label><select id="otFair" onchange="draftOutreach()"></select></div>
+            <div class="form-group"><label class="form-label" for="otSender">Your name</label><input id="otSender" maxlength="100" oninput="draftOutreach()"/></div>
+            <div class="form-group"><label class="form-label" for="otTitle">Your title</label><input id="otTitle" maxlength="120" oninput="draftOutreach()"/></div>
+            <div class="form-group"><label class="form-label" for="otArea">Area name</label><input id="otArea" maxlength="100" oninput="draftOutreach()"/></div>
+          </div>
+          <div class="form-group"><label class="form-label" for="otNote">Your own line <span class="text-muted" id="otNoteHint">(optional, added to the email)</span></label><textarea id="otNote" rows="3" maxlength="2000" oninput="draftOutreach()" placeholder="e.g. We especially need judges for engineering and computer science this year."></textarea></div>
+
+          <div class="ot-draft">
+            <div class="form-group" style="margin-bottom:10px;"><label class="form-label" for="otSubject">Subject</label><input id="otSubject" maxlength="200" oninput="otEdited()"/></div>
+            <div class="form-group" style="margin-bottom:6px;"><label class="form-label" for="otBody">Email</label><textarea id="otBody" rows="20" oninput="otEdited()"></textarea></div>
+            <div class="form-hint">"{first_name}" becomes each person's first name when you send from here, and "there" when you copy.</div>
+            <div class="sc-rule" id="otMissing" style="display:none;margin-top:10px;"></div>
+            <div class="ot-edited" id="otEditedNote" style="display:none;">You've edited this draft. Changing the options above will replace your edits. <button class="btn-xs" type="button" onclick="draftOutreach(true)">Start over from the template</button></div>
+          </div>
+
+          <div class="ot-actions">
+            <button class="btn-primary" type="button" onclick="copyOutreach('all', this)">Copy email</button>
+            <button class="btn-outline" type="button" onclick="copyOutreach('subject', this)">Copy subject</button>
+            <button class="btn-outline" type="button" onclick="copyOutreach('body', this)">Copy body</button>
+            <button class="btn-outline" type="button" onclick="mailtoOutreach()">Open in my email app</button>
+          </div>
+          <div class="ot-send">
+            <div><strong id="otSendTitle">Send from FairGame</strong><div class="text-sm text-muted" id="otSendSub"></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-outline" type="button" id="otTestBtn" onclick="sendOutreach(true)">Send me a test</button>
+              <button class="btn-primary" type="button" id="otSendBtn" onclick="sendOutreach(false)">Send</button>
+            </div>
+          </div>
+          <div class="msg-strip" id="otMsg" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header"><h3>Sent from here</h3><button class="btn-xs" type="button" onclick="loadOutreachHistory()">Refresh</button></div>
+        <div class="card-body-flush" style="overflow-x:auto;">
+          <table class="data-table">
+            <thead><tr><th>Sent</th><th>To</th><th>Subject</th><th>People</th><th>By</th></tr></thead>
+            <tbody id="otHistory"><tr><td colspan="5"><div class="empty-state"><p>Nothing sent yet.</p></div></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW ACCOUNTS -->
+    <div class="portal-section" id="sec-previews">
+      <div class="section-heading"><h2>Preview accounts</h2><p>See exactly what the people you invite will see. These are live copies of each portal filled with sample data. Nothing you click in them is saved.</p></div>
+      <div class="card">
+        <div class="card-body" style="padding-bottom:0;">
+          <div class="ot-tabs" id="pvTabs" role="tablist" aria-label="Account type"></div>
+          <div class="pv-bar"><span class="text-sm text-muted" id="pvAbout"></span><a class="btn-xs" id="pvOpen" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        </div>
+        <div class="pv-frame-wrap"><iframe id="pvFrame" title="Account preview" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
     <!-- TEAM -->
     <div class="portal-section" id="sec-team">
-      <div class="section-heading"><h2>Team &amp; Invitations</h2><p>Invite a regional coordinator for each region. Each invitation is a one-time link for one email address and expires after 14 days.</p></div>
+      <div class="section-heading"><h2>Team &amp; Invitations</h2><p>Invite a regional fair director for each region. Each invitation is a one-time link for one email address and expires after 14 days.</p></div>
 
       <div class="card sp-write" id="directorInviteCard" style="display:none;">
         <div class="card-header"><h3>Invite the state director</h3><span class="text-xs text-muted">Admins only</span></div>
@@ -246,7 +395,7 @@
       </div>
 
       <div class="card sp-write mt-16" id="coordInviteCard">
-        <div class="card-header"><h3>Invite a regional coordinator</h3></div>
+        <div class="card-header"><h3>Invite a regional fair director</h3></div>
         <div class="card-body">
           <div class="form-grid">
             <div class="form-group"><label class="form-label" for="cName">Name</label><input id="cName" maxlength="120"/></div>
@@ -837,9 +986,70 @@
   </div>
 </div>
 
+<!-- School / club editor -->
+<div class="modal-overlay" id="schoolModal" onclick="if(event.target===this)closeSchool()">
+  <div class="modal-box modal-box-wide sp-fair-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div><h3 id="schoolModalTitle" style="margin-bottom:4px;">Add a school</h3><div class="modal-sub" id="schoolModalSub"></div></div>
+      <button class="btn-xs" type="button" onclick="closeSchool()" aria-label="Close">✕</button>
+    </div>
+    <div class="sc-seg" role="group" aria-label="Kind">
+      <button type="button" id="scKindSchool" onclick="setSchoolKind('school')">School</button>
+      <button type="button" id="scKindClub" onclick="setSchoolKind('student_club')">Student club</button>
+    </div>
+    <div class="sc-club-note" id="scClubNote" style="display:none;">
+      <strong>Student club leaders must be 13 or older.</strong> When they open their invitation they enter their date of birth (checked, never stored), agree to the terms, the privacy policy and the club leader code of conduct, and confirm their school knows about the club. If they are under 18, a parent or guardian has to give permission before the account opens. Nobody under 13 can accept.
+    </div>
+
+    <h4 class="sp-fh">Where is it?</h4>
+    <div style="display:flex;gap:8px;">
+      <input id="sc_lookup" placeholder="School name or address, e.g. 123 Main St, Lima OH" onkeydown="if(event.key==='Enter'){event.preventDefault();lookupAddress();}"/>
+      <button class="btn-outline" type="button" id="scLookupBtn" onclick="lookupAddress()" style="white-space:nowrap;">Find</button>
+    </div>
+    <ul class="sc-results" id="scResults" style="display:none;"></ul>
+    <div id="schoolPickMap" class="sc-map-sm" style="margin-top:8px;"></div>
+    <div class="form-hint" id="scPinHint" style="margin-bottom:10px;">Or click the map to drop the pin. Drag the pin to fine-tune it.</div>
+    <div class="sc-rule" id="scRule" style="display:none;"></div>
+
+    <form id="schoolForm" onsubmit="return false;">
+      <div class="form-group"><label class="form-label" for="sc_name" id="scNameLabel">School name <span class="req">*</span></label><input id="sc_name" maxlength="160"/></div>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label" for="sc_address">Street address</label><input id="sc_address" maxlength="200"/></div>
+        <div class="form-group"><label class="form-label" for="sc_city">City</label><input id="sc_city" maxlength="100"/></div>
+        <div class="form-group"><label class="form-label" for="sc_county">County</label><select id="sc_county" onchange="updateSchoolRule()"></select></div>
+        <div class="form-group"><label class="form-label" for="sc_postal_code">ZIP code</label><input id="sc_postal_code" maxlength="10"/></div>
+        <div class="form-group" id="scRegionGroup"><label class="form-label" for="sc_region_id">Region</label><select id="sc_region_id"></select></div>
+        <div class="form-group"><label class="form-label" for="sc_fair_status">Fair status <span class="req">*</span></label><select id="sc_fair_status"></select></div>
+        <div class="form-group"><label class="form-label" for="sc_grade_min">Lowest grade</label><select id="sc_grade_min" onchange="updateSchoolRule()"></select></div>
+        <div class="form-group"><label class="form-label" for="sc_grade_max">Highest grade</label><select id="sc_grade_max" onchange="updateSchoolRule()"></select></div>
+      </div>
+
+      <h4 class="sp-fh" id="scContactHead">Fair contact</h4>
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label" for="sc_contact_name" id="scContactNameLabel">Contact name</label><input id="sc_contact_name" maxlength="120"/></div>
+        <div class="form-group"><label class="form-label" for="sc_contact_email" id="scContactEmailLabel">Contact email <span class="req">*</span></label><input id="sc_contact_email" type="email" maxlength="200" placeholder="The invitation link goes here"/></div>
+      </div>
+      <div class="form-group"><label class="form-label" for="sc_notes">Notes</label><input id="sc_notes" maxlength="400" placeholder="Optional - e.g. met them at the district meeting"/></div>
+      <input type="hidden" id="sc_latitude"/><input type="hidden" id="sc_longitude"/>
+      <label class="text-sm sp-check"><input type="checkbox" id="scSend" checked/> Email the invitation link when I send it</label>
+    </form>
+    <div class="msg-strip" id="schoolMsg" style="margin-top:6px;"></div>
+    <div id="schoolLink"></div>
+    <div class="modal-actions" style="flex-wrap:wrap;gap:8px;">
+      <button class="btn-outline" type="button" id="schoolDeleteBtn" onclick="deleteSchool()" style="margin-right:auto;">Remove</button>
+      <button class="btn-outline" type="button" id="schoolSaveBtn" onclick="saveSchool(false)">Save</button>
+      <button class="btn-primary" type="button" id="schoolInviteBtn" onclick="saveSchool(true)">Save and send invitation</button>
+    </div>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/portal-shared.js"></script>
 <script src="/geo.js"></script>
 <script src="/portal-state.js"></script>
+<script src="/portal-state-schools.js"></script>
+<script src="/outreach-templates.js"></script>
+<script src="/portal-state-outreach.js"></script>
 </body>
 </html>

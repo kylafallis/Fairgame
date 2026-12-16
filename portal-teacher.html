@@ -26,6 +26,7 @@
   <div class="pnav-body">
     <div class="pnav-section">Main</div>
     <a class="pnav-link active" data-section="home"     data-label="Dashboard"       onclick="showSection('home',this)">Dashboard</a>
+    <a class="pnav-link"       data-section="plan"      data-label="My Plan"        onclick="showSection('plan',this)">My Plan</a>
     <a class="pnav-link"       data-section="fair"      data-label="My Fair"          onclick="showSection('fair',this)">My Fair</a>
     <a class="pnav-link"       data-section="judges"    data-label="Judge Matching"   onclick="showSection('judges',this)">Judge Matching <span class="pnav-badge" id="navJudgeBadge" style="display:none;"></span></a>
     <a class="pnav-link"       data-section="students"  data-label="Students"         onclick="showSection('students',this)">Students</a>
@@ -65,6 +66,10 @@
         <div class="kpi-card"><div class="kpi-card-n" id="kConfirmed">–</div><div class="kpi-card-l">Judges Confirmed</div></div>
         <div class="kpi-card"><div class="kpi-card-n" id="kStatus">–</div><div class="kpi-card-l">Fair Status</div></div>
       </div>
+      <div class="card" id="planNextCard">
+        <div class="card-header"><h3>Your plan: next steps</h3><a class="btn-xs" href="/onboarding">Retake quiz</a></div>
+        <div class="card-body" id="planNext"><div class="spinner-wrap"><div class="spinner"></div></div></div>
+      </div>
             <div class="card">
         <div class="card-header"><h3>Fair Summary</h3><button class="btn-xs" onclick="showSection('fair',document.querySelector('[data-section=fair]'))">Edit →</button></div>
         <div class="card-body" id="fairSummary"><p class="text-sm text-muted">No fair registered yet.</p></div>
@@ -74,6 +79,15 @@
         <div class="card-body-flush" id="homeJudgeTable"><div class="empty-state"><p>Register your fair to see judge matching.</p></div></div>
       </div>
     </div>
+    <!-- MY PLAN (onboarding-data.js + plan-view.js) -->
+    <div class="portal-section" id="sec-plan">
+      <div class="section-heading" style="display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;">
+        <div><h2>My Plan</h2><p>Built from what you told us you are struggling with. Every step links to the template or guide for it.</p></div>
+        <a class="btn-outline" href="/onboarding">Change my answers</a>
+      </div>
+      <div class="card"><div class="card-body" id="planBody"><div class="spinner-wrap"><div class="spinner"></div></div></div></div>
+    </div>
+
 
     <!-- MY FAIR -->
     <div class="portal-section" id="sec-fair">
@@ -988,6 +1002,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/portal-shared.js"></script>
+<script src="/onboarding-data.js"></script>
+<script src="/plan-view.js"></script>
 <script src="/portal-teacher.js"></script>
 </body>
 </html>
