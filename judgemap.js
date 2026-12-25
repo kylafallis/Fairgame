@@ -199,6 +199,9 @@ async function placeJudges() {
 function openMatchModal(judgeId, judgeName) {
   document.getElementById('targetJudgeId').value    = judgeId;
   document.getElementById('targetJudgeName').value  = judgeName;
+  // Say which judge the request is for (textContent, so a name is never HTML).
+  document.getElementById('matchModalTitle').textContent =
+    judgeName ? `Send a request to ${judgeName}` : 'Send a Judge Request';
   document.getElementById('matchModal').classList.add('open');
   // Set min date to today
   document.getElementById('reqDate').min = new Date().toISOString().split('T')[0];
