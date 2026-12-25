@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /portal-admin
+Disallow: /portal-ambassador
+Disallow: /portal-director
+Disallow: /portal-judge
+Disallow: /portal-mentor
+Disallow: /portal-state
+Disallow: /portal-student
+Disallow: /portal-teacher
+Disallow: /accept-invite
+Disallow: /consent
+Disallow: /unsubscribe

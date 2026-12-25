@@ -2,3 +2,17 @@
 # start with a dot unless they are listed here.
 include:
   - .well-known
+
+# Internal files that must not be published on fairgameinitiative.org.
+# They stay in the repository; Jekyll just leaves them out of the site.
+# Keep data/geo published: geo.js loads the map shapes from it.
+exclude:
+  - docs/
+  - supabase/
+  - website-upload/
+  - scripts/
+  - Documents/
+  - images/science-fair-hero.jpg
+  - "*.md"
+  - "*.sql"
+  - "*.ts"
