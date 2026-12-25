@@ -249,19 +249,6 @@ body:has(#mrPaused) .mr-paused-note { display: block; }
   </div>
 </nav>
 
-<!-- Mentor program status notice. Delete this block when matching reopens.
-     While it is on the page, a note sits above Submit Mentor Application; it
-     goes away by itself once this block is deleted. -->
-<div class="notice-banner" id="mrPaused">
-  <div class="notice-banner-inner">
-    <span class="notice-banner-icon" aria-hidden="true">&#9432;</span>
-    <p><strong>Our mentor and mentee program is being updated.</strong>
-      We are expanding it to take account of new international participation, so matching is
-      paused for the moment. The program will be up and running again shortly &mdash; thank you
-      for bearing with us.</p>
-  </div>
-</div>
-
 <!-- HERO -->
 <div class="vol-hero">
   <div class="vol-hero-split">
@@ -313,10 +300,19 @@ body:has(#mrPaused) .mr-paused-note { display: block; }
         <h3>Join the FairGame Family</h3>
         <p>Have experience in a STEM field - or just ran your first science fair? Give back whenever you have time. We match you with one student whose project fits your background, and you answer their questions inside the FairGame portal when you're free. No schedule, no commitment minimum.</p>
         <div class="vol-detail">Answer when you have time - no minimum hours required</div>
-        <div class="vol-detail">Students get answers within 24 hours</div>
+        <div class="vol-detail">Students ask their questions inside the portal</div>
         <div class="vol-detail">Supervised in-portal messaging - safe for students and for you</div>
         <div class="vol-detail">Open to anyone with relevant STEM or science fair experience</div>
         <div class="vol-detail">No geographic constraints - fully virtual</div>
+        <!-- Mentor program status notice. Delete this <div> when matching reopens.
+             It sits in the mentor card only, so judges (most of this page's
+             visitors) no longer meet "paused" first. While it is on the page a
+             second note sits above Submit Mentor Application; that goes away by
+             itself once this one is deleted. -->
+        <div class="mr-paused-note" id="mrPaused" style="margin:14px 0 0;line-height:1.6;"><strong>Our mentor and mentee program is being updated.</strong>
+          We are expanding it to take account of new international participation, so matching is
+          paused for the moment. The program will be up and running again shortly &mdash; thank you
+          for bearing with us.</div>
       </div>
     </div>
 

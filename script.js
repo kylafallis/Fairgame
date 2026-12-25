@@ -1291,7 +1291,10 @@ async function submitStudentMentorRequest() {
   ['st1','st2','st3','st4','st5','st6'].forEach(id => { const el = document.getElementById(id); if (el) el.checked = false; });
   ['srGrade','srFormat','srHelp'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 
-  msgEl.textContent = "Request received! We'll match you with a mentor whose background fits your topic and reach out within 3–5 business days.";
+  // While the page carries the #mrPaused notice, do not promise a turnaround.
+  msgEl.textContent = document.getElementById('mrPaused')
+    ? "Request received! Matching is paused for the moment while we update the program. We'll match you with a mentor whose background fits your topic once it is up and running again."
+    : "Request received! We'll match you with a mentor whose background fits your topic and reach out within 3–5 business days.";
   msgEl.className   = 'form-msg success';
   logEvent('student_mentor_request', { topics, grade });
 }
