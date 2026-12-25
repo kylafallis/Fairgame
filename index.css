@@ -259,7 +259,8 @@
     }
     .hero-inner {
       position: relative; z-index: 1;
-      max-width: 700px;
+      max-width: 760px;
+      display: block; /* style.css sets a two-column grid for an old hero card; the home hero has one column */
       padding: 80px 0 100px;
     }
     .hero-left { }
