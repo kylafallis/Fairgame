@@ -499,8 +499,16 @@
       const message = document.getElementById('currMsg')?.value.trim();
       const statusEl = document.getElementById('currMsg-status');
       if (!name || !email) { statusEl.textContent = 'Name and email are required.'; statusEl.style.color = '#c0392b'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('currEmail').setAttribute('aria-invalid', 'true');
+        statusEl.textContent = 'Please check your email address. It should look like name@example.com.'; statusEl.style.color = '#c0392b'; return;
+      }
       if (!message)        { statusEl.textContent = 'Please enter your feedback.';  statusEl.style.color = '#c0392b'; return; }
       statusEl.textContent = 'Sending...'; statusEl.style.color = 'var(--gray-500)';
+      // Without the database library nothing would be saved; say so.
+      if (typeof sb === 'undefined' || !sb) {
+        statusEl.textContent = 'We could not send this. Please email fairgameinitiative@outlook.com.'; statusEl.style.color = '#c0392b'; return;
+      }
       if (typeof sb !== 'undefined' && sb) {
         const { error } = await sb.from('curriculum_feedback').insert([{ name, email, message, source: 'home_banner' }]);
         if (error) { statusEl.textContent = 'Something went wrong - email us at fairgameinitiative@outlook.com'; statusEl.style.color = '#c0392b'; return; }

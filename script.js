@@ -728,6 +728,18 @@ function fgMissing(ids) {
   return 'Please fill in ' + fgListNames(empty.map(fgFieldName)) + '.';
 }
 window.fgMissing = fgMissing;
+/* The inputs are not inside a <form>, so type="email" checks nothing.
+   Returns a message (and marks the field) when the address does not look
+   like an email, or '' when it does. */
+const FG_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FG_NOT_SAVED = 'We could not send this. Please email fairgameinitiative@outlook.com.';
+function fgBadEmail(id) {
+  const el = document.getElementById(id);
+  if (!el || FG_EMAIL_RE.test(String(el.value || '').trim())) return '';
+  el.setAttribute('aria-invalid', 'true');
+  return 'Please check your email address. It should look like name@example.com.';
+}
+window.fgBadEmail = fgBadEmail;
 // A field stops showing as missing as soon as the person types in it.
 ['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
   if (e.target && e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true'
@@ -958,6 +970,8 @@ async function submitJudge() {
   if (!name || !email || !org || !travelSel || !level) {
     return fail(fgMissing(['jName', 'jEmail', 'jOrg', 'jTravel', 'jLevel']));
   }
+  const badJudgeEmail = fgBadEmail('jEmail');
+  if (badJudgeEmail) return fail(badJudgeEmail);
   if (!judgeLocation) return fail('The location list did not load - please refresh the page.');
   const loc = await judgeLocation.read();
   if (!loc.ok) return fail(loc.error);
@@ -998,6 +1012,9 @@ async function submitJudge() {
   const code   = `${prefix}-${fips}-${rnd}`;
   const tags   = readSignupTags();
   let confirmationSent = false;
+
+  // Without the database library nothing below would be saved.
+  if (!sb) return fail(FG_NOT_SAVED);
 
   if (sb) {
     const { data: exists, error: dupErr } = await sb.rpc('fg_judge_email_exists', { p_email: email });
@@ -1224,6 +1241,12 @@ async function submitStudentMentorRequest() {
     msgEl.className   = 'form-msg error';
     return;
   }
+  const badSrEmail = fgBadEmail('srEmail');
+  if (badSrEmail) {
+    msgEl.textContent = badSrEmail;
+    msgEl.className   = 'form-msg error';
+    return;
+  }
   if (!topics.length) {
     msgEl.textContent = 'Please select at least one topic of interest.';
     msgEl.className   = 'form-msg error';
@@ -1234,6 +1257,11 @@ async function submitStudentMentorRequest() {
   msgEl.className   = 'form-msg';
   msgEl.style.display = 'block';
 
+  if (!sb) {
+    msgEl.textContent = FG_NOT_SAVED;
+    msgEl.className   = 'form-msg error';
+    return;
+  }
   if (sb) {
     const { error } = await sb.from('portal_requests').insert([{
       name, email,
@@ -1570,8 +1598,11 @@ async function submitContactForm(type) {
     msgEl.style.color = '#c0392b';
     return;
   }
+  const badContactEmail = fgBadEmail(type === 'school' ? 'csEmail' : 'ctEmail');
+  if (badContactEmail) { msgEl.textContent = badContactEmail; msgEl.style.color = '#c0392b'; return; }
   msgEl.textContent = 'Sending...'; msgEl.style.color = 'var(--gray-500)';
 
+  if (!sb) { msgEl.textContent = FG_NOT_SAVED; msgEl.style.color = '#c0392b'; return; }
   if (sb) {
     const { error } = await sb.from('portal_requests').insert([{
       name, email, school: school || '', type: type === 'school' ? 'teacher' : 'student',
