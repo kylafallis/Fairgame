@@ -140,53 +140,6 @@
     input::placeholder { color: var(--gray-500); }
 
 
-    /* ── HERO PORTAL STRIP (inside the dark hero) ───────────── */
-    .hero-portal-strip {
-      border-top: 1px solid rgba(106,184,110,0.2);
-      padding: 16px 0;
-      background: rgba(0,0,0,0.15);
-      position: relative;
-      z-index: 2;
-    }
-    .hero-portal-inner {
-      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-    }
-    .hero-portal-label {
-      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--green-400);
-      padding: 2px 8px; border: 1px solid rgba(106,184,110,0.3);
-      white-space: nowrap;
-    }
-    .hero-portal-desc {
-      font-size: 0.84rem; color: rgba(255,255,255,0.5); flex: 1;
-    }
-    .hero-portal-btns { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
-    .hero-portal-btn {
-      padding: 8px 18px;
-      font-size: 0.78rem; font-weight: 500;
-      border-radius: 100px;
-      text-decoration: none;
-      transition: all 0.18s;
-      white-space: nowrap;
-      font-family: var(--ff-sans);
-    }
-    .hero-portal-btn--solid {
-      background: var(--green-600); color: var(--white);
-      border: 1.5px solid var(--green-600);
-    }
-    .hero-portal-btn--solid:hover { background: var(--green-500); border-color: var(--green-500); }
-    .hero-portal-btn--outline {
-      background: transparent; color: rgba(255,255,255,0.8);
-      border: 1.5px solid rgba(255,255,255,0.3);
-    }
-    .hero-portal-btn--outline:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
-    @media (max-width: 640px) {
-      .hero-portal-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .hero-portal-desc { display: none; }
-    }
-
-
-    /* ── NAV USER ICON ───────────────────────────────────────── */
     /* Sign in: the third menu item, shown as a labelled button so it reads as
        "Sign in" rather than a bare person icon. script.js swaps the label to
        "My portal" once someone is signed in. */
@@ -324,44 +277,23 @@
       margin-bottom: 20px;
     }
     .hero h1 em { font-style: normal; color: inherit; }
-    .hero-sub {
-      color: rgba(255,255,255,0.86);
-      font-size: 1.05rem; font-weight: 400;
-      max-width: 500px;
-      margin-bottom: 36px;
-      line-height: 1.75;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    /* Hero stats */
-    .hero-stats {
-      margin-top: 64px; padding-top: 40px;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-    }
-    @media (max-width: 640px) {
-      .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 0; }
-    }
-    @media (max-width: 640px) {
-      .hero-stats .hero-stat { padding: 0 0 22px 0; border-right: none; }
-      .hero-stats .hero-stat:nth-child(odd) { padding-left: 0; padding-right: 16px; border-right: 1px solid rgba(255,255,255,0.1); }
-      .hero-stats .hero-stat:nth-child(even) { padding-left: 20px; }
-    }
-    .hero-stat {
-      padding: 0 24px 0 0;
-      border-right: 1px solid rgba(255,255,255,0.1);
-    }
-    .hero-stat + .hero-stat { padding-left: 24px; }
-    .hero-stat:last-child { border-right: none; }
-    .hero-stat-n {
+    /* "Free for every school": the main promise, set at headline size. */
+    .hero-free {
       font-family: var(--ff-serif);
-      font-size: 2.2rem; font-weight: 700;
-      color: var(--white); line-height: 1;
-      margin-bottom: 4px;
+      font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600;
+      color: var(--white); line-height: 1.15;
+      margin-bottom: 18px;
     }
-    .hero-stat-n .g { color: var(--green-400); }
-    .hero-stat-l { font-size: 0.75rem; color: rgba(255,255,255,0.75); letter-spacing: 0.04em; }
-
+    .hero-sub {
+      color: var(--white);
+      font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 400;
+      max-width: 560px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+    /* One hero button, larger than the standard button. */
+    .btn-hero { padding: 18px 34px; font-size: 1rem; font-weight: 600; letter-spacing: 0.01em; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
     /*  IMPACT BAND  */
 
