@@ -297,6 +297,11 @@ async function ensurePortalRequest(email, name, role, details) {
 
 /* ── Already signed-in check ──────────────────────────────────── */
 if (sb) sb.auth.getSession().then(async ({ data: { session } }) => {
+  // "Already signed in to another account?" only makes sense when someone is.
+  if (session?.user && !switchAccountMode) {
+    const line = document.getElementById('switchAccountLine');
+    if (line) line.hidden = false;
+  }
   if (linkQuery || switchAccountMode) return;   // explicit confirmation / account switching stays on this page
   if (session?.user) {
     // A recovery link also produces a session. Routing on it is what
