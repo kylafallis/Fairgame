@@ -1420,13 +1420,15 @@ function initSmoothScroll() {
 /* ─────────────────────────────────────────────────────────────
    PORTAL DOWNLOAD BUTTONS
    Buttons with class .dl-btn.locked redirect to the portal section
-   rather than doing nothing.
+   rather than doing nothing. Every resource is free, so the guide pages
+   now link straight to the file (or /templates); any locked button left
+   over goes to /templates, not to sign-in.
    ───────────────────────────────────────────────────────────── */
 function initLockedDownloads() {
   document.querySelectorAll('.dl-btn.locked, .dl-card-btn.locked').forEach(btn => {
     btn.addEventListener('click', () => {
       const portalEl = document.getElementById('portal');
-      const portalPage = '/login';
+      const portalPage = '/templates';
       if (portalEl) {
         // On pages that have the portal section inline
         const top = portalEl.getBoundingClientRect().top + window.scrollY - 84;
