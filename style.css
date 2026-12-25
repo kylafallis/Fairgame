@@ -287,16 +287,27 @@ nav {
 }
 .nav-cta:hover { background: var(--green-500) !important; }
 
+/* Sign in: the third menu item, shown as a labelled button so it reads as
+   "Sign in" rather than a bare person icon. script.js swaps the label to
+   "My portal" once someone is signed in. */
 .nav-user-icon {
-  display: flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px; margin-left: 8px;
-  border: 1.5px solid rgba(255,255,255,0.25);
-  color: rgba(255,255,255,0.8);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 38px; padding: 0 14px; margin-left: 8px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.9);
+  font-family: var(--ff-sans); font-size: 0.855rem; font-weight: 500; line-height: 1;
+  white-space: nowrap;
   transition: all 0.18s; flex-shrink: 0;
   text-decoration: none;
 }
+.nav-user-icon svg { width: 18px; height: 18px; flex-shrink: 0; }
 .nav-user-icon:hover { border-color: rgba(255,255,255,0.7); color: var(--white); background: rgba(255,255,255,0.08); }
 .nav-user-icon.logged-in { border-color: var(--green-400); color: var(--green-400); }
+@media (max-width: 768px) {
+  /* Phones: Sign in sits beside the menu button, the button stays last. */
+  .nav-user-icon { order: 2; margin-left: 0; margin-right: 6px; padding: 0 12px; }
+  .nav-hamburger { order: 3; }
+}
 
 /* Hamburger */
 .nav-hamburger {
@@ -856,7 +867,6 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
     padding: 11px 24px; font-size: 1rem; color: rgba(255,255,255,0.88); border-bottom: none;
   }
   .nav-links.mobile-open > li:not(.dropdown) { border-top: 1px solid rgba(255,255,255,0.08); margin-top: 10px; }
-  .nav-links.mobile-open > li:last-child { border-top: none; margin-top: 0; }
   .nav-links.mobile-open .nav-cta { display: block; margin: 12px 24px 0 !important; padding: 14px !important; text-align: center; }
   body.menu-open { overflow: hidden; }
 }

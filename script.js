@@ -76,6 +76,8 @@ function updateNavAuthState() {
          keeps whatever the signup form wrote, so an account promoted later
          still pointed at the portal it first signed up for. */
       btn.href = '/portal-router';
+      const label = btn.querySelector('.nav-user-label');
+      if (label) label.textContent = 'My portal';
     }
   });
 }
@@ -1655,6 +1657,8 @@ window.submitContactForm = submitContactForm;
           btn.href = '/portal-router';
           btn.title = 'Go to my portal';
           btn.classList.add('logged-in');
+          const label = btn.querySelector('.nav-user-label');
+          if (label) label.textContent = 'My portal';
         }
       });
     }
