@@ -67,9 +67,9 @@ input:focus{border-color:var(--g600);box-shadow:0 0 0 3px rgba(53,122,56,.2);}
   color:#7f1d1d;line-height:1.6;
 }
 .link-error strong{display:block;margin-bottom:4px;}
-.login-footer{margin-top:18px;text-align:center;font-size:0.76rem;color:rgba(255,255,255,.35);}
-.login-footer a{color:rgba(255,255,255,.55);transition:color .15s;}
-.login-footer a:hover{color:rgba(255,255,255,.85);}
+.login-footer{margin-top:18px;text-align:center;font-size:0.76rem;color:rgba(255,255,255,.6);}
+.login-footer a{color:rgba(255,255,255,.8);transition:color .15s;}
+.login-footer a:hover{color:rgba(255,255,255,.95);}
 .forgot-link{float:right;font-size:0.72rem;color:var(--g600);transition:color .15s;}
 .forgot-link:hover{color:var(--g700);}
 .pw-wrap{position:relative;}

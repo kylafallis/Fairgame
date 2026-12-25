@@ -26,7 +26,7 @@
     .judge-item-org  { font-size: 0.78rem; color: var(--gray-500); margin-bottom: 6px; }
     .judge-item-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .judge-tag { font-size: 0.65rem; padding: 2px 6px; background: var(--green-100); color: var(--green-800); font-weight: 500; letter-spacing: 0.04em; }
-    .judge-item-level { font-size: 0.72rem; color: var(--gray-300); margin-top: 6px; }
+    .judge-item-level { font-size: 0.72rem; color: #626b62; margin-top: 6px; } /* 5.5:1 on white, 5.2:1 on the green-50 hover */
     .empty-state { padding: 40px 20px; text-align: center; color: var(--gray-300); font-size: 0.88rem; }
 
     /* Own stacking context, so Leaflet panes (z-index 400+) and the controls
