@@ -528,6 +528,37 @@
     .res-arrow { font-size: 0.78rem; font-weight: 500; color: var(--green-600); letter-spacing: 0.05em; transition: gap 0.15s; display: flex; align-items: center; gap: 6px; }
     .res-card:hover .res-arrow { gap: 10px; }
 
+    /*  LEAD CARD + ROWS
+        One large card for the main item, the rest as plain rows, in place
+        of a grid of same-size cards (Resources and Get Involved). */
+    .lead-split {
+      display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 32px; align-items: stretch;
+    }
+    @media (max-width: 860px) { .lead-split { grid-template-columns: 1fr; gap: 20px; } }
+    .lead-card {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: var(--green-900); color: var(--white);
+      padding: 44px 40px; min-height: 280px;
+      text-decoration: none;
+    }
+    @media (max-width: 560px) { .lead-card { padding: 32px 24px; min-height: 0; } }
+    .lead-card h3 { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+    .lead-card p { color: rgba(255,255,255,0.86); font-size: 1.02rem; line-height: 1.65; margin-bottom: 24px; max-width: 460px; }
+    .lead-card-go { color: var(--white); font-weight: 600; font-size: 0.95rem; display: inline-flex; gap: 8px; transition: gap 0.18s; }
+    .lead-card:hover .lead-card-go { gap: 12px; text-decoration: underline; text-underline-offset: 4px; }
+    .lead-rows { list-style: none; border-top: var(--border); }
+    .lead-rows li { border-bottom: var(--border); }
+    .lead-rows a {
+      display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center;
+      padding: 18px 4px; color: inherit; text-decoration: none;
+    }
+    .lead-row-t { font-family: var(--ff-serif); font-size: 1.15rem; font-weight: 600; color: var(--green-900); }
+    .lead-row-d { grid-column: 1; font-size: 0.88rem; color: var(--gray-700); line-height: 1.55; }
+    .lead-row-go { grid-column: 2; grid-row: 1 / span 2; color: var(--green-600); font-size: 1.1rem; transition: transform 0.18s; }
+    .lead-rows a:hover .lead-row-t { text-decoration: underline; text-underline-offset: 4px; }
+    .lead-rows a:hover .lead-row-go { transform: translateX(4px); }
+
     /*  PORTAL  */
     .portal-section { background: var(--white); }
     .portal-head { text-align: center; margin-bottom: 44px; }
