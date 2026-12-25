@@ -327,7 +327,7 @@ const QD = {
         title: "Let's find your project idea",
         links: [
           { t: 'Research Guide: Choosing a Topic',  d: 'Step-by-step topic selection framework',      h: '/researchguide'          },
-          { t: 'Winning Project Examples',           d: 'What ISEF winners actually researched',       h: '/researchguide#examples' },
+          { t: 'Winning Project Examples',           d: 'What ISEF winners actually researched',       h: '/researchguide#topic' },
           { t: 'Get a Mentor Match',                 d: "We'll connect you with a STEM professional",  h: '/mentor-request'         },
         ],
         cta: [
