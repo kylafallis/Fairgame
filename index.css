@@ -519,6 +519,7 @@
       color: var(--green-800); line-height: 1.55;
     }
 
+    .programs-title { color: var(--green-900); margin-bottom: 16px; }
     .programs { display: flex; flex-direction: column; }
     .program {
       display: grid; grid-template-columns: 44px 1fr;
