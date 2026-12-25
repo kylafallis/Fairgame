@@ -916,7 +916,8 @@ async function doSignup() {
 
   if (isUnder13) {
     msg('signupMsg',
-      'Account created! A consent request has been sent to your parent or guardian at ' + guardianEmail + '.'
+      // No guardian email is sent by any code yet, so do not claim one was.
+      'Account created. FairGame will contact your parent or guardian before your account is turned on.'
       + (signedInNow ? '' : ' Please also check ' + email + ' to confirm your email address.'),
       'ok');
     return;
