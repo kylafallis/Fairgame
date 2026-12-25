@@ -63,6 +63,9 @@ h2 { font-size: clamp(1.75rem, 3.5vw, 2.6rem); font-weight: 600; }
 h3 { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 600; }
 h4 { font-size: 0.96rem; }
 h5 { font-size: 0.84rem; }
+/* A word set in <em> inside a headline stays upright and in the headline's
+   own colour: the second line reads as part of the headline, not a slogan. */
+h1 em, h2 em, h3 em { font-style: normal; color: inherit; }
 
 p { color: var(--gray-500); line-height: 1.75; }
 
@@ -277,7 +280,7 @@ nav {
   height: auto !important; line-height: 1 !important;
   font-family: var(--ff-serif) !important;
   font-size: 0.92rem !important; font-weight: 600 !important;
-  font-style: italic;
+  font-style: normal;
   margin-left: 8px;
   border: none; display: inline-block;
   transition: background 0.15s;
@@ -379,7 +382,7 @@ nav {
   padding: 80px 0 96px;
 }
 .hero h1 { color: var(--white); margin-bottom: 18px; }
-.hero h1 em { font-style: italic; color: var(--green-400); }
+.hero h1 em { font-style: normal; color: inherit; }
 .hero .overline { color: var(--green-400); margin-bottom: 20px; }
 .hero-sub {
   color: rgba(255,255,255,0.6);

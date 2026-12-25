@@ -1,6 +1,7 @@
 /* Site menu and footer for pages that do not load style.css
    (Privacy and Terms use legal.css, whose .hero and table styles differ).
    Copied from style.css: keep the two in step. */
+h1 em, h2 em, h3 em { font-style: normal; color: inherit; }
 :root{--green-900:#1c3a1c;--green-800:#254f25;--green-700:#2d6030;--green-600:#357a38;--green-500:#4a9e4e;--green-400:#6ab86e;--white:#fff;--nav-h:68px;--shadow-md:0 4px 16px rgba(0,0,0,0.10);--ff-serif:'Playfair Display',Georgia,serif;--ff-sans:'DM Sans',system-ui,sans-serif;}
 body { padding-top: var(--nav-h); }
 .container { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
@@ -70,7 +71,7 @@ nav {
   height: auto !important; line-height: 1 !important;
   font-family: var(--ff-serif) !important;
   font-size: 0.92rem !important; font-weight: 600 !important;
-  font-style: italic;
+  font-style: normal;
   margin-left: 8px;
   border: none; display: inline-block;
   transition: background 0.15s;
