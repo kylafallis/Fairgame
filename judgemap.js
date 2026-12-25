@@ -226,26 +226,38 @@ async function sendMatchRequest() {
 
   msgEl.textContent = 'Sending request...'; msgEl.style.color = 'var(--gray-500)';
 
-  if (sb) {
-    // The id is made here so the notify function can be handed it without
-    // reading the row back, which an anonymous visitor cannot do.
-    const id = crypto.randomUUID();
-    const { error } = await sb.from('judge_requests').insert([{
-      id, judge_id: judgeId, judge_name: judgeName,
-      teacher_name: teacher, teacher_email: teacherEmail,
-      school, fair_date: date, message,
-      status: 'pending'
-    }]);
-    if (error) { msgEl.textContent = 'Error saving request. Please email us directly.'; msgEl.style.color = '#c0392b'; return; }
-
-    /* Judges' addresses are no longer handed to the public page, so the
-       judge is emailed by supabase/functions/judge-request-notify, with
-       the teacher as Reply-To. Until that is deployed the request still
-       waits in the judge's portal. */
-    sb.functions.invoke('judge-request-notify', { body: { id } }).catch(() => {});
+  if (!sb) {
+    // The database library did not load, so nothing can be saved.
+    msgEl.textContent = 'We could not send this request. Please email fairgameinitiative@outlook.com.';
+    msgEl.style.color = '#c0392b';
+    return;
   }
 
-  msgEl.textContent = `Request sent to ${judgeName}! They will reply to you at ${teacherEmail}.`; msgEl.style.color = 'var(--green-600)';
+  let emailed = false;
+  // The id is made here so the notify function can be handed it without
+  // reading the row back, which an anonymous visitor cannot do.
+  const id = crypto.randomUUID();
+  const { error } = await sb.from('judge_requests').insert([{
+    id, judge_id: judgeId, judge_name: judgeName,
+    teacher_name: teacher, teacher_email: teacherEmail,
+    school, fair_date: date, message,
+    status: 'pending'
+  }]);
+  if (error) { msgEl.textContent = 'Error saving request. Please email us at fairgameinitiative@outlook.com.'; msgEl.style.color = '#c0392b'; return; }
+
+  /* Judges' addresses are no longer handed to the public page, so the
+     judge is emailed by supabase/functions/judge-request-notify, with
+     the teacher as Reply-To. Until that is deployed the request still
+     waits in the judge's portal, so only say "sent" when it says so. */
+  try {
+    const { data, error: notifyErr } = await sb.functions.invoke('judge-request-notify', { body: { id } });
+    emailed = !notifyErr && data && data.sent === true;
+  } catch (e) { emailed = false; }
+
+  msgEl.textContent = emailed
+    ? `Request sent to ${judgeName}! They will reply to you at ${teacherEmail}.`
+    : 'Request saved. The judge will see it in their portal.';
+  msgEl.style.color = 'var(--green-600)';
   logEvent('judge_request_sent', { judge_id: judgeId, school });
 
   setTimeout(() => { closeModal(); document.getElementById('reqMsg').textContent = ''; }, 2000);
